@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CNF_PATH = ROOT / "addon" / "appModules" / "cnf.py"
 DATA_PATH = ROOT / "addon" / "appModules" / "data.py"
-SETTINGS_PATH = ROOT / "addon" / "GlobalPlugins" / "UnigramPlus" / "__init__.py"
+SETTINGS_PATH = ROOT / "addon" / "GlobalPlugins" / "UnigramUltra" / "__init__.py"
 
 
 def _cnf():

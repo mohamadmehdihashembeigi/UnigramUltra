@@ -753,7 +753,7 @@ def test_auto_focus_stops_retrying_at_the_limit():
 def test_auto_focus_checkbox_is_persisted_and_enabled_by_default():
 	config_source = (ROOT / "addon" / "appModules" / "cnf.py").read_text(encoding="utf-8")
 	settings_source = (
-		ROOT / "addon" / "GlobalPlugins" / "UnigramPlus" / "__init__.py"
+		ROOT / "addon" / "GlobalPlugins" / "UnigramUltra" / "__init__.py"
 	).read_text(encoding="utf-8-sig")
 
 	assert '"autoFocusChatList = boolean(default=True)"' in config_source

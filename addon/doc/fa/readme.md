@@ -1,40 +1,37 @@
-#یونیگرام پلاس
+# Unigram Ultra
 
-* نویسنده: Kostya Gladkiy (اوکراین)
-* [کانال تلگرام] (https://t.me/unigramPlus)
-* تلگرام: @unigramPlus
-* پیوند اهدا: [https://unigramplus.diaka.ua/donate](https://unigramplus.diaka.ua/donate)
-* پی پال: gladkiy.kostya@gmail.com
+* توسعه‌دهنده و نگهدارنده: محمد مهدی هاشم‌بیگی
+* کانال تلگرام: [@avanet_team](https://t.me/avanet_team)
+* مخزن گیتهاب: [mohamadmehdihashembeigi/UnigramUltra](https://github.com/mohamadmehdihashembeigi/UnigramUltra)
+* مجوز: GNU General Public License v2.0 (GPL 2)
+* اعتباردهی متن‌باز: ساخته‌شده بر پایه [UnigramPlus](https://github.com/Kostya-Gladkiy/UnigramPlus) اثر Kostya Gladkiy و بهبودهای [keyang556/UnigramPlus](https://github.com/keyang556/UnigramPlus).
 
+با **Unigram Ultra** از برنامه Unigram (تلگرام ویندوز) در کنار NVDA بسیار روان‌تر، سریع‌تر و دسترس‌پذیرتر استفاده کنید. این افزونه کلیدهای میانبر کاربردی، کنترل کامل پیام‌های صوتی و رسانه، پشتیبانی کامل زبان فارسی و رفع باگ‌های نسخه‌های جدید Unigram 13.x را در اختیار شما قرار می‌دهد.
 
-از Unigram به روشی راحت تر و سازنده تر استفاده کنید. این افزونه کلیدهای میانبر بسیاری را برای استفاده سریع و راحت از Unigram فراهم می کند و پیشرفت های کوچک زیادی را ایجاد می کند.
-##برخی از پیشرفت های عمده عبارتند از:
+## برخی از مهم‌ترین ویژگی‌ها
 
-* بهبود قابل توجهی را در نمایش پیام هایی مانند نظرسنجی، پیوند یا پیام با رسانه پیوست اضافه می کند.
-* هنگامی که فوکوس وارد لیست چت ها می شود، عباراتی مانند "چت، برگه، لیست انتخاب شده" را حذف می کند. و هنگامی که فوکوس به لیست پیام ها می رسد، عبارت "فهرست" را نشان می دهد.
-* زمانی که مکان نما بر روی دکمه "باز کردن فایل" یا "دانلود فایل" متمرکز شود، نام و اندازه فایل گفته می شود و هنگامی که مکان نما بر روی دکمه پخش فایل صوتی متمرکز شود، آن را می شنوید. نام و مدت
-* وقتی روی پیام صوتی که در حال پخش است فوکوس می شود، ابتدا اطلاعات مربوط به زمان پخش آن و سپس تمام اطلاعات دیگر اعلام می شود.
-* هنگام فوکوس بر روی یک پیام انتخابی در چت، ابتدا اطلاعات انتخاب شده و سپس محتوای پیام را می شنوید.
-* اکنون هنگام حرکت در چت، عبارت "دیده شده" به هیچ وجه تلفظ نمی شود و عبارت "دیده نشده" قبل از محتوای پیام تلفظ می شود. این ویژگی در حال حاضر فقط به زبان های انگلیسی، روسی، اوکراینی، اسپانیایی، پرتغالی، لهستانی، کرواتی، ترکی و فارسی کار می کند.
-* عملکرد ضبط پیام های صوتی به طور قابل توجهی بهبود یافته است. شروع ضبط و ارسال یک پیام صوتی با صداهای مشخصه همراه است، در حالی که Unigram 13.0 و بالاتر خودشان لغو ضبط را اعلام می‌کنند. همچنین هنگام انجام این عملکردها، فوکوس در موقعیت خود باقی می‌ماند و به دکمه ضبط یا فیلد ورودی پیام نمی‌پرد.
-* اگر رسانه متصل به پیام با استفاده از نوار فاصله باز شود، پس از بستن آن، فوکوس به آخرین عنصری که در فوکوس بود باز می گردد.
-* افزونه به شما این امکان را می دهد که اعلام نوار پیشرفت را به طور کامل غیرفعال کنید و همچنین فقط اعلام نوار پیشرفت را برای پخش پیام های صوتی غیرفعال کنید.
+* بهبود چشمگیر خواندن پیام‌های پیچیده مانند نظرسنجی‌ها، پیوندها و پیام‌های دارای رسانه یا فایل پیوست.
+* حذف عبارت‌های اضافی و مزاحم مانند «فهرست» هنگام ورود به لیست چت‌ها و لیست پیام‌ها.
+* اعلام نام و حجم فایل روی دکمه‌های باز کردن یا دانلود فایل، و اعلام نام و مدت زمان روی دکمه پخش فایل‌های صوتی.
+* هنگام قرار گرفتن فوکوس روی پیام صوتی در حال پخش، ابتدا زمان پخش و سپس سایر اطلاعات خوانده می‌شود.
+* هنگام قرار گرفتن فوکوس روی پیام یا گفت‌وگوی انتخاب‌شده، ابتدا عبارت «انتخاب شده» و سپس محتوای پیام خوانده می‌شود.
+* هنگام پیمایش در گفت‌وگو، عبارت «دیده شده» حذف می‌شود و عبارت «دیده نشده» پیش از متن پیام خوانده می‌شود (پشتیبانی کامل از فارسی، انگلیسی، عربی، روسی، اوکراینی، ترکی و سایر زبان‌ها).
+* بهبود کامل ضبط پیام صوتی: شروع ضبط و ارسال پیام صوتی همراه با افکت صوتی است، در حالی که Unigram 13.0 و بالاتر خودشان لغو ضبط را اعلام می‌کنند؛ همچنین فوکوس بدون پرش در جای خود باقی می‌ماند.
+* اگر رسانه پیوست‌شده به پیام با کلید Space باز شود، پس از بستن آن با Escape فوکوس به آخرین پیام برمی‌گردد.
+* امکان کنترل دقیق اعلام نوار پیشرفت (خاموش، فقط هنگام دانلود و آپلود فایل‌ها، یا همه نوارهای پیشرفت) با کلید میانبر `ALT+U`.
 
 ## صداهای سفارشی
-صداهای UnigramPlus در پوشهٔ `appModules\media` افزونه قرار دارند. تنظیمات NVDA > UnigramPlus را باز کنید و دکمهٔ **باز کردن پوشهٔ صداهای UnigramPlus** را بزنید. برای سفارشی‌سازی یک صدا، فایل WAV جایگزین را با همان نام صدایی که می‌خواهید عوض کنید در آن پوشه کپی کنید، سپس NVDA را دوباره راه‌اندازی کنید یا افزونه‌ها را دوباره بارگذاری کنید. به‌روزرسانی‌های افزونه ممکن است صداهای پیش‌فرض را برگردانند، بنابراین از فایل‌های سفارشی خود نسخهٔ پشتیبان نگه دارید.
+فایل‌های صوتی Unigram Ultra در پوشه `appModules\media` افزونه قرار دارند. برای دسترسی سریع، به **تنظیمات NVDA > Unigram Ultra** بروید و دکمه **باز کردن پوشه صداهای Unigram Ultra** را بزنید. برای تغییر هر صدا کافی است فایل WAV دلخواهتان را با همان نام جایگزین کنید و NVDA را مجدداً راه‌اندازی کنید.
 
-##اطلاعات در مورد فرصت اهدا به توسعه دهنده:
-اگر واقعاً این افزونه را دوست دارید و تمایل و مهمتر از همه این فرصت را دارید که از توسعه دهنده حمایت مالی کنید و از این طریق او را برای توسعه بیشتر این افزونه ترغیب کنید، می توانید با واریز مبلغ ناچیزی به بانک زیر این کار را انجام دهید. جزئیات: [پیوند اهدا] (https://unigramplus.diaka.ua/donate)، یا شماره کارت 5169360009004502 (اوکراین) است.
-و به یاد داشته باشید که همه کسانی که این خط را می خوانند فکر می کردند که کسی قطعاً از توسعه دهنده حمایت می کند ، اما من نخواهم بود.
 <!-- shortcut-table-start -->
 ## لیست کلیدهای میانبر:
 
-> In the Category column, `UnigramPlus` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
+> در ستون دسته، `Unigram Ultra` میانبرهای افزونه و `Unigram` میانبرهای داخلی خود برنامه Unigram را مشخص می‌کند.
 
 > `Unigram (بدون مستندات)` میانبرهایی را مشخص می‌کند که در کد منبع فعلی Unigram پیاده‌سازی شده‌اند اما هنوز در Shortcuts.md رسمی آن فهرست نشده‌اند.
 
 > [!TIP]
-> You can customize UnigramPlus shortcuts from NVDA menu > Preferences > Input gestures.
+> می‌توانید میانبرهای Unigram Ultra را از مسیر منوی NVDA > تنظیمات > ژست‌های ورودی (Input gestures) شخصی‌سازی کنید.
 
 ### پیمایش بین چت‌ها
 
@@ -44,17 +41,17 @@
 | **Ctrl+Shift+Tab / Alt+Arrow Down / Ctrl+Page Down** | Unigram | Previous chat |
 | **Ctrl+Alt+Home** | Unigram (بدون مستندات) | اولین گفتگو |
 | **Ctrl+Alt+End** | Unigram (بدون مستندات) | آخرین گفتگو |
-| **Ctrl+Alt+Up/Down** | UnigramPlus | رفتن به گفت‌وگوی بعدی یا قبلی دارای اشارهٔ خوانده‌نشده |
-| **ALT+Down Arrow** | UnigramPlus | رفتن به گفتگوی بعدی در فهرست |
-| **ALT+Up Arrow** | UnigramPlus | رفتن به گفتگوی قبلی در فهرست |
-| **ALT+1** | UnigramPlus | قرار دادن مکان نما بر روی لیست گفت و گوها. |
-| **ALT+2** | UnigramPlus | بردن مکاننما به روی آخرین پیام در گفت و گو. |
-| **ALT+End** | UnigramPlus | رفتن به انتها |
-| **ALT+3** | UnigramPlus | بردن مکان نما به برچسب پیامهای خوانده نشده. |
-| **ALT+4** | UnigramPlus | قرار دادن مکان نما بر روی لیست پوشه‌های گفتوگوها. |
-| **ALT+5** | UnigramPlus | قرار دادن مکان نما بر روی پنجره ی پروفایل باز شده |
-| **ALT+6** | UnigramPlus | Move focus to the list of group threads |
-| **ALT+D** | UnigramPlus | بردن مکان نما به کادر ویرایش. اگر مکان نما بر روی کادر ویرایش باشد با فشار دادن کلیدهای میانبر مکان نما به همان جایی که بود برمیگردد. |
+| **Ctrl+Alt+Up/Down** | Unigram Ultra | رفتن به گفت‌وگوی بعدی یا قبلی دارای اشارهٔ خوانده‌نشده |
+| **ALT+Down Arrow** | Unigram Ultra | رفتن به گفتگوی بعدی در فهرست |
+| **ALT+Up Arrow** | Unigram Ultra | رفتن به گفتگوی قبلی در فهرست |
+| **ALT+1** | Unigram Ultra | قرار دادن مکان نما بر روی لیست گفت و گوها. |
+| **ALT+2** | Unigram Ultra | بردن مکاننما به روی آخرین پیام در گفت و گو. |
+| **ALT+End** | Unigram Ultra | رفتن به انتها |
+| **ALT+3** | Unigram Ultra | بردن مکان نما به برچسب پیامهای خوانده نشده. |
+| **ALT+4** | Unigram Ultra | قرار دادن مکان نما بر روی لیست پوشه‌های گفتوگوها. |
+| **ALT+5** | Unigram Ultra | قرار دادن مکان نما بر روی پنجره ی پروفایل باز شده |
+| **ALT+6** | Unigram Ultra | Move focus to the list of group threads |
+| **ALT+D** | Unigram Ultra | بردن مکان نما به کادر ویرایش. اگر مکان نما بر روی کادر ویرایش باشد با فشار دادن کلیدهای میانبر مکان نما به همان جایی که بود برمیگردد. |
 
 ### جستجو
 
@@ -64,9 +61,9 @@
 | **Ctrl+F** | Unigram | Messages search per chat |
 | **Ctrl+Shift+F** | Unigram (بدون مستندات) | Chat search |
 | **Search key** | Unigram (بدون مستندات) | جستجو در صفحهٔ فعلی |
-| **ALT+I** | UnigramPlus | Go to the list with search results |
-| **F3** | UnigramPlus | Go to the next search result |
-| **Shift+F3** | UnigramPlus | Go to the previous search result |
+| **ALT+I** | Unigram Ultra | Go to the list with search results |
+| **F3** | Unigram Ultra | Go to the next search result |
+| **Shift+F3** | Unigram Ultra | Go to the previous search result |
 
 ### متن انتخاب‌شده در ناحیه تایپ
 
@@ -110,33 +107,33 @@
 
 | میانبر | دسته | عملکرد |
 |---|---|---|
-| **Space** | UnigramPlus | Play or stop the focused voice or video message, or open media attached to the message |
-| **Ctrl+C** | UnigramPlus | اگر در پیام متن وجود دارد, پیام را کپی کن. اگر مکاننما روی لینک قرار دارد, آن لینک کپی خواهد شد. |
-| **Ctrl+Shift+C** | UnigramPlus | پیام را همراه با قالببندی آن کپی کن. |
-| **ALT+Q** | UnigramPlus | فشار دادن دکمه ی مشاهده ی سریع اگر در این پیام موجود باشد. |
-| **ALT+Delete** | UnigramPlus | پاک کردن پیام یا گفتوگو. |
-| **Shift+Delete** | UnigramPlus | پاک کردن پیام یا گفتوگو برای دو طرف. |
+| **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
+| **Ctrl+C** | Unigram Ultra | اگر در پیام متن وجود دارد, پیام را کپی کن. اگر مکاننما روی لینک قرار دارد, آن لینک کپی خواهد شد. |
+| **Ctrl+Shift+C** | Unigram Ultra | پیام را همراه با قالببندی آن کپی کن. |
+| **ALT+Q** | Unigram Ultra | فشار دادن دکمه ی مشاهده ی سریع اگر در این پیام موجود باشد. |
+| **ALT+Delete** | Unigram Ultra | پاک کردن پیام یا گفتوگو. |
+| **Shift+Delete** | Unigram Ultra | پاک کردن پیام یا گفتوگو برای دو طرف. |
 | **Delete** | Unigram (بدون مستندات) | حذف پیام انتخاب‌شده یا دارای تمرکز |
-| **Ctrl+ALT+C** | UnigramPlus | باز کردن بخش نظرات. |
-| **Enter** | UnigramPlus | پاسخ بده به پیام. |
-| **ALT+F** | UnigramPlus | پیام را هدایت کن. |
-| **Backspace** | UnigramPlus | پیام را ویرایش کن. |
-| **ALT+Shift+R** | UnigramPlus | مارک کن گفتوگو را به حالت خوانده شده. |
-| **Ctrl+Space** | UnigramPlus | حالت را به حالت انتخاب تغییر بده. |
-| **Ctrl+S** | UnigramPlus | ذخیره فایل |
-| **Unassigned** | UnigramPlus | سنجاق کردن پیام یا گفتوگو. |
-| **Left Arrow** | UnigramPlus | Announce the original message, the message that was replied to |
-| **Right Arrow** | UnigramPlus | Move to the next media attachment in the focused message |
-| **ALT+C** | UnigramPlus | متن پیام را در پنجره نمایش بده. |
-| **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
-| **ALT+[** | UnigramPlus | تغییر محل خواندن سرآیندهای پیام به پیش یا پس از محتوای پیام |
-| **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **ALT+Shift+A** | UnigramPlus | فشار دادن دکمه "ضمیمه کردن رسانه" |
+| **Ctrl+ALT+C** | Unigram Ultra | باز کردن بخش نظرات. |
+| **Enter** | Unigram Ultra | پاسخ بده به پیام. |
+| **ALT+F** | Unigram Ultra | پیام را هدایت کن. |
+| **Backspace** | Unigram Ultra | پیام را ویرایش کن. |
+| **ALT+Shift+R** | Unigram Ultra | مارک کن گفتوگو را به حالت خوانده شده. |
+| **Ctrl+Space** | Unigram Ultra | حالت را به حالت انتخاب تغییر بده. |
+| **Ctrl+S** | Unigram Ultra | ذخیره فایل |
+| **Unassigned** | Unigram Ultra | سنجاق کردن پیام یا گفتوگو. |
+| **Left Arrow** | Unigram Ultra | Announce the original message, the message that was replied to |
+| **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
+| **ALT+C** | Unigram Ultra | متن پیام را در پنجره نمایش بده. |
+| **ALT+W** | Unigram Ultra | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
+| **ALT+[** | Unigram Ultra | تغییر محل خواندن سرآیندهای پیام به پیش یا پس از محتوای پیام |
+| **NVDA+Ctrl+0-9** | Unigram Ultra | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
+| **ALT+Shift+A** | Unigram Ultra | فشار دادن دکمه "ضمیمه کردن رسانه" |
 | **Ctrl+Shift+E** | Unigram (بدون مستندات) | باز کردن انتخاب‌گر شکلک |
 | **Ctrl+Shift+G** | Unigram (بدون مستندات) | باز کردن انتخاب‌گر GIF |
 | **Ctrl+Shift+S** | Unigram (بدون مستندات) | باز کردن انتخاب‌گر برچسب |
 | **Ctrl+O** | Unigram (بدون مستندات) | باز کردن انتخاب‌گر فایل برای ارسال اسناد |
-| **Ctrl+N** | UnigramPlus | فشار دادن دکمه "گفتگوی جدید " |
+| **Ctrl+N** | Unigram Ultra | فشار دادن دکمه "گفتگوی جدید " |
 | **Arrow Up** | Unigram | Edit last sent message |
 | **Ctrl+Arrow Up** | Unigram | Reply to last sent message |
 | **Esc / Alt+Arrow Left** | Unigram | Go back |
@@ -147,15 +144,15 @@
 | میانبر | دسته | عملکرد |
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (بدون مستندات) | پخش / توقف پیام صوتی که در حال حاضر در حال پخش شدن است. |
-| **ALT+P** | UnigramPlus | پخش / توقف پیام صوتی که در حال حاضر در حال پخش شدن است. |
-| **ALT+S** | UnigramPlus | افزایش/کاهش سرعت پیام صوتی. |
+| **ALT+P** | Unigram Ultra | پخش / توقف پیام صوتی که در حال حاضر در حال پخش شدن است. |
+| **ALT+S** | Unigram Ultra | افزایش/کاهش سرعت پیام صوتی. |
 | **Ctrl+Shift+W** | Unigram (بدون مستندات) | بستن پخش کننده ی صدا. |
-| **ALT+E** | UnigramPlus | بستن پخش کننده ی صدا. |
+| **ALT+E** | Unigram Ultra | بستن پخش کننده ی صدا. |
 | **Ctrl+Shift+A** | Unigram (بدون مستندات) | پخش پیام صوتی یا آهنگ قبلی در پخش کننده ی صدا |
 | **Ctrl+Shift+D** | Unigram (بدون مستندات) | پخش پیام صوتی یا آهنگ بعدی در پخش کننده ی صدا |
-| **NVDA+ALT+R** | UnigramPlus | Convert voice message to text |
-| **Ctrl+ALT+Right Arrow** | UnigramPlus | پیام را هدایت کن. |
-| **Ctrl+ALT+Left Arrow** | UnigramPlus | پیام صوتی را عقب میبرد. |
+| **NVDA+ALT+R** | Unigram Ultra | Convert voice message to text |
+| **Ctrl+ALT+Right Arrow** | Unigram Ultra | جلو بردن پیام صوتی |
+| **Ctrl+ALT+Left Arrow** | Unigram Ultra | عقب بردن پیام صوتی |
 
 ### ضبط پیام
 
@@ -165,7 +162,7 @@
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
-| **Ctrl+Shift+R** | UnigramPlus | جابه‌جایی بین ضبط پیام صوتی و پیام تصویری |
+| **Ctrl+Shift+R** | Unigram Ultra | جابه‌جایی بین ضبط پیام صوتی و پیام تصویری |
 
 ### تماس‌ها
 
@@ -175,12 +172,12 @@
 | **Ctrl+End** | Unigram | Reject incoming call |
 | **Ctrl+Page Up** | Unigram | Toggle camera |
 | **Ctrl+Page Down** | Unigram | Toggle microphone |
-| **ALT+Shift+C** | UnigramPlus | تماس گرفتن اگر این مخاطب باشد یا ورود کن به گفت و گوی صوتی اگر این یک گروه باشد. |
-| **ALT+Shift+V** | UnigramPlus | فشار دادن دکمه تماس تصویری. |
-| **ALT+Y** | UnigramPlus | پاسخ دادن به تماس. |
-| **ALT+N** | UnigramPlus | فشار بده دکمه ی رد تماس را اگر تماس ورودی وجود داشت پایان دادن به تماس را اگر در حال برقراری تماسی بود یا فشار بده دکمه ی ترک کردن گفت و گوی صوتی را اگر فعال بود. |
-| **ALT+A** | UnigramPlus | فشار بده دکمه ی فعال/غیر فعال کردن میکروفون را. |
-| **ALT+V** | UnigramPlus | دکمه ی "فعال/غیر فعال کردن دوربین" را فشار بده. |
+| **ALT+Shift+C** | Unigram Ultra | تماس گرفتن اگر این مخاطب باشد یا ورود کن به گفت و گوی صوتی اگر این یک گروه باشد. |
+| **ALT+Shift+V** | Unigram Ultra | فشار دادن دکمه تماس تصویری. |
+| **ALT+Y** | Unigram Ultra | پاسخ دادن به تماس. |
+| **ALT+N** | Unigram Ultra | فشار بده دکمه ی رد تماس را اگر تماس ورودی وجود داشت پایان دادن به تماس را اگر در حال برقراری تماسی بود یا فشار بده دکمه ی ترک کردن گفت و گوی صوتی را اگر فعال بود. |
+| **ALT+A** | Unigram Ultra | فشار بده دکمه ی فعال/غیر فعال کردن میکروفون را. |
+| **ALT+V** | Unigram Ultra | دکمه ی "فعال/غیر فعال کردن دوربین" را فشار بده. |
 
 ### سایر میانبرها
 
@@ -194,20 +191,30 @@
 | **Ctrl+L** | Unigram (بدون مستندات) | قفل کردن Unigram |
 | **Ctrl+M** | Unigram (بدون مستندات) | کمینه کردن Unigram |
 | **Ctrl+J** | Unigram (بدون مستندات) | باز کردن دانلودها |
-| **ALT+T** | UnigramPlus | نام و وضعیت گفتوگوی باز شده را بگو |
-| **NVDA+Alt+V** | UnigramPlus | نمایش اطلاعات نسخهٔ Unigram و UnigramPlus در پنجره‌ای فقط‌خواندنی |
-| **ALT+M** | UnigramPlus | باز کردن فهرست مسیریابی. |
-| **ALT+O** | UnigramPlus | فشردن دکمه «گزینه‌های بیشتر» در گفتگوی باز، گفتگوی صوتی یا پنجره تماس |
-| **ALT+Shift+M** | UnigramPlus | باز کردن تنظیمات Unigram |
-| **ALT+Shift+P** | UnigramPlus | باز کن پروفایل گفتوگویی را که باز است. |
-| **ALT+L** | UnigramPlus | Enable automatic reading of new messages in the current chat |
-| **ALT+H** | UnigramPlus | Show a list of all UnigramPlus shortcuts |
-| **ALT+U** | UnigramPlus | جا به جا کردن گفته شدن نوار پیشرفت. |
-| **ALT+Shift+L** | UnigramPlus | اطلاعات مورد نیاز برای استریم کردن را در کلیپ برد کپی کن. |
-| **NVDA+ALT+U** | UnigramPlus | باز کردن پنجره ی تنزیمات UnigramPlus |
+| **ALT+T** | Unigram Ultra | نام و وضعیت گفتوگوی باز شده را بگو |
+| **NVDA+Alt+V** | Unigram Ultra | نمایش اطلاعات نسخه Unigram و Unigram Ultra در پنجره‌ای فقط‌خواندنی |
+| **ALT+M** | Unigram Ultra | باز کردن فهرست مسیریابی. |
+| **ALT+O** | Unigram Ultra | فشردن دکمه «گزینه‌های بیشتر» در گفتگوی باز، گفتگوی صوتی یا پنجره تماس |
+| **ALT+Shift+M** | Unigram Ultra | باز کردن تنظیمات Unigram |
+| **ALT+Shift+P** | Unigram Ultra | باز کن پروفایل گفتوگویی را که باز است. |
+| **ALT+L** | Unigram Ultra | Enable automatic reading of new messages in the current chat |
+| **ALT+H** | Unigram Ultra | نمایش فهرست کامل کلیدهای میانبر Unigram Ultra |
+| **ALT+U** | Unigram Ultra | جا به جا کردن گفته شدن نوار پیشرفت. |
+| **ALT+Shift+L** | Unigram Ultra | اطلاعات مورد نیاز برای استریم کردن را در کلیپ برد کپی کن. |
+| **NVDA+ALT+U** | Unigram Ultra | باز کردن پنجره تنظیمات Unigram Ultra |
 <!-- shortcut-table-end -->
 
-##فهرست تغییرات:
+## فهرست تغییرات
+
+### نسخه 1.0.0
+
+* نخستین انتشار رسمی Unigram Ultra 1.0.0 توسط محمد مهدی هاشم‌بیگی (@avanet_team)، بر پایه UnigramPlus 6.0.0 و بهبودهای جامعه متن‌باز با مجوز GPL 2.
+* رفع خطاها و کرش‌ها هنگام مرور ۱۰ پیام اخیر (NVDA+Ctrl+1..0)، دریافت پیام‌های جدید در حالت خواندن خودکار و مواجهه با عناصر ناقص UIA بدون پوشش پیام.
+* بازگرداندن پخش و دانلود رسانه با کلید Space (از جمله پیام‌های صوتی، آلبوم‌ها و فایل‌ها) در Unigram 13.0 تا 13.2 با حفظ عملکرد بومی Space در Unigram 13.3 و بالاتر.
+* افزودن پشتیبانی از نوار تماس جدید CallTitleBarIndicator در Unigram 13.3 و بالاتر برای کلیدهای Shift+Alt+C و Alt+T در کنار هدرهای قدیمی تماس.
+* تکمیل پشتیبانی زبان فارسی برای صدای در حال نوشتن/ضبط/ارسال، نقش‌های مدیر و مالک در پیام‌ها، دکمه گزینه‌های بیشتر و بازنویسی روان مستندات فارسی.
+* حذف خودکار افزونه‌های قدیمی UnigramPlus هنگام نصب برای جلوگیری از تداخل و انتقال خودکار تنظیمات UnigramPlus.ini به UnigramUltra.ini.
+* رفع تکرار پنل تنظیمات هنگام بارگذاری مجدد افزونه، حذف میانبرهای تکراری عقب/جلو بردن پیام صوتی و تأیید سازگاری کامل با NVDA 2026.3.1.
 
 ###نسخه 5.5.3
 

@@ -13,7 +13,6 @@ import urllib.parse
 import json
 import re
 import core
-import globalVars
 import os
 addonHandler.initTranslation()
 import languageHandler
@@ -27,10 +26,9 @@ from appModules.unigram import AppModule, baseDir
 from ui import message
 
 # Updates are taken from the GitHub releases of this repository over HTTPS.
-# A release must have the .nvda-addon file attached; its tag is the version (e.g. "5.4.3")
+# A release must have the .nvda-addon file attached; its tag is the version (e.g. "1.0.0")
 # and its description is shown to the user as the list of changes.
-# This fork's builds update from this fork's releases, as they have since 5.5.8.
-UPDATE_REPO = "keyang556/UnigramPlus"
+UPDATE_REPO = "mohamadmehdihashembeigi/UnigramUltra"
 UPDATE_API_URL = "https://api.github.com/repos/%s/releases/latest" % UPDATE_REPO
 
 def _alert_dialog(text, caption, icon=wx.ICON_INFORMATION):
@@ -49,11 +47,11 @@ def _alert_dialog(text, caption, icon=wx.ICON_INFORMATION):
 
 def no_updates_dialog():
     # TRANSLATORS: Title for dialog when no updates are available
-    _alert_dialog(_("No updates available"), _("UnigramPlus update"))
+    _alert_dialog(_("No updates available"), _("Unigram Ultra update"))
 
 def _http_get(url, timeout=30):
     request = urllib.request.Request(url, headers={
-        "User-Agent": "UnigramPlus-updater",
+        "User-Agent": "UnigramUltra-updater",
         "Accept": "application/vnd.github+json",
     })
     with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -101,7 +99,7 @@ def openSoundFolder(event=False):
     try:
         os.startfile(os.path.normpath(baseDir))
     except Exception:
-        message(_("Unable to open UnigramPlus sounds folder"))
+        message(_("Unable to open Unigram Ultra sounds folder"))
 
 def onCheckForUpdates(event = False, is_start = False):
     # Runs the network check on a background thread so a slow/unreachable
@@ -116,7 +114,7 @@ def _checkForUpdates(is_start):
         str_last_version = str(release.get("tag_name") or "").lstrip("vV")
         url = _addon_asset_url(release)
     except Exception:
-        log.debugWarning("UnigramPlus update check failed", exc_info=True)
+        log.debugWarning("Unigram Ultra update check failed", exc_info=True)
         if not is_start: wx.CallAfter(no_updates_dialog)
         return
     if url and _parse_version(str_last_version) > _parse_version(addon_version):
@@ -127,9 +125,9 @@ def _checkForUpdates(is_start):
 class window_for_update(wx.Frame):
     def __init__(self, parent, str_last_version, url, changelog=""):
         # TRANSLATORS: Title for update dialog
-        title = _("UnigramPlus update")
+        title = _("Unigram Ultra update")
         # TRANSLATORS: Text in update dialog asking if user wants to update
-        text = _("A new version of the add-on is available. Do you want to update UnigramPlus to version %version?").replace("%version", str_last_version)
+        text = _("A new version of the add-on is available. Do you want to update Unigram Ultra to version %version?").replace("%version", str_last_version)
         if changelog:
             # TRANSLATORS: Label for changes section in update dialog
             text += "\n"+_("Changes in this version:")+"\n"+changelog
@@ -174,15 +172,15 @@ class window_for_update(wx.Frame):
         try:
             response_addon = _http_get(self.url, timeout=120)
         except Exception:
-            log.error("UnigramPlus update download failed", exc_info=True)
+            log.error("Unigram Ultra update download failed", exc_info=True)
             wx.CallAfter(self._download_failed)
             return
-        fp = os.path.join(globalVars.appArgs.configPath, "unigramplus.nvda-addon")
+        fp = os.path.join(globalVars.appArgs.configPath, "unigramultra.nvda-addon")
         try:
             with open(fp, 'wb') as addon:
                 addon.write(response_addon)
         except Exception:
-            log.error("Could not save the UnigramPlus update bundle", exc_info=True)
+            log.error("Could not save the Unigram Ultra update bundle", exc_info=True)
             wx.CallAfter(self._download_failed)
             return
         wx.CallAfter(self.setup_update, fp)
@@ -209,13 +207,13 @@ class window_for_update(wx.Frame):
             if not compatible:
                 _alert_dialog(
                     # TRANSLATORS: Message when the new version of the add-on requires a newer NVDA
-                    _("The new version of UnigramPlus is not compatible with this version of NVDA. Please update NVDA first."),
-                    _("UnigramPlus update"),
+                    _("The new version of Unigram Ultra is not compatible with this version of NVDA. Please update NVDA first."),
+                    _("Unigram Ultra update"),
                     wx.ICON_WARNING)
                 self.Close()
                 return
         except Exception:
-            log.error("The downloaded UnigramPlus update bundle failed validation", exc_info=True)
+            log.error("The downloaded Unigram Ultra update bundle failed validation", exc_info=True)
             try: os.remove(fp)
             except OSError: pass
             self._download_failed()
@@ -228,27 +226,38 @@ class window_for_update(wx.Frame):
 
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-    scriptCategory = "UnigramPlus"
+    scriptCategory = "Unigram Ultra"
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(UnigramPlusSettings)
-        # Check if the user folder contains a temporary add-on file, if so, then delete it
-        fp = os.path.join(globalVars.appArgs.configPath, "unigramplus.nvda-addon")
-        if os.path.exists(fp): os.remove(fp)
+        if UnigramUltraSettings not in gui.settingsDialogs.NVDASettingsDialog.categoryClasses:
+            gui.settingsDialogs.NVDASettingsDialog.categoryClasses.append(UnigramUltraSettings)
+        # Clean up any temporary downloaded add-on bundle left after an update
+        for temp_name in ("unigramultra.nvda-addon", "unigramplus.nvda-addon"):
+            fp = os.path.join(globalVars.appArgs.configPath, temp_name)
+            if os.path.exists(fp):
+                try: os.remove(fp)
+                except OSError: pass
         # Checking for updates
         if conf.get("is_automatically_check_for_updates") and not globalVars.appArgs.secure:
             onCheckForUpdates(False, True)
 
+    def terminate(self):
+        try:
+            gui.settingsDialogs.NVDASettingsDialog.categoryClasses.remove(UnigramUltraSettings)
+        except ValueError:
+            pass
+        super().terminate()
+
     @script(
         # TRANSLATORS: Input help message for opening settings window
-        description=_("Open UnigramPlus settings window"),
+        description=_("Open Unigram Ultra settings window"),
         gesture="kb:NVDA+ALT+U"
     )
     def script_open_settings_dialog(self, gesture, arg = False):
         # popupSettingsDialog is public since NVDA 2023.2; the underscore name is
         # deprecated, so it is only the fallback for older versions (5.8.5).
         popup = getattr(gui.mainFrame, "popupSettingsDialog", None) or gui.mainFrame._popupSettingsDialog
-        wx.CallAfter(popup, gui.settingsDialogs.NVDASettingsDialog, UnigramPlusSettings)
+        wx.CallAfter(popup, gui.settingsDialogs.NVDASettingsDialog, UnigramUltraSettings)
 
     # Call answer
     @script(
@@ -259,10 +268,10 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
     def script_answeringCall(self, gesture):
         gesture.send()
         desctop = api.getDesktopObject()
-        notification = next((item.firstChild.firstChild for item in desctop.children if item.firstChild and hasattr(item.firstChild, "UIAAutomationId") and item.firstChild.UIAAutomationId == "ToastCenterScrollViewer"), False)
+        notification = next((item.firstChild.firstChild for item in desctop.children if item.firstChild and getattr(item.firstChild, "UIAAutomationId", "") == "ToastCenterScrollViewer"), False)
         if not notification:
             return
-        button = next((item for item in notification.children if item.UIAAutomationId == "VerbButton"), None)
+        button = next((item for item in notification.children if getattr(item, "UIAAutomationId", "") == "VerbButton"), None)
         if button: button.doAction()
 
     # End a call, decline call, or leave a voice chat
@@ -274,21 +283,21 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
     def script_callCancellation(self, gesture):
         gesture.send()
         desctop = api.getDesktopObject()
-        notification = next((item.firstChild.firstChild for item in desctop.children if item.firstChild and hasattr(item.firstChild, "UIAAutomationId") and item.firstChild.UIAAutomationId == "ToastCenterScrollViewer"), False)
+        notification = next((item.firstChild.firstChild for item in desctop.children if item.firstChild and getattr(item.firstChild, "UIAAutomationId", "") == "ToastCenterScrollViewer"), False)
         if not notification:
             # The live Unigram app module: calling the method on the AppModule class failed with TypeError
             appMod = getattr(api.getFocusObject(), "appModule", None)
             if isinstance(appMod, AppModule):
                 appMod.script_callCancellation(gesture)
             return
-        button = next((item.next for item in notification.children if item.UIAAutomationId == "VerbButton"), None)
+        button = next((item.next for item in notification.children if getattr(item, "UIAAutomationId", "") == "VerbButton"), None)
         if button:
             button.doAction()
             return
 
 
-class UnigramPlusSettings(SettingsPanel):
-    title = "UnigramPlus"
+class UnigramUltraSettings(SettingsPanel):
+    title = "Unigram Ultra"
     listVoiceTypeAfterChatName = {
         "beforeName": _("Before chat name"),
         "afterName": _("After chat name"),
@@ -471,10 +480,10 @@ class UnigramPlusSettings(SettingsPanel):
                 'When unchecked, version 5.4 behavior is used and NVDA announces the message list as usual')))
         self.suppressMessagesListAnnouncement.SetValue(conf.get("suppressMessagesListAnnouncement"))
         # Button to open the bundled sounds folder (5.5.4)
-        self.openSoundsFolder = settingsSizerHelper.addItem(wx.Button(self, label=_("Open UnigramPlus sounds folder")))
+        self.openSoundsFolder = settingsSizerHelper.addItem(wx.Button(self, label=_("Open Unigram Ultra sounds folder")))
         self.openSoundsFolder.Bind(wx.EVT_BUTTON, openSoundFolder)
         # TRANSLATORS: Checkbox for automatic update checking
-        self.is_automatically_check_for_updates = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Check for UnigramPlus updates on NVDA startup")))
+        self.is_automatically_check_for_updates = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Check for Unigram Ultra updates on NVDA startup")))
         self.is_automatically_check_for_updates.SetValue(conf.get("is_automatically_check_for_updates"))
         # TRANSLATORS: Button to manually check for updates
         self.checkForUpdates = settingsSizerHelper.addItem(wx.Button(self, label=_("Check for &updates")))

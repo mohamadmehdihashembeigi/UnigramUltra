@@ -1,12 +1,11 @@
-# Unigram Plus
+# Unigram Ultra
 
-* 作者：Kostya Gladkiy（Ukraine）
-* [Telegram 频道](https://t.me/unigramPlus)
-* Telegram：@unigramPlus
-* 赞助链接：[https://unigramplus.diaka.ua/donate](https://unigramplus.diaka.ua/donate)
-* PayPal：gladkiy.kostya@gmail.com
+* Maintainer: Mohamad Mehdi Hashembeigi
+* Telegram: [@avanet_team](https://t.me/avanet_team)
+* GitHub: [mohamadmehdihashembeigi/UnigramUltra](https://github.com/mohamadmehdihashembeigi/UnigramUltra)
+* License: GPL 2 — based on UnigramPlus by Kostya Gladkiy and contributors.
 
-UnigramPlus 让 Unigram 更容易通过 NVDA 操作。它提供许多快捷键，可快速移到聊天列表、消息列表、聊天文件夹、个人资料和搜索结果，也改善消息、媒体、语音消息、通话和删除操作的读出与焦点行为。
+Unigram Ultra 让 Unigram 更容易通过 NVDA 操作。它提供许多快捷键，可快速移到聊天列表、消息列表、聊天文件夹、个人资料和搜索结果，也改善消息、媒体、语音消息、通话和删除操作的读出与焦点行为。
 
 ## 主要改进
 * 改善投票、链接、附加媒体和语音消息的读出。
@@ -18,17 +17,17 @@ UnigramPlus 让 Unigram 更容易通过 NVDA 操作。它提供许多快捷键�
 * 可在设置中选择空白消息编辑字段按上方向键时的操作。
 
 ## 自定义声音
-UnigramPlus 的声音文件位于插件的 `appModules\media` 文件夹。请打开 NVDA 设置 > UnigramPlus，按下 **打开 UnigramPlus 声音文件夹**。若要自定义声音，请将替换用的 WAV 文件放入此文件夹，并使用与要取代的声音完全相同的文件名，然后重启 NVDA 或重新加载插件。插件更新可能会还原内置声音，建议另外保留自定义文件备份。
+Unigram Ultra 的声音文件位于插件的 `appModules\media` 文件夹。请打开 NVDA 设置 > Unigram Ultra，按下 **打开 Unigram Ultra 声音文件夹**。若要自定义声音，请将替换用的 WAV 文件放入此文件夹，并使用与要取代的声音完全相同的文件名，然后重启 NVDA 或重新加载插件。插件更新可能会还原内置声音，建议另外保留自定义文件备份。
 
 <!-- shortcut-table-start -->
 ## 快捷键清單
 
-> “类别”栏中，“UnigramPlus”表示插件提供的快捷键，“Unigram”表示 Unigram 内置的快捷键。
+> “类别”栏中，“Unigram Ultra”表示插件提供的快捷键，“Unigram”表示 Unigram 内置的快捷键。
 
 > 「Unigram（官方文档未列出）」表示当前 Unigram 源码已实现、但官方 Shortcuts.md 尚未列出的快捷键。
 
 > [!TIP]
-> 您可以通过“NVDA 菜单 → 选项 → 输入手势”自定义 UnigramPlus 快捷键。
+> 您可以通过“NVDA 菜单 → 选项 → 输入手势”自定义 Unigram Ultra 快捷键。
 
 ### 切换聊天
 
@@ -38,17 +37,17 @@ UnigramPlus 的声音文件位于插件的 `appModules\media` 文件夹。请打
 | **Ctrl+Shift+Tab / Alt+Arrow Down / Ctrl+Page Down** | Unigram | 上一个聊天 |
 | **Ctrl+Alt+Home** | Unigram（官方文档未列出） | 第一个聊天 |
 | **Ctrl+Alt+End** | Unigram（官方文档未列出） | 最后一个聊天 |
-| **Ctrl+Alt+Up/Down** | UnigramPlus | 移到下一个或上一个含未读提及的聊天 |
-| **ALT+Down Arrow** | UnigramPlus | 切换到列表中的下一个聊天 |
-| **ALT+Up Arrow** | UnigramPlus | 切换到列表中的上一个聊天 |
-| **ALT+1** | UnigramPlus | 将焦点移到聊天列表 |
-| **ALT+2** | UnigramPlus | 将焦点移到已打开聊天中的最后一条消息 |
-| **ALT+End** | UnigramPlus | 转到末尾 |
-| **ALT+3** | UnigramPlus | 将焦点移到“未读消息”标签 |
-| **ALT+4** | UnigramPlus | 将焦点移到聊天文件夹列表 |
-| **ALT+5** | UnigramPlus | 将焦点移到已打开的个人资料 |
-| **ALT+6** | UnigramPlus | 将焦点移到群组话题列表 |
-| **ALT+D** | UnigramPlus | 将焦点移到编辑字段。如果焦点已在编辑字段中，按下快捷键后会移回先前所在的位置 |
+| **Ctrl+Alt+Up/Down** | Unigram Ultra | 移到下一个或上一个含未读提及的聊天 |
+| **ALT+Down Arrow** | Unigram Ultra | 切换到列表中的下一个聊天 |
+| **ALT+Up Arrow** | Unigram Ultra | 切换到列表中的上一个聊天 |
+| **ALT+1** | Unigram Ultra | 将焦点移到聊天列表 |
+| **ALT+2** | Unigram Ultra | 将焦点移到已打开聊天中的最后一条消息 |
+| **ALT+End** | Unigram Ultra | 转到末尾 |
+| **ALT+3** | Unigram Ultra | 将焦点移到“未读消息”标签 |
+| **ALT+4** | Unigram Ultra | 将焦点移到聊天文件夹列表 |
+| **ALT+5** | Unigram Ultra | 将焦点移到已打开的个人资料 |
+| **ALT+6** | Unigram Ultra | 将焦点移到群组话题列表 |
+| **ALT+D** | Unigram Ultra | 将焦点移到编辑字段。如果焦点已在编辑字段中，按下快捷键后会移回先前所在的位置 |
 
 ### 搜索
 
@@ -58,9 +57,9 @@ UnigramPlus 的声音文件位于插件的 `appModules\media` 文件夹。请打
 | **Ctrl+F** | Unigram | 搜索当前聊天中的消息 |
 | **Ctrl+Shift+F** | Unigram（官方文档未列出） | 搜索聊天 |
 | **Search key** | Unigram（官方文档未列出） | 在当前页面中搜索 |
-| **ALT+I** | UnigramPlus | 转到搜索结果列表 |
-| **F3** | UnigramPlus | 转到下一个搜索结果 |
-| **Shift+F3** | UnigramPlus | 转到上一个搜索结果 |
+| **ALT+I** | Unigram Ultra | 转到搜索结果列表 |
+| **F3** | Unigram Ultra | 转到下一个搜索结果 |
+| **Shift+F3** | Unigram Ultra | 转到上一个搜索结果 |
 
 ### 输入区中选中的文本
 
@@ -104,33 +103,33 @@ UnigramPlus 的声音文件位于插件的 `appModules\media` 文件夹。请打
 
 | 快捷键 | 类别 | 操作 |
 |---|---|---|
-| **Space** | UnigramPlus | 播放或停止焦点所在的语音或视频消息，或打开消息附加的媒体 |
-| **Ctrl+C** | UnigramPlus | 如果消息包含文本则复制消息；如果焦点位于链接上，则复制该链接 |
-| **Ctrl+Shift+C** | UnigramPlus | 保留格式复制消息 |
-| **ALT+Q** | UnigramPlus | 如果当前消息中包含“即时预览”按钮，则按下它 |
-| **ALT+Delete** | UnigramPlus | 删除消息或聊天 |
-| **Shift+Delete** | UnigramPlus | 为双方删除消息或聊天 |
+| **Space** | Unigram Ultra | 播放或停止焦点所在的语音或视频消息，或打开消息附加的媒体 |
+| **Ctrl+C** | Unigram Ultra | 如果消息包含文本则复制消息；如果焦点位于链接上，则复制该链接 |
+| **Ctrl+Shift+C** | Unigram Ultra | 保留格式复制消息 |
+| **ALT+Q** | Unigram Ultra | 如果当前消息中包含“即时预览”按钮，则按下它 |
+| **ALT+Delete** | Unigram Ultra | 删除消息或聊天 |
+| **Shift+Delete** | Unigram Ultra | 为双方删除消息或聊天 |
 | **Delete** | Unigram（官方文档未列出） | 删除选中或焦点所在的消息 |
-| **Ctrl+ALT+C** | UnigramPlus | 打开评论 |
-| **Enter** | UnigramPlus | 回复消息 |
-| **ALT+F** | UnigramPlus | 转发消息 |
-| **Backspace** | UnigramPlus | 编辑消息 |
-| **ALT+Shift+R** | UnigramPlus | 将聊天标记为已读 |
-| **Ctrl+Space** | UnigramPlus | 切换到选择模式 |
-| **Ctrl+S** | UnigramPlus | 保存文件 |
-| **Unassigned** | UnigramPlus | 置顶消息或聊天 |
-| **Left Arrow** | UnigramPlus | 读出原始消息，也就是所回复的消息 |
-| **Right Arrow** | UnigramPlus | 移到焦点消息中的下一个媒体附件 |
-| **ALT+C** | UnigramPlus | 在弹出窗口中显示消息文本 |
-| **ALT+W** | UnigramPlus | 读出消息的发送或接收时间，以及回应列表。连按两次可切换是否读出此信息。 |
-| **ALT+[** | UnigramPlus | 切换在消息内容之前或之后读出消息标头 |
-| **NVDA+Ctrl+0-9** | UnigramPlus | 读出最近十条消息之一；1 是最新消息，0 是第十条消息 |
-| **ALT+Shift+A** | UnigramPlus | 按下“附加文件”按钮 |
+| **Ctrl+ALT+C** | Unigram Ultra | 打开评论 |
+| **Enter** | Unigram Ultra | 回复消息 |
+| **ALT+F** | Unigram Ultra | 转发消息 |
+| **Backspace** | Unigram Ultra | 编辑消息 |
+| **ALT+Shift+R** | Unigram Ultra | 将聊天标记为已读 |
+| **Ctrl+Space** | Unigram Ultra | 切换到选择模式 |
+| **Ctrl+S** | Unigram Ultra | 保存文件 |
+| **Unassigned** | Unigram Ultra | 置顶消息或聊天 |
+| **Left Arrow** | Unigram Ultra | 读出原始消息，也就是所回复的消息 |
+| **Right Arrow** | Unigram Ultra | 移到焦点消息中的下一个媒体附件 |
+| **ALT+C** | Unigram Ultra | 在弹出窗口中显示消息文本 |
+| **ALT+W** | Unigram Ultra | 读出消息的发送或接收时间，以及回应列表。连按两次可切换是否读出此信息。 |
+| **ALT+[** | Unigram Ultra | 切换在消息内容之前或之后读出消息标头 |
+| **NVDA+Ctrl+0-9** | Unigram Ultra | 读出最近十条消息之一；1 是最新消息，0 是第十条消息 |
+| **ALT+Shift+A** | Unigram Ultra | 按下“附加文件”按钮 |
 | **Ctrl+Shift+E** | Unigram（官方文档未列出） | 打开表情符号选择器 |
 | **Ctrl+Shift+G** | Unigram（官方文档未列出） | 打开 GIF 选择器 |
 | **Ctrl+Shift+S** | Unigram（官方文档未列出） | 打开贴纸选择器 |
 | **Ctrl+O** | Unigram（官方文档未列出） | 打开文件选择器以发送文件 |
-| **Ctrl+N** | UnigramPlus | 按下“新建对话”按钮 |
+| **Ctrl+N** | Unigram Ultra | 按下“新建对话”按钮 |
 | **Arrow Up** | Unigram | 编辑上一条已发送消息 |
 | **Ctrl+Arrow Up** | Unigram | 回复上一条已发送消息 |
 | **Esc / Alt+Arrow Left** | Unigram | 返回 |
@@ -141,15 +140,15 @@ UnigramPlus 的声音文件位于插件的 `appModules\media` 文件夹。请打
 | 快捷键 | 类别 | 操作 |
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram（官方文档未列出） | 播放或暂停当前正在播放的语音消息 |
-| **ALT+P** | UnigramPlus | 播放或暂停当前正在播放的语音消息 |
-| **ALT+S** | UnigramPlus | 提高或降低语音消息播放速度 |
+| **ALT+P** | Unigram Ultra | 播放或暂停当前正在播放的语音消息 |
+| **ALT+S** | Unigram Ultra | 提高或降低语音消息播放速度 |
 | **Ctrl+Shift+W** | Unigram（官方文档未列出） | 关闭音频播放器 |
-| **ALT+E** | UnigramPlus | 关闭音频播放器 |
+| **ALT+E** | Unigram Ultra | 关闭音频播放器 |
 | **Ctrl+Shift+A** | Unigram（官方文档未列出） | 播放音频播放器中的上一条语音消息或歌曲 |
 | **Ctrl+Shift+D** | Unigram（官方文档未列出） | 播放音频播放器中的下一条语音消息或歌曲 |
-| **NVDA+ALT+R** | UnigramPlus | 将语音消息转换为文本 |
-| **Ctrl+ALT+Right Arrow** | UnigramPlus | 快进语音消息 |
-| **Ctrl+ALT+Left Arrow** | UnigramPlus | 倒回语音消息 |
+| **NVDA+ALT+R** | Unigram Ultra | 将语音消息转换为文本 |
+| **Ctrl+ALT+Right Arrow** | Unigram Ultra | 快进语音消息 |
+| **Ctrl+ALT+Left Arrow** | Unigram Ultra | 倒回语音消息 |
 
 ### 录制消息
 
@@ -159,7 +158,7 @@ UnigramPlus 的声音文件位于插件的 `appModules\media` 文件夹。请打
 | **Ctrl+R (again)** | Unigram | 发送录制内容 |
 | **Ctrl+D** | Unigram | 停止录制 |
 | **Space (while recording) / Ctrl+P** | Unigram | 暂停录制 |
-| **Ctrl+Shift+R** | UnigramPlus | 在录制语音消息和视频消息之间切换 |
+| **Ctrl+Shift+R** | Unigram Ultra | 在录制语音消息和视频消息之间切换 |
 
 ### 通话
 
@@ -169,12 +168,12 @@ UnigramPlus 的声音文件位于插件的 `appModules\media` 文件夹。请打
 | **Ctrl+End** | Unigram | 拒绝来电 |
 | **Ctrl+Page Up** | Unigram | 切换相机 |
 | **Ctrl+Page Down** | Unigram | 切换麦克风 |
-| **ALT+Shift+C** | UnigramPlus | 如果是联系人则拨打电话，如果是群组则进入语音聊天 |
-| **ALT+Shift+V** | UnigramPlus | 按下视频通话按钮 |
-| **ALT+Y** | UnigramPlus | 接听来电 |
-| **ALT+N** | UnigramPlus | 如果有来电则按下“拒绝通话”按钮；如果正在通话则按下“结束通话”按钮；如果语音聊天处于活动状态则离开语音聊天。 |
-| **ALT+A** | UnigramPlus | 按下“麦克风静音或取消静音”按钮 |
-| **ALT+V** | UnigramPlus | 按下“启用或禁用摄像头”按钮 |
+| **ALT+Shift+C** | Unigram Ultra | 如果是联系人则拨打电话，如果是群组则进入语音聊天 |
+| **ALT+Shift+V** | Unigram Ultra | 按下视频通话按钮 |
+| **ALT+Y** | Unigram Ultra | 接听来电 |
+| **ALT+N** | Unigram Ultra | 如果有来电则按下“拒绝通话”按钮；如果正在通话则按下“结束通话”按钮；如果语音聊天处于活动状态则离开语音聊天。 |
+| **ALT+A** | Unigram Ultra | 按下“麦克风静音或取消静音”按钮 |
+| **ALT+V** | Unigram Ultra | 按下“启用或禁用摄像头”按钮 |
 
 ### 其他快捷键
 
@@ -188,20 +187,30 @@ UnigramPlus 的声音文件位于插件的 `appModules\media` 文件夹。请打
 | **Ctrl+L** | Unigram（官方文档未列出） | 锁定 Unigram |
 | **Ctrl+M** | Unigram（官方文档未列出） | 最小化 Unigram |
 | **Ctrl+J** | Unigram（官方文档未列出） | 打开下载 |
-| **ALT+T** | UnigramPlus | 读出已打开聊天的名称和状态 |
-| **NVDA+Alt+V** | UnigramPlus | 在只读窗口中打开 Unigram 和 UnigramPlus 的版本信息 |
-| **ALT+M** | UnigramPlus | 打开导航菜单 |
-| **ALT+O** | UnigramPlus | 在已打开的聊天、语音聊天或通话窗口中按下“更多选项”按钮 |
-| **ALT+Shift+M** | UnigramPlus | 打开 Unigram 设置 |
-| **ALT+Shift+P** | UnigramPlus | 打开当前聊天的个人资料 |
-| **ALT+L** | UnigramPlus | 启用当前聊天中新消息的自动读出 |
-| **ALT+H** | UnigramPlus | 显示所有 UnigramPlus 快捷键列表 |
-| **ALT+U** | UnigramPlus | 切换进度条读出 |
-| **ALT+Shift+L** | UnigramPlus | 将广播数据复制到剪贴板 |
-| **NVDA+ALT+U** | UnigramPlus | 打开 UnigramPlus 设置窗口 |
+| **ALT+T** | Unigram Ultra | 读出已打开聊天的名称和状态 |
+| **NVDA+Alt+V** | Unigram Ultra | 在只读窗口中打开 Unigram 和 Unigram Ultra 的版本信息 |
+| **ALT+M** | Unigram Ultra | 打开导航菜单 |
+| **ALT+O** | Unigram Ultra | 在已打开的聊天、语音聊天或通话窗口中按下“更多选项”按钮 |
+| **ALT+Shift+M** | Unigram Ultra | 打开 Unigram 设置 |
+| **ALT+Shift+P** | Unigram Ultra | 打开当前聊天的个人资料 |
+| **ALT+L** | Unigram Ultra | 启用当前聊天中新消息的自动读出 |
+| **ALT+H** | Unigram Ultra | 显示所有 Unigram Ultra 快捷键列表 |
+| **ALT+U** | Unigram Ultra | 切换进度条读出 |
+| **ALT+Shift+L** | Unigram Ultra | 将广播数据复制到剪贴板 |
+| **NVDA+ALT+U** | Unigram Ultra | 打开 Unigram Ultra 设置窗口 |
 <!-- shortcut-table-end -->
 
 ## 版本变更
+
+### Version 1.0.0
+
+* Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.
+* Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.
+* Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.
+* Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.
+* Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.
+* Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.
+* Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1.
 
 ### 版本 6.0.1beta1
 

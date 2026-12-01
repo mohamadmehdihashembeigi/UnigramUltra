@@ -325,4 +325,4 @@ def test_shift_alt_m_is_bound_and_documented():
 	source = SOURCE_PATH.read_text(encoding="utf-8")
 	assert '@script(description=_("Open Unigram settings"), gesture="kb:shift+alt+M")' in source
 	for manual in (ROOT / "readme.md", ROOT / "addon" / "doc" / "en" / "readme.md"):
-		assert "| **ALT+Shift+M** | UnigramPlus | Open Unigram settings |" in manual.read_text(encoding="utf-8")
+		assert "| **ALT+Shift+M** | Unigram Ultra | Open Unigram settings |" in manual.read_text(encoding="utf-8")

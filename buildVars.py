@@ -8,34 +8,34 @@ import changelog
 # Add-on information variables
 addon_info = AddonInfo(
 	# add-on Name/identifier, internal for NVDA
-	addon_name="unigramPlus",
+	addon_name="unigramUltra",
 	# Add-on summary/title, usually the user visible name of the add-on
 	# Translators: Summary/title for this add-on
 	# to be shown on installation and add-on information found in add-on store.
-	addon_summary=_("UnigramPlus"),
+	addon_summary=_("Unigram Ultra"),
 	# Add-on description
 	# Translators: Long description to be shown for this add-on on add-on information from add-on store.
 	addon_description=_(
-		"""This add-on adds a lot of hotkeys for quick navigation through the main elements of the Unigram application, convenient interaction with Chat messages, and also adds many small improvements that make working in Unigram much easier""",
+		"""Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), providing fast navigation shortcuts, reliable voice/media controls, improved Persian and multilingual support, and fixes for Unigram 13.x. Maintained by Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by Kostya Gladkiy and contributors.""",
 	),
 	# version
-	addon_version="6.0.1beta1",
+	addon_version="1.0.0",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store.
 	# Note: Edit changelog.py instead of this.
 	addon_changelog=changelog.value,
 	# Author(s)
-	addon_author="Kostya Gladkiy<gladkiy.kostya@gmail.com>",
+	addon_author="Mohamad Mehdi Hashembeigi <361111003+mohamadmehdihashembeigi@users.noreply.github.com>",
 	# URL for the add-on documentation support
-	addon_url="https://github.com/Kostya-Gladkiy/UnigramPlus",
+	addon_url="https://t.me/avanet_team",
 	# URL for the add-on repository where the source code can be found
-	addon_sourceURL="https://github.com/Kostya-Gladkiy/UnigramPlus",
+	addon_sourceURL="https://github.com/mohamadmehdihashembeigi/UnigramUltra",
 	# Documentation file name
 	addon_docFileName="readme.html",
 	# Minimum NVDA version supported (e.g. "2019.3.0", minor version is optional)
 	addon_minimumNVDAVersion="2021.2.0",
 	# Last NVDA version supported/tested (e.g. "2024.4.0", ideally more recent than minimum version)
-	addon_lastTestedNVDAVersion="2026.3.0",
+	addon_lastTestedNVDAVersion="2026.3.1",
 	# Add-on update channel (default is None, denoting stable releases,
 	# and for development releases, use "dev".)
 	# Do not change unless you know what you are doing!
@@ -49,12 +49,12 @@ addon_info = AddonInfo(
 # Define the python files that are the sources of your add-on.
 # You can either list every file (using ""/") as a path separator,
 # or use glob expressions.
-# For example to include all files with a ".py" extension from the "globalPlugins" dir of your add-on
+# For example to include all files with a ".py" extension from the "globalPlugins" dir of your addon
 # the list can be written as follows:
 # pythonSources = ["addon/globalPlugins/*.py"]
 # For more information on SCons Glob expressions please take a look at:
 # https://scons.org/doc/production/HTML/scons-user/apd.html
-pythonSources: list[str] = ["addon/appModules/*.py", "addon/GlobalPlugins/UnigramPlus/*.py"]
+pythonSources: list[str] = ["addon/appModules/*.py", "addon/GlobalPlugins/UnigramUltra/*.py"]
 
 # Files that contain strings for translation. Usually your python sources
 i18nSources: list[str] = pythonSources + ["buildVars.py", "changelog.py"]

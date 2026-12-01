@@ -6,8 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LOCALE_DIR = ROOT / "addon" / "locale"
 DOC_DIR = ROOT / "addon" / "doc"
-VERSION_REPORT = "Unigram version: {unigramVersion}.\nUnigramPlus version: {addonVersion}."
-VERSION_WINDOW_DESCRIPTION = "Open Unigram and UnigramPlus version information in a read-only window"
+VERSION_REPORT = "Unigram version: {unigramVersion}.\nUnigram Ultra version: {addonVersion}."
+VERSION_WINDOW_DESCRIPTION = "Open Unigram and Unigram Ultra version information in a read-only window"
 AUTO_FOCUS_LABEL = "Automatically move focus to the chat list when Unigram starts"
 NAVIGATION_MENU_UNAVAILABLE = "Navigation menu not available"
 OPEN_SETTINGS_DESCRIPTION = "Open Unigram settings"
@@ -22,7 +22,17 @@ MESSAGE_FIELD_CHAT_LABEL = (
 	"Announce the chat or topic a message will be sent to in the message edit field. "
 	"When unchecked, version 5.4 behavior is used and the field is announced without it"
 )
-# 6.0.1beta1: the author's UnigramPlus 6.0.0 merged, with this fork's features kept.
+# Unigram Ultra 1.0.0 changelog.
+ULTRA_CHANGELOG = (
+	"""- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.
+- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.
+- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.
+- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.
+- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.
+- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.
+- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."""
+)
+# Historical 6.0.1beta1 changelog kept in upstream PO catalogs.
 RELEASE_CHANGELOG = (
 	"""- Based on Kostya Gladkiy's UnigramPlus 6.0.0. The features this fork added in versions 5.5 to 5.8.7 and their settings are kept; where both fixed the same problem, the code of 6.0.0 is used.
 - New from 6.0.0: "Announce on chat list" in the UnigramPlus settings, which chooses whether muted and pinned chats, Premium and verified accounts and the online status are announced in the chat list; Alt+Up and Alt+Down Arrow announce the chat they switch to; the focus returns to a channel message after its comments are closed; Space opens or downloads a file in lists of files; and the Bosnian translation.
@@ -161,7 +171,7 @@ REQUIRED_TRANSLATIONS = {
 	"Saves file",
 	"Go to the end",
 	"Press \"More Options\" button in an open chat, voice chat, or call window",
-	"The new version of UnigramPlus is not compatible with this version of NVDA. Please update NVDA first.",
+	"The new version of Unigram Ultra is not compatible with this version of NVDA. Please update NVDA first.",
 	# Every language name in the "Interface language in Unigram" list (5.8.7).
 	*_interface_language_names(),
 }
@@ -235,16 +245,17 @@ def test_required_strings_are_translated_in_every_locale():
 		)
 
 
-def test_release_version_is_601beta1():
+def test_release_version_is_100():
 	build_vars = (ROOT / "buildVars.py").read_text(encoding="utf-8")
 	pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 	lockfile = (ROOT / "uv.lock").read_text(encoding="utf-8")
 
-	assert 'addon_version="6.0.1beta1"' in build_vars
-	assert 'addon_lastTestedNVDAVersion="2026.3.0"' in build_vars
-	assert 'version = "6.0.1beta1"' in pyproject
-	# uv writes the normalized (PEP 440) version
-	assert 'name = "unigramplus"\nversion = "6.0.1b1"' in lockfile
+	assert 'addon_name="unigramUltra"' in build_vars
+	assert 'addon_version="1.0.0"' in build_vars
+	assert 'addon_lastTestedNVDAVersion="2026.3.1"' in build_vars
+	assert 'name = "unigramultra"' in pyproject
+	assert 'version = "1.0.0"' in pyproject
+	assert 'name = "unigramultra"\nversion = "1.0.0"' in lockfile
 
 	# addon/manifest.ini is a gitignored build artifact and may be stale, so the
 	# template is what gets checked: it is what carries addon_version into the build.
@@ -252,11 +263,11 @@ def test_release_version_is_601beta1():
 	assert "version = {addon_version}" in template
 
 
-def test_catalogs_keep_the_601beta1_translation_metadata():
+def test_catalogs_keep_the_100_translation_metadata():
 	for locale_dir in sorted(path for path in LOCALE_DIR.iterdir() if path.is_dir()):
 		catalog_path = locale_dir / "LC_MESSAGES" / "nvda.po"
 		catalog = catalog_path.read_text(encoding="utf-8")
-		assert '"Project-Id-Version: UnigramPlus 6.0.1beta1\\n"' in catalog
+		assert '"Project-Id-Version: Unigram Ultra 1.0.0\\n"' in catalog
 
 
 def test_current_release_changelog_comes_from_the_changelog_source():
@@ -264,8 +275,8 @@ def test_current_release_changelog_comes_from_the_changelog_source():
 	namespace = {}
 	exec(compile(changelog, "changelog.py", "exec"), namespace)
 
-	assert namespace["value"] == RELEASE_CHANGELOG
-	for marker in ("6.0.0", "5.8.7", "Alt+P", "Alt+E", "Alt+End", "Alt+O", "Ctrl+S", "Ctrl+Shift+C", "Ctrl+D", "Ctrl+R", "Unigram 13.3", "Unigram 11.13.2", "Telegram Desktop", "Alt+2"):
+	assert namespace["value"] == ULTRA_CHANGELOG
+	for marker in ("Unigram Ultra 1.0.0", "@avanet_team", "NVDA+Ctrl+1..0", "CallTitleBarIndicator", "UnigramUltra.ini", "2026.3.1"):
 		assert marker in changelog, marker
 
 
@@ -491,7 +502,7 @@ def test_every_localized_manual_has_587_586_585_584_583_582_581_and_580_changelo
 		for marker in ("Ctrl+Shift+Space", "Ctrl+Shift+W", "Ctrl+Shift+A", "Ctrl+Shift+D"):
 			assert marker in list_note, (manual, marker)
 		# The shortcut table names Ctrl+Shift+R as the catalog describes the script.
-		row = f"| **Ctrl+Shift+R** | UnigramPlus | {entries[SWITCH_RECORDING_DESCRIPTION]} |"
+		row = f"| **Ctrl+Shift+R** | Unigram Ultra | {entries[SWITCH_RECORDING_DESCRIPTION]} |"
 		assert text.count(row) == 1, manual
 		assert text.index(row) < text.index("<!-- shortcut-table-end -->"), manual
 		version_586 = text.index("5.8.6")
@@ -515,7 +526,7 @@ def test_every_localized_manual_has_587_586_585_584_583_582_581_and_580_changelo
 			assert marker in settings_note, (manual, marker)
 		assert entries[SETTINGS_UNAVAILABLE].rstrip(".") in settings_note, manual
 		# The shortcut table names it as the catalog describes the script.
-		row = f"| **ALT+Shift+M** | UnigramPlus | {entries[OPEN_SETTINGS_DESCRIPTION]} |"
+		row = f"| **ALT+Shift+M** | Unigram Ultra | {entries[OPEN_SETTINGS_DESCRIPTION]} |"
 		assert text.count(row) == 1, manual
 		assert text.index(row) < text.index("<!-- shortcut-table-end -->"), manual
 		version_585 = text.index("5.8.5")

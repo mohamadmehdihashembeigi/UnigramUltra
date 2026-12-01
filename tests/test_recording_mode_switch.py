@@ -388,7 +388,7 @@ def test_ctrl_shift_r_and_alt_shift_a_are_bound_and_documented():
 	assert 'gesture="kb:control+shift+A"' not in source
 	for manual in (ROOT / "readme.md", ROOT / "addon" / "doc" / "en" / "readme.md"):
 		text = manual.read_text(encoding="utf-8")
-		assert "| **Ctrl+Shift+R** | UnigramPlus | Switch between recording voice and video messages |" in text
-		assert '| **ALT+Shift+A** | UnigramPlus | Press "Attach file" button |' in text
+		assert "| **Ctrl+Shift+R** | Unigram Ultra | Switch between recording voice and video messages |" in text
+		assert '| **ALT+Shift+A** | Unigram Ultra | Press "Attach file" button |' in text
 		assert "The focus stays on the button" in text
 		assert "puts the focus back" not in text

@@ -1,11 +1,9 @@
-# UnigramPlus
+# Unigram Ultra
 
-* Autor: Kostya Gladkiy (Ucraina)
-* [Canal de Telegram](https://t.me/unigramPlus)
-* Telegram: @unigramPlus
-* link de donații: [https://unigramplus.diaka.ua/donate](https://unigramplus.diaka.ua/donate)
-* PayPal: gladkiy.kostya@gmail.com
-
+* Maintainer: Mohamad Mehdi Hashembeigi
+* Telegram: [@avanet_team](https://t.me/avanet_team)
+* GitHub: [mohamadmehdihashembeigi/UnigramUltra](https://github.com/mohamadmehdihashembeigi/UnigramUltra)
+* License: GPL 2 — based on UnigramPlus by Kostya Gladkiy and contributors.
 
 Utilizează Unigram într-un mod mai confortabil și mai productiv. Acest addon oferă multe taste rapide pentru o utilizare rapidă și confortabilă a Unigram și aduce o mulțime de mici îmbunătățiri.
 ##Unele dintre îmbunătățirile majore sunt:
@@ -21,20 +19,19 @@ Utilizează Unigram într-un mod mai confortabil și mai productiv. Acest addon 
 * Acest add-on îți permite să dezactivezi complet anunțarea barelor de progres, precum și să dezactivați doar anunțarea barei de progres pentru redarea mesajelor vocale.
 
 ## Sunete personalizate
-Sunetele UnigramPlus se află în folderul `appModules\media` al suplimentului. Deschideți Setări NVDA > UnigramPlus și apăsați **Deschide folderul de sunete UnigramPlus**. Pentru a personaliza un sunet, copiați în acel folder fișierul WAV de înlocuire cu același nume ca sunetul pe care doriți să îl schimbați, apoi reporniți NVDA sau reîncărcați suplimentele. Actualizările suplimentului pot restaura sunetele incluse, așa că păstrați o copie a fișierelor personalizate.
+Sunetele Unigram Ultra se află în folderul `appModules\media` al suplimentului. Deschideți Setări NVDA > Unigram Ultra și apăsați **Deschide folderul de sunete Unigram Ultra**. Pentru a personaliza un sunet, copiați în acel folder fișierul WAV de înlocuire cu același nume ca sunetul pe care doriți să îl schimbați, apoi reporniți NVDA sau reîncărcați suplimentele. Actualizările suplimentului pot restaura sunetele incluse, așa că păstrați o copie a fișierelor personalizate.
 
 ##Informații despre posibilitatea de a face donații către dezvoltator:
-Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai important, posibilitatea de a sprijini financiar dezvoltatorul și, astfel, de a-l motiva să dezvolte în continuare acest add-on, poți face acest lucru transferând o sumă mică la următoarele detalii bancare: [link de donații](https://unigramplus.diaka.ua/donate), sau numărul de card este 5169360009004502(Ucraina).
 
 <!-- shortcut-table-start -->
 ## Lista de taste rapide:
 
-> In the Category column, `UnigramPlus` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
+> In the Category column, `Unigram Ultra` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
 
 > `Unigram (nedocumentat)` identifică scurtăturile implementate în sursa actuală Unigram, dar care nu sunt încă enumerate în Shortcuts.md oficial.
 
 > [!TIP]
-> You can customize UnigramPlus shortcuts from NVDA menu > Preferences > Input gestures.
+> You can customize Unigram Ultra shortcuts from NVDA menu > Preferences > Input gestures.
 
 ### Navigare între conversații
 
@@ -44,17 +41,17 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 | **Ctrl+Shift+Tab / Alt+Arrow Down / Ctrl+Page Down** | Unigram | Previous chat |
 | **Ctrl+Alt+Home** | Unigram (nedocumentat) | Prima conversație |
 | **Ctrl+Alt+End** | Unigram (nedocumentat) | Ultima conversație |
-| **Ctrl+Alt+Up/Down** | UnigramPlus | Mergi la chatul următor sau anterior cu mențiuni necitite |
-| **ALT+Down Arrow** | UnigramPlus | Mergi la conversația următoare din listă |
-| **ALT+Up Arrow** | UnigramPlus | Mergi la conversația anterioară din listă |
-| **ALT+1** | UnigramPlus | Mută focalizarea pe lista chat-urilor |
-| **ALT+2** | UnigramPlus | Mută focalizarea la ultimul mesaj dintr-un chat deschis |
-| **ALT+End** | UnigramPlus | Mergi la sfârșit |
-| **ALT+3** | UnigramPlus | Mută focalizarea pe eticheta "Mesaje necitite" |
-| **ALT+4** | UnigramPlus | Mută focalizarea la lista de foldere de chat |
-| **ALT+5** | UnigramPlus | Mută focalizarea pe profilul deschis |
-| **ALT+6** | UnigramPlus | Focalizează-te pe lista cu subiectele grupului |
-| **ALT+D** | UnigramPlus | Focalizează-te în câmpul de editare. Dacă deja ești focalizat în câmpul de editare, atunci, după apăsarea acestei scurtături, te vei focaliza în locul în care erai înainte. |
+| **Ctrl+Alt+Up/Down** | Unigram Ultra | Mergi la chatul următor sau anterior cu mențiuni necitite |
+| **ALT+Down Arrow** | Unigram Ultra | Mergi la conversația următoare din listă |
+| **ALT+Up Arrow** | Unigram Ultra | Mergi la conversația anterioară din listă |
+| **ALT+1** | Unigram Ultra | Mută focalizarea pe lista chat-urilor |
+| **ALT+2** | Unigram Ultra | Mută focalizarea la ultimul mesaj dintr-un chat deschis |
+| **ALT+End** | Unigram Ultra | Mergi la sfârșit |
+| **ALT+3** | Unigram Ultra | Mută focalizarea pe eticheta "Mesaje necitite" |
+| **ALT+4** | Unigram Ultra | Mută focalizarea la lista de foldere de chat |
+| **ALT+5** | Unigram Ultra | Mută focalizarea pe profilul deschis |
+| **ALT+6** | Unigram Ultra | Focalizează-te pe lista cu subiectele grupului |
+| **ALT+D** | Unigram Ultra | Focalizează-te în câmpul de editare. Dacă deja ești focalizat în câmpul de editare, atunci, după apăsarea acestei scurtături, te vei focaliza în locul în care erai înainte. |
 
 ### Căutare
 
@@ -64,9 +61,9 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 | **Ctrl+F** | Unigram | Messages search per chat |
 | **Ctrl+Shift+F** | Unigram (nedocumentat) | Chat search |
 | **Search key** | Unigram (nedocumentat) | Caută în pagina curentă |
-| **ALT+I** | UnigramPlus | Go to the list with search results |
-| **F3** | UnigramPlus | Go to the next search result |
-| **Shift+F3** | UnigramPlus | Go to the previous search result |
+| **ALT+I** | Unigram Ultra | Go to the list with search results |
+| **F3** | Unigram Ultra | Go to the next search result |
+| **Shift+F3** | Unigram Ultra | Go to the previous search result |
 
 ### Text selectat în zona de tastare
 
@@ -110,33 +107,33 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 
 | Scurtătură | Categorie | Acțiune |
 |---|---|---|
-| **Space** | UnigramPlus | Play or stop the focused voice or video message, or open media attached to the message |
-| **Ctrl+C** | UnigramPlus | Copiază mesajul dacă acesta conține text. Dacă ești focalizat pe un link, acesta va fi copiat. |
-| **Ctrl+Shift+C** | UnigramPlus | Copiază mesaj cu formatarea păstrată |
-| **ALT+Q** | UnigramPlus | Apasă butonul "Instant View", dacă este inclus în mesajul curent |
-| **ALT+Delete** | UnigramPlus | Șterge un mesaj sau un chat |
-| **Shift+Delete** | UnigramPlus | Șterge mesajul sau chat-ul din ambele părți |
+| **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
+| **Ctrl+C** | Unigram Ultra | Copiază mesajul dacă acesta conține text. Dacă ești focalizat pe un link, acesta va fi copiat. |
+| **Ctrl+Shift+C** | Unigram Ultra | Copiază mesaj cu formatarea păstrată |
+| **ALT+Q** | Unigram Ultra | Apasă butonul "Instant View", dacă este inclus în mesajul curent |
+| **ALT+Delete** | Unigram Ultra | Șterge un mesaj sau un chat |
+| **Shift+Delete** | Unigram Ultra | Șterge mesajul sau chat-ul din ambele părți |
 | **Delete** | Unigram (nedocumentat) | Șterge mesajul selectat sau focalizat |
-| **Ctrl+ALT+C** | UnigramPlus | Deschide comentariile |
-| **Enter** | UnigramPlus | Răspunde la mesaj |
-| **ALT+F** | UnigramPlus | Redirecționează mesaj |
-| **Backspace** | UnigramPlus | Editare mesaj |
-| **ALT+Shift+R** | UnigramPlus | Marchează un chat ca citit |
-| **Ctrl+Space** | UnigramPlus | Comută la modul de selectare |
-| **Ctrl+S** | UnigramPlus | Salvează fișierul |
-| **Unassigned** | UnigramPlus | Fixează un mesaj sau un chat |
-| **Left Arrow** | UnigramPlus | Anunță mesajul original, cel la care s-a răspuns |
-| **Right Arrow** | UnigramPlus | Move to the next media attachment in the focused message |
-| **ALT+C** | UnigramPlus | Afișează textul mesajului într-o fereastră popup |
-| **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
-| **ALT+[** | UnigramPlus | Comută anunțarea anteturilor mesajelor înainte sau după conținutul mesajului |
-| **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **ALT+Shift+A** | UnigramPlus | Apasă butonul de atașare |
+| **Ctrl+ALT+C** | Unigram Ultra | Deschide comentariile |
+| **Enter** | Unigram Ultra | Răspunde la mesaj |
+| **ALT+F** | Unigram Ultra | Redirecționează mesaj |
+| **Backspace** | Unigram Ultra | Editare mesaj |
+| **ALT+Shift+R** | Unigram Ultra | Marchează un chat ca citit |
+| **Ctrl+Space** | Unigram Ultra | Comută la modul de selectare |
+| **Ctrl+S** | Unigram Ultra | Salvează fișierul |
+| **Unassigned** | Unigram Ultra | Fixează un mesaj sau un chat |
+| **Left Arrow** | Unigram Ultra | Anunță mesajul original, cel la care s-a răspuns |
+| **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
+| **ALT+C** | Unigram Ultra | Afișează textul mesajului într-o fereastră popup |
+| **ALT+W** | Unigram Ultra | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
+| **ALT+[** | Unigram Ultra | Comută anunțarea anteturilor mesajelor înainte sau după conținutul mesajului |
+| **NVDA+Ctrl+0-9** | Unigram Ultra | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
+| **ALT+Shift+A** | Unigram Ultra | Apasă butonul de atașare |
 | **Ctrl+Shift+E** | Unigram (nedocumentat) | Deschide selectorul de emoji |
 | **Ctrl+Shift+G** | Unigram (nedocumentat) | Deschide selectorul de GIF-uri |
 | **Ctrl+Shift+S** | Unigram (nedocumentat) | Deschide selectorul de stickere |
 | **Ctrl+O** | Unigram (nedocumentat) | Deschide selectorul de fișiere pentru a trimite documente |
-| **Ctrl+N** | UnigramPlus | Apasă butonul de chat nou |
+| **Ctrl+N** | Unigram Ultra | Apasă butonul de chat nou |
 | **Arrow Up** | Unigram | Edit last sent message |
 | **Ctrl+Arrow Up** | Unigram | Reply to last sent message |
 | **Esc / Alt+Arrow Left** | Unigram | Go back |
@@ -147,15 +144,15 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 | Scurtătură | Categorie | Acțiune |
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (nedocumentat) | Pune pe pauză sau reia mesajul vocal care se redă acum |
-| **ALT+P** | UnigramPlus | Pune pe pauză sau reia mesajul vocal care se redă acum |
-| **ALT+S** | UnigramPlus | Mărește sau micșorează viteza de redare a mesajelor vocale |
+| **ALT+P** | Unigram Ultra | Pune pe pauză sau reia mesajul vocal care se redă acum |
+| **ALT+S** | Unigram Ultra | Mărește sau micșorează viteza de redare a mesajelor vocale |
 | **Ctrl+Shift+W** | Unigram (nedocumentat) | Închide playerul audio |
-| **ALT+E** | UnigramPlus | Închide playerul audio |
+| **ALT+E** | Unigram Ultra | Închide playerul audio |
 | **Ctrl+Shift+A** | Unigram (nedocumentat) | Redă mesajul vocal sau melodia anterioară din playerul audio |
 | **Ctrl+Shift+D** | Unigram (nedocumentat) | Redă mesajul vocal sau melodia următoare din playerul audio |
-| **NVDA+ALT+R** | UnigramPlus | Convertește acest mesaj în text |
-| **Ctrl+ALT+Right Arrow** | UnigramPlus | Avansarea rapidă a unui mesaj vocal |
-| **Ctrl+ALT+Left Arrow** | UnigramPlus | Derulare înapoi a mesajului vocal |
+| **NVDA+ALT+R** | Unigram Ultra | Convertește acest mesaj în text |
+| **Ctrl+ALT+Right Arrow** | Unigram Ultra | Avansarea rapidă a unui mesaj vocal |
+| **Ctrl+ALT+Left Arrow** | Unigram Ultra | Derulare înapoi a mesajului vocal |
 
 ### Înregistrarea mesajelor
 
@@ -165,7 +162,7 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
-| **Ctrl+Shift+R** | UnigramPlus | Comută între înregistrarea mesajelor vocale și a mesajelor video |
+| **Ctrl+Shift+R** | Unigram Ultra | Comută între înregistrarea mesajelor vocale și a mesajelor video |
 
 ### Apeluri
 
@@ -175,12 +172,12 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 | **Ctrl+End** | Unigram | Reject incoming call |
 | **Ctrl+Page Up** | Unigram | Toggle camera |
 | **Ctrl+Page Down** | Unigram | Toggle microphone |
-| **ALT+Shift+C** | UnigramPlus | Apelează dacă este vorba de un contact sau intră într-un chat vocal dacă este vorba de un grup |
-| **ALT+Shift+V** | UnigramPlus | Apasă butonul de apelare video |
-| **ALT+Y** | UnigramPlus | Răspunde la apel |
-| **ALT+N** | UnigramPlus | Apasă butonul "Decline call" (Refuz apel) dacă există un apel primit, butonul "End call" (Terminare apel) dacă un apel qeste în desfășurare sau părăsește chat-ul vocal dacă acesta este activ. |
-| **ALT+A** | UnigramPlus | Apasă butonul "Mute/unmute microfon" |
-| **ALT+V** | UnigramPlus | Apasă butonul de comutare a camerei |
+| **ALT+Shift+C** | Unigram Ultra | Apelează dacă este vorba de un contact sau intră într-un chat vocal dacă este vorba de un grup |
+| **ALT+Shift+V** | Unigram Ultra | Apasă butonul de apelare video |
+| **ALT+Y** | Unigram Ultra | Răspunde la apel |
+| **ALT+N** | Unigram Ultra | Apasă butonul "Decline call" (Refuz apel) dacă există un apel primit, butonul "End call" (Terminare apel) dacă un apel qeste în desfășurare sau părăsește chat-ul vocal dacă acesta este activ. |
+| **ALT+A** | Unigram Ultra | Apasă butonul "Mute/unmute microfon" |
+| **ALT+V** | Unigram Ultra | Apasă butonul de comutare a camerei |
 
 ### Alte scurtături
 
@@ -194,20 +191,30 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 | **Ctrl+L** | Unigram (nedocumentat) | Blochează Unigram |
 | **Ctrl+M** | Unigram (nedocumentat) | Minimizează Unigram |
 | **Ctrl+J** | Unigram (nedocumentat) | Deschide descărcările |
-| **ALT+T** | UnigramPlus | Anunță numele și starea unui chat deschis |
-| **NVDA+Alt+V** | UnigramPlus | Deschide informațiile despre versiunile Unigram și UnigramPlus într-o fereastră doar în citire |
-| **ALT+M** | UnigramPlus | Deschide meniul de navigare |
-| **ALT+O** | UnigramPlus | Apasă butonul "Mai multe opțiuni" într-o conversație deschisă, un chat vocal sau o fereastră de apel |
-| **ALT+Shift+M** | UnigramPlus | Deschide setările Unigram |
-| **ALT+Shift+P** | UnigramPlus | Deschide profilul de chat curent |
-| **ALT+L** | UnigramPlus | Activează citirea automată a mesajelor într-un chat |
-| **ALT+H** | UnigramPlus | Afișează o listă cu toate comenzile rapide UnigramPlus |
-| **ALT+U** | UnigramPlus | Comută enunțarea barelor de progres |
-| **ALT+Shift+L** | UnigramPlus | Copiază datele pentru difuzare în clipboard |
-| **NVDA+ALT+U** | UnigramPlus | Deschide setările UnigramPlus |
+| **ALT+T** | Unigram Ultra | Anunță numele și starea unui chat deschis |
+| **NVDA+Alt+V** | Unigram Ultra | Deschide informațiile despre versiunile Unigram și Unigram Ultra într-o fereastră doar în citire |
+| **ALT+M** | Unigram Ultra | Deschide meniul de navigare |
+| **ALT+O** | Unigram Ultra | Apasă butonul "Mai multe opțiuni" într-o conversație deschisă, un chat vocal sau o fereastră de apel |
+| **ALT+Shift+M** | Unigram Ultra | Deschide setările Unigram |
+| **ALT+Shift+P** | Unigram Ultra | Deschide profilul de chat curent |
+| **ALT+L** | Unigram Ultra | Activează citirea automată a mesajelor într-un chat |
+| **ALT+H** | Unigram Ultra | Afișează o listă cu toate comenzile rapide Unigram Ultra |
+| **ALT+U** | Unigram Ultra | Comută enunțarea barelor de progres |
+| **ALT+Shift+L** | Unigram Ultra | Copiază datele pentru difuzare în clipboard |
+| **NVDA+ALT+U** | Unigram Ultra | Deschide setările Unigram Ultra |
 <!-- shortcut-table-end -->
 
 ##Lista de modificări:
+
+### Version 1.0.0
+
+* Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.
+* Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.
+* Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.
+* Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.
+* Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.
+* Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.
+* Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1.
 
 ### Versiunea 6.0.1beta1
 

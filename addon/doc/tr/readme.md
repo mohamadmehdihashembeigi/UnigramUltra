@@ -1,10 +1,11 @@
-# Unigram Plus
+# Unigram Ultra
+
+* Maintainer: Mohamad Mehdi Hashembeigi
+* Telegram: [@avanet_team](https://t.me/avanet_team)
+* GitHub: [mohamadmehdihashembeigi/UnigramUltra](https://github.com/mohamadmehdihashembeigi/UnigramUltra)
+* License: GPL 2 — based on UnigramPlus by Kostya Gladkiy and contributors.
 
 * Geliştirici: Kostya Gladkiy (Ukrayna)
-* [Telegram kanalı] (https://t.me/unigramPlus)
-* Telegram: @unigramPlus
-* Bağışta bulunmak için bağlantı: [https://unigramplus.diaka.ua/donate # # # # # # # https://unigramplus.diaka.ua/donate)
-* PayPal: gladkiy.kostya@gmail.com
 
 Unigram'da işinizi daha rahat hale getirin. Bu eklenti, Unigram'da hızlı ve kolay kullanım için birçok kısayol tuşu ve iyileştirme ekler.
 ## İşte önemli geliştirmelerden bazıları:
@@ -19,20 +20,17 @@ Unigram'da işinizi daha rahat hale getirin. Bu eklenti, Unigram'da hızlı ve k
 * Eklenti sayesinde  Aşama çubuklarının sesini tamamen kapata bilirsiniz  veya sadece    sesli mesaj Aşama  çubuklarının sesini kapata  bilirsiniz.
 
 ## Özel sesler
-UnigramPlus sesleri eklentinin `appModules\media` klasöründe bulunur. NVDA Ayarları > UnigramPlus bölümünü açın ve **UnigramPlus sesler klasörünü aç** düğmesine basın. Bir sesi özelleştirmek için değiştirmek istediğiniz sesle aynı ada sahip WAV dosyanızı bu klasöre kopyalayın, ardından NVDA'yı yeniden başlatın veya eklentileri yeniden yükleyin. Eklenti güncellemeleri yerleşik sesleri geri getirebilir; özel dosyalarınızın bir kopyasını saklayın.
-
-## Geliştiriciye bağış hakkında bilgi:
-Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve böylece bu eklentiyi geliştirmeye devam etmesi için onu motive etmek  istiyorsunuzsa bunu aşağıdaki ayrıntılara göre küçük bir miktar  göndere bilirsiniz: [bağış linki](https://unigramplus.diaka.ua/donate),veya kart numarası - 5169360009004502(Ukrayna).
+Unigram Ultra sesleri eklentinin `appModules\media` klasöründe bulunur. NVDA Ayarları > Unigram Ultra bölümünü açın ve **Unigram Ultra sesler klasörünü aç** düğmesine basın. Bir sesi özelleştirmek için değiştirmek istediğiniz sesle aynı ada sahip WAV dosyanızı bu klasöre kopyalayın, ardından NVDA'yı yeniden başlatın veya eklentileri yeniden yükleyin. Eklenti güncellemeleri yerleşik sesleri geri getirebilir; özel dosyalarınızın bir kopyasını saklayın.
 
 <!-- shortcut-table-start -->
 ## Kısayol listesi:
 
-> In the Category column, `UnigramPlus` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
+> In the Category column, `Unigram Ultra` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
 
 > `Unigram (belgelenmemiş)`, mevcut Unigram kaynak kodunda uygulanmış ancak resmî Shortcuts.md dosyasında henüz listelenmemiş kısayolları belirtir.
 
 > [!TIP]
-> You can customize UnigramPlus shortcuts from NVDA menu > Preferences > Input gestures.
+> You can customize Unigram Ultra shortcuts from NVDA menu > Preferences > Input gestures.
 
 ### Sohbetler arasında gezinme
 
@@ -42,17 +40,17 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 | **Ctrl+Shift+Tab / Alt+Arrow Down / Ctrl+Page Down** | Unigram | Previous chat |
 | **Ctrl+Alt+Home** | Unigram (belgelenmemiş) | İlk sohbet |
 | **Ctrl+Alt+End** | Unigram (belgelenmemiş) | Son sohbet |
-| **Ctrl+Alt+Up/Down** | UnigramPlus | Okunmamış bahsetmeleri olan sonraki veya önceki sohbete git |
-| **ALT+Down Arrow** | UnigramPlus | Listedeki sonraki sohbete git |
-| **ALT+Up Arrow** | UnigramPlus | Listedeki önceki sohbete git |
-| **ALT+1** | UnigramPlus | Odağı sohbet listesine taşı |
-| **ALT+2** | UnigramPlus | Odağı sohbetteki son mesaja taşı |
-| **ALT+End** | UnigramPlus | Sonuna git |
-| **ALT+3** | UnigramPlus | Odağı "okunmamış mesajlar" etiketine taşı" |
-| **ALT+4** | UnigramPlus | Odağı klasör listesine taşı |
-| **ALT+5** | UnigramPlus | Odağı açık profile taşı |
-| **ALT+6** | UnigramPlus | Odağı grup konuları listesine taşı |
-| **ALT+D** | UnigramPlus | Odağı metin alanına taşıyın. Odak zaten metin alanındaysa, kısayol tuşlarına bastıktan sonra daha önce olduğu yere taşınır |
+| **Ctrl+Alt+Up/Down** | Unigram Ultra | Okunmamış bahsetmeleri olan sonraki veya önceki sohbete git |
+| **ALT+Down Arrow** | Unigram Ultra | Listedeki sonraki sohbete git |
+| **ALT+Up Arrow** | Unigram Ultra | Listedeki önceki sohbete git |
+| **ALT+1** | Unigram Ultra | Odağı sohbet listesine taşı |
+| **ALT+2** | Unigram Ultra | Odağı sohbetteki son mesaja taşı |
+| **ALT+End** | Unigram Ultra | Sonuna git |
+| **ALT+3** | Unigram Ultra | Odağı "okunmamış mesajlar" etiketine taşı" |
+| **ALT+4** | Unigram Ultra | Odağı klasör listesine taşı |
+| **ALT+5** | Unigram Ultra | Odağı açık profile taşı |
+| **ALT+6** | Unigram Ultra | Odağı grup konuları listesine taşı |
+| **ALT+D** | Unigram Ultra | Odağı metin alanına taşıyın. Odak zaten metin alanındaysa, kısayol tuşlarına bastıktan sonra daha önce olduğu yere taşınır |
 
 ### Arama
 
@@ -62,9 +60,9 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 | **Ctrl+F** | Unigram | Messages search per chat |
 | **Ctrl+Shift+F** | Unigram (belgelenmemiş) | Chat search |
 | **Search key** | Unigram (belgelenmemiş) | Geçerli sayfada ara |
-| **ALT+I** | UnigramPlus | Arama sonuçlarını içeren listeye gid |
-| **F3** | UnigramPlus | Bir sonraki arama sonucuna git |
-| **Shift+F3** | UnigramPlus | Bir önceki arama sonucuna git |
+| **ALT+I** | Unigram Ultra | Arama sonuçlarını içeren listeye gid |
+| **F3** | Unigram Ultra | Bir sonraki arama sonucuna git |
+| **Shift+F3** | Unigram Ultra | Bir önceki arama sonucuna git |
 
 ### Yazma alanındaki seçili metin
 
@@ -108,33 +106,33 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 
 | Kısayol | Kategori | İşlem |
 |---|---|---|
-| **Space** | UnigramPlus | Play or stop the focused voice or video message, or open media attached to the message |
-| **Ctrl+C** | UnigramPlus | Metin içeriyorsa, iletiyi kopyalayın. Odak bir bağlantı üzerindeyse, bağlantı kopyalanır |
-| **Ctrl+Shift+C** | UnigramPlus | Mesajları biçimlendirmesini koruyarak kopyala |
-| **ALT+Q** | UnigramPlus | Mevcut mesajda "Anlık görünüm" düğmesi varsa, tıklayın |
-| **ALT+Delete** | UnigramPlus | Mesajı veya sohbeti kaldır |
-| **Shift+Delete** | UnigramPlus | Her iki taraf için mesajı veya sohbeti kaldır |
+| **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
+| **Ctrl+C** | Unigram Ultra | Metin içeriyorsa, iletiyi kopyalayın. Odak bir bağlantı üzerindeyse, bağlantı kopyalanır |
+| **Ctrl+Shift+C** | Unigram Ultra | Mesajları biçimlendirmesini koruyarak kopyala |
+| **ALT+Q** | Unigram Ultra | Mevcut mesajda "Anlık görünüm" düğmesi varsa, tıklayın |
+| **ALT+Delete** | Unigram Ultra | Mesajı veya sohbeti kaldır |
+| **Shift+Delete** | Unigram Ultra | Her iki taraf için mesajı veya sohbeti kaldır |
 | **Delete** | Unigram (belgelenmemiş) | Seçili veya odaklanmış iletiyi sil |
-| **Ctrl+ALT+C** | UnigramPlus | Yorumları aç |
-| **Enter** | UnigramPlus | Mesajı yanıtla |
-| **ALT+F** | UnigramPlus | Mesajı ilet |
-| **Backspace** | UnigramPlus | Mesajı düzenle |
-| **ALT+Shift+R** | UnigramPlus | Sohbeti okundu olarak işaretle |
-| **Ctrl+Space** | UnigramPlus | Seçim moduna geç |
-| **Ctrl+S** | UnigramPlus | Dosyayı kaydeder |
-| **Unassigned** | UnigramPlus | Mesajı veya sohbeti sabitle |
-| **Left Arrow** | UnigramPlus | Yanıtlanan mesajı oku |
-| **Right Arrow** | UnigramPlus | Move to the next media attachment in the focused message |
-| **ALT+C** | UnigramPlus | Açılır pencerede mesaj metnini göster |
-| **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
-| **ALT+[** | UnigramPlus | Mesaj başlıklarının mesaj içeriğinden önce veya sonra seslendirilmesini değiştir |
-| **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **ALT+Shift+A** | UnigramPlus | "Dosya ekle" düğmesine basın |
+| **Ctrl+ALT+C** | Unigram Ultra | Yorumları aç |
+| **Enter** | Unigram Ultra | Mesajı yanıtla |
+| **ALT+F** | Unigram Ultra | Mesajı ilet |
+| **Backspace** | Unigram Ultra | Mesajı düzenle |
+| **ALT+Shift+R** | Unigram Ultra | Sohbeti okundu olarak işaretle |
+| **Ctrl+Space** | Unigram Ultra | Seçim moduna geç |
+| **Ctrl+S** | Unigram Ultra | Dosyayı kaydeder |
+| **Unassigned** | Unigram Ultra | Mesajı veya sohbeti sabitle |
+| **Left Arrow** | Unigram Ultra | Yanıtlanan mesajı oku |
+| **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
+| **ALT+C** | Unigram Ultra | Açılır pencerede mesaj metnini göster |
+| **ALT+W** | Unigram Ultra | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
+| **ALT+[** | Unigram Ultra | Mesaj başlıklarının mesaj içeriğinden önce veya sonra seslendirilmesini değiştir |
+| **NVDA+Ctrl+0-9** | Unigram Ultra | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
+| **ALT+Shift+A** | Unigram Ultra | "Dosya ekle" düğmesine basın |
 | **Ctrl+Shift+E** | Unigram (belgelenmemiş) | Emoji seçiciyi aç |
 | **Ctrl+Shift+G** | Unigram (belgelenmemiş) | GIF seçiciyi aç |
 | **Ctrl+Shift+S** | Unigram (belgelenmemiş) | Çıkartma seçiciyi aç |
 | **Ctrl+O** | Unigram (belgelenmemiş) | Belge göndermek için dosya seçiciyi aç |
-| **Ctrl+N** | UnigramPlus | "Yeni sohbet" düğmesine basın |
+| **Ctrl+N** | Unigram Ultra | "Yeni sohbet" düğmesine basın |
 | **Arrow Up** | Unigram | Edit last sent message |
 | **Ctrl+Arrow Up** | Unigram | Reply to last sent message |
 | **Esc / Alt+Arrow Left** | Unigram | Go back |
@@ -145,15 +143,15 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 | Kısayol | Kategori | İşlem |
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (belgelenmemiş) | Şu anda çalınan sesli mesajı Oynat / Duraklat |
-| **ALT+P** | UnigramPlus | Şu anda çalınan sesli mesajı Oynat / Duraklat |
-| **ALT+S** | UnigramPlus | Sesli mesaj çalma hızını hızlandırın/yavaşlatın |
+| **ALT+P** | Unigram Ultra | Şu anda çalınan sesli mesajı Oynat / Duraklat |
+| **ALT+S** | Unigram Ultra | Sesli mesaj çalma hızını hızlandırın/yavaşlatın |
 | **Ctrl+Shift+W** | Unigram (belgelenmemiş) | Ses oynatıcıyı kapat |
-| **ALT+E** | UnigramPlus | Ses oynatıcıyı kapat |
+| **ALT+E** | Unigram Ultra | Ses oynatıcıyı kapat |
 | **Ctrl+Shift+A** | Unigram (belgelenmemiş) | Ses oynatıcıda önceki sesli mesajı veya şarkıyı çal |
 | **Ctrl+Shift+D** | Unigram (belgelenmemiş) | Ses oynatıcıda sonraki sesli mesajı veya şarkıyı çal |
-| **NVDA+ALT+R** | UnigramPlus | Sesli mesajı metne dönüştür |
-| **Ctrl+ALT+Right Arrow** | UnigramPlus | Fast forward a voice message |
-| **Ctrl+ALT+Left Arrow** | UnigramPlus | Rewind voice message |
+| **NVDA+ALT+R** | Unigram Ultra | Sesli mesajı metne dönüştür |
+| **Ctrl+ALT+Right Arrow** | Unigram Ultra | Fast forward a voice message |
+| **Ctrl+ALT+Left Arrow** | Unigram Ultra | Rewind voice message |
 
 ### Mesaj kaydı
 
@@ -163,7 +161,7 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
-| **Ctrl+Shift+R** | UnigramPlus | Sesli mesaj ve görüntülü mesaj kaydı arasında geçiş yap |
+| **Ctrl+Shift+R** | Unigram Ultra | Sesli mesaj ve görüntülü mesaj kaydı arasında geçiş yap |
 
 ### Aramalar
 
@@ -173,12 +171,12 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 | **Ctrl+End** | Unigram | Reject incoming call |
 | **Ctrl+Page Up** | Unigram | Toggle camera |
 | **Ctrl+Page Down** | Unigram | Toggle microphone |
-| **ALT+Shift+C** | UnigramPlus | Özel bir sohbet ise arayın veya bir grup ise sesli sohbete giriş yapın |
-| **ALT+Shift+V** | UnigramPlus | Görüntülü arama düğmesine tıklayın |
-| **ALT+Y** | UnigramPlus | Aramayı Cevapla |
-| **ALT+N** | UnigramPlus | Gelen bir çağrı geldiğinde "aramayı Reddet" düğmesine tıklayın arama devam ederse" aramayı Sonlandır " düğmesine tıklayın veya sesli sohbet etkinse Sesli sohbetten ayrılın. |
-| **ALT+A** | UnigramPlus | Mikrofonu" "Aç/kapat düğmesine tıklayın |
-| **ALT+V** | UnigramPlus | "Kamerayı etkinleştir / devre dışı bırak" düğmesine basın |
+| **ALT+Shift+C** | Unigram Ultra | Özel bir sohbet ise arayın veya bir grup ise sesli sohbete giriş yapın |
+| **ALT+Shift+V** | Unigram Ultra | Görüntülü arama düğmesine tıklayın |
+| **ALT+Y** | Unigram Ultra | Aramayı Cevapla |
+| **ALT+N** | Unigram Ultra | Gelen bir çağrı geldiğinde "aramayı Reddet" düğmesine tıklayın arama devam ederse" aramayı Sonlandır " düğmesine tıklayın veya sesli sohbet etkinse Sesli sohbetten ayrılın. |
+| **ALT+A** | Unigram Ultra | Mikrofonu" "Aç/kapat düğmesine tıklayın |
+| **ALT+V** | Unigram Ultra | "Kamerayı etkinleştir / devre dışı bırak" düğmesine basın |
 
 ### Diğer kısayollar
 
@@ -192,20 +190,30 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 | **Ctrl+L** | Unigram (belgelenmemiş) | Unigram'ı kilitle |
 | **Ctrl+M** | Unigram (belgelenmemiş) | Unigram'ı simge durumuna küçült |
 | **Ctrl+J** | Unigram (belgelenmemiş) | İndirilenleri aç |
-| **ALT+T** | UnigramPlus | Açık bir sohbetin adını ve durumunu duyur |
-| **NVDA+Alt+V** | UnigramPlus | Unigram ve UnigramPlus sürüm bilgilerini salt okunur bir pencerede aç |
-| **ALT+M** | UnigramPlus | Gezinti menüsünü aç |
-| **ALT+O** | UnigramPlus | Açık bir sohbette, sesli sohbette veya arama penceresinde "Diğer seçenekler" düğmesine basar |
-| **ALT+Shift+M** | UnigramPlus | Unigram ayarlarını aç |
-| **ALT+Shift+P** | UnigramPlus | Mevcut sohbetin profilini aç |
-| **ALT+L** | UnigramPlus | Mevcut sohbette yeni mesajların otomatik olarak okunmasını etkinleştir |
-| **ALT+H** | UnigramPlus | Tüm UnigramPlus kısayollarının listesini göster |
-| **ALT+U** | UnigramPlus | Aşama çubuğu bildirimlerini değiştir |
-| **ALT+Shift+L** | UnigramPlus | Yayın yapmak için gerekli verileri panoya kopyala |
-| **NVDA+ALT+U** | UnigramPlus | UnigramPlus ayarları penceresini aç |
+| **ALT+T** | Unigram Ultra | Açık bir sohbetin adını ve durumunu duyur |
+| **NVDA+Alt+V** | Unigram Ultra | Unigram ve Unigram Ultra sürüm bilgilerini salt okunur bir pencerede aç |
+| **ALT+M** | Unigram Ultra | Gezinti menüsünü aç |
+| **ALT+O** | Unigram Ultra | Açık bir sohbette, sesli sohbette veya arama penceresinde "Diğer seçenekler" düğmesine basar |
+| **ALT+Shift+M** | Unigram Ultra | Unigram ayarlarını aç |
+| **ALT+Shift+P** | Unigram Ultra | Mevcut sohbetin profilini aç |
+| **ALT+L** | Unigram Ultra | Mevcut sohbette yeni mesajların otomatik olarak okunmasını etkinleştir |
+| **ALT+H** | Unigram Ultra | Tüm Unigram Ultra kısayollarının listesini göster |
+| **ALT+U** | Unigram Ultra | Aşama çubuğu bildirimlerini değiştir |
+| **ALT+Shift+L** | Unigram Ultra | Yayın yapmak için gerekli verileri panoya kopyala |
+| **NVDA+ALT+U** | Unigram Ultra | Unigram Ultra ayarları penceresini aç |
 <!-- shortcut-table-end -->
 
 ##Değişiklik listesi:
+
+### Version 1.0.0
+
+* Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.
+* Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.
+* Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.
+* Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.
+* Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.
+* Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.
+* Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1.
 
 ### Sürüm 6.0.1beta1
 

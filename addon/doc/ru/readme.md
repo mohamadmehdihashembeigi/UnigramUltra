@@ -1,11 +1,9 @@
-# Unigram Plus
+# Unigram Ultra
 
-* Автор: Константин Гладкий (Украина)
-* [Телеграм-канал](https://t.me/unigramPlus)
-* Телеграм: @unigramPlus
-* ссылка для пожертвований: [https://unigramplus.diaka.ua/donate](https://unigramplus.diaka.ua/donate)
-* PayPal: gladkiy.kostya@gmail.com
-
+* Maintainer: Mohamad Mehdi Hashembeigi
+* Telegram: [@avanet_team](https://t.me/avanet_team)
+* GitHub: [mohamadmehdihashembeigi/UnigramUltra](https://github.com/mohamadmehdihashembeigi/UnigramUltra)
+* License: GPL 2 — based on UnigramPlus by Kostya Gladkiy and contributors.
 
 Используйте Unigram более удобным и продуктивным способом. Это дополнение предоставляет множество горячих клавиш для быстрого и удобного использования Unigram и вносит множество мелких улучшений.
 ##Некоторые из основных улучшений:
@@ -21,21 +19,17 @@
 * Дополнение позволяет полностью отключить озвучивание индикаторов выполнения, а также отключить озвучивание индикатора выполнения только для воспроизведения голосовых сообщений.
 
 ## Пользовательские звуки
-Звуки UnigramPlus находятся в папке `appModules\media` внутри дополнения. Откройте параметры NVDA > UnigramPlus и нажмите **Открыть папку звуков UnigramPlus**. Чтобы заменить звук, скопируйте в эту папку свой WAV-файл с тем же именем, что и у заменяемого звука, затем перезапустите NVDA или перезагрузите дополнения. Обновления дополнения могут восстановить встроенные звуки, поэтому сохраните копию своих файлов.
-
-##Информация о возможности пожертвовать разработчику:
-Если вам нравится это дополнение и у вас есть желание, а главное возможность, финансово поддержать разработчика и тем самым мотивировать его на дальнейшее развитие этого дополнения, вы можете сделать это, переведя небольшую сумму на следующие банковские реквизиты: [ссылка для пожертвований](https://unigramplus.diaka.ua/donate), или по следующему номеру карты 5169360009004502(Украина).
-И помните, что все, кто читал эту строчку, думали, что разработчика кто-то обязательно поддержит, но это буду не я.
+Звуки Unigram Ultra находятся в папке `appModules\media` внутри дополнения. Откройте параметры NVDA > Unigram Ultra и нажмите **Открыть папку звуков Unigram Ultra**. Чтобы заменить звук, скопируйте в эту папку свой WAV-файл с тем же именем, что и у заменяемого звука, затем перезапустите NVDA или перезагрузите дополнения. Обновления дополнения могут восстановить встроенные звуки, поэтому сохраните копию своих файлов.
 
 <!-- shortcut-table-start -->
 ## Список горячих клавиш:
 
-> In the Category column, `UnigramPlus` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
+> In the Category column, `Unigram Ultra` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
 
 > `Unigram (не документировано)` обозначает сочетания клавиш, реализованные в текущем исходном коде Unigram, но ещё не указанные в официальном файле Shortcuts.md.
 
 > [!TIP]
-> You can customize UnigramPlus shortcuts from NVDA menu > Preferences > Input gestures.
+> You can customize Unigram Ultra shortcuts from NVDA menu > Preferences > Input gestures.
 
 ### Переход между чатами
 
@@ -45,17 +39,17 @@
 | **Ctrl+Shift+Tab / Alt+Arrow Down / Ctrl+Page Down** | Unigram | Previous chat |
 | **Ctrl+Alt+Home** | Unigram (не документировано) | Первый чат |
 | **Ctrl+Alt+End** | Unigram (не документировано) | Последний чат |
-| **Ctrl+Alt+Up/Down** | UnigramPlus | Перейти к следующему или предыдущему чату с непрочитанными упоминаниями |
-| **ALT+Down Arrow** | UnigramPlus | Перейти к следующему чату в списке |
-| **ALT+Up Arrow** | UnigramPlus | Перейти к предыдущему чату в списке |
-| **ALT+1** | UnigramPlus | Переместить фокус в список чатов |
-| **ALT+2** | UnigramPlus | Переместить фокус к последнему сообщению в открытом чате |
-| **ALT+End** | UnigramPlus | Перейти в конец |
-| **ALT+3** | UnigramPlus | Переместить фокус к метке 'Непрочитанные сообщения' |
-| **ALT+4** | UnigramPlus | Переместить фокус к списку папок |
-| **ALT+5** | UnigramPlus | Переместить фокус к открытому профилю |
-| **ALT+6** | UnigramPlus | Переместить фокус к списку обсуждений в группах |
-| **ALT+D** | UnigramPlus | Переместить фокус в поле редактирования. Если фокус уже находится в поле редактирования, тогда, после нажатия горячей клавиши, фокус переместится туда, где был прежде |
+| **Ctrl+Alt+Up/Down** | Unigram Ultra | Перейти к следующему или предыдущему чату с непрочитанными упоминаниями |
+| **ALT+Down Arrow** | Unigram Ultra | Перейти к следующему чату в списке |
+| **ALT+Up Arrow** | Unigram Ultra | Перейти к предыдущему чату в списке |
+| **ALT+1** | Unigram Ultra | Переместить фокус в список чатов |
+| **ALT+2** | Unigram Ultra | Переместить фокус к последнему сообщению в открытом чате |
+| **ALT+End** | Unigram Ultra | Перейти в конец |
+| **ALT+3** | Unigram Ultra | Переместить фокус к метке 'Непрочитанные сообщения' |
+| **ALT+4** | Unigram Ultra | Переместить фокус к списку папок |
+| **ALT+5** | Unigram Ultra | Переместить фокус к открытому профилю |
+| **ALT+6** | Unigram Ultra | Переместить фокус к списку обсуждений в группах |
+| **ALT+D** | Unigram Ultra | Переместить фокус в поле редактирования. Если фокус уже находится в поле редактирования, тогда, после нажатия горячей клавиши, фокус переместится туда, где был прежде |
 
 ### Поиск
 
@@ -65,9 +59,9 @@
 | **Ctrl+F** | Unigram | Messages search per chat |
 | **Ctrl+Shift+F** | Unigram (не документировано) | Chat search |
 | **Search key** | Unigram (не документировано) | Искать на текущей странице |
-| **ALT+I** | UnigramPlus | Перейти к списку с результатами поиска |
-| **F3** | UnigramPlus | Перейти к следующему результату поиска |
-| **Shift+F3** | UnigramPlus | Перейти к предыдущему результату поиска |
+| **ALT+I** | Unigram Ultra | Перейти к списку с результатами поиска |
+| **F3** | Unigram Ultra | Перейти к следующему результату поиска |
+| **Shift+F3** | Unigram Ultra | Перейти к предыдущему результату поиска |
 
 ### Выделенный текст в поле ввода
 
@@ -111,33 +105,33 @@
 
 | Сочетание клавиш | Категория | Действие |
 |---|---|---|
-| **Space** | UnigramPlus | Play or stop the focused voice or video message, or open media attached to the message |
-| **Ctrl+C** | UnigramPlus | Скопировать сообщение если оно содержит текст. Если фокус находится на ссылке то будет скопирована ссылка |
-| **Ctrl+Shift+C** | UnigramPlus | Копировать сообщения с сохранением форматирования |
-| **ALT+Q** | UnigramPlus | Нажать кнопку "Мгновенный просмотр" если она есть в текущем сообщении |
-| **ALT+Delete** | UnigramPlus | Удалить сообщение или чат |
-| **Shift+Delete** | UnigramPlus | Удалить сообщение или чат с обеих сторон |
+| **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
+| **Ctrl+C** | Unigram Ultra | Скопировать сообщение если оно содержит текст. Если фокус находится на ссылке то будет скопирована ссылка |
+| **Ctrl+Shift+C** | Unigram Ultra | Копировать сообщения с сохранением форматирования |
+| **ALT+Q** | Unigram Ultra | Нажать кнопку "Мгновенный просмотр" если она есть в текущем сообщении |
+| **ALT+Delete** | Unigram Ultra | Удалить сообщение или чат |
+| **Shift+Delete** | Unigram Ultra | Удалить сообщение или чат с обеих сторон |
 | **Delete** | Unigram (не документировано) | Удалить выбранное или находящееся в фокусе сообщение |
-| **Ctrl+ALT+C** | UnigramPlus | Открыть комментарии |
-| **Enter** | UnigramPlus | Ответить на сообщение |
-| **ALT+F** | UnigramPlus | Переслать сообщение |
-| **Backspace** | UnigramPlus | Редактировать сообщение |
-| **ALT+Shift+R** | UnigramPlus | Отметить чат как прочитанный |
-| **Ctrl+Space** | UnigramPlus | Переключение в режим выбора |
-| **Ctrl+S** | UnigramPlus | Сохраняет файл |
-| **Unassigned** | UnigramPlus | Закрепить сообщение или чат |
-| **Left Arrow** | UnigramPlus | Читать исходное сообщение, сообщение, на которое был дан ответ |
-| **Right Arrow** | UnigramPlus | Move to the next media attachment in the focused message |
-| **ALT+C** | UnigramPlus | Показать текст сообщения во всплывающем окне |
-| **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
-| **ALT+[** | UnigramPlus | Переключить озвучивание заголовков сообщений до или после содержимого сообщения |
-| **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **ALT+Shift+A** | UnigramPlus | Нажать кнопку "Прикрепить файл" |
+| **Ctrl+ALT+C** | Unigram Ultra | Открыть комментарии |
+| **Enter** | Unigram Ultra | Ответить на сообщение |
+| **ALT+F** | Unigram Ultra | Переслать сообщение |
+| **Backspace** | Unigram Ultra | Редактировать сообщение |
+| **ALT+Shift+R** | Unigram Ultra | Отметить чат как прочитанный |
+| **Ctrl+Space** | Unigram Ultra | Переключение в режим выбора |
+| **Ctrl+S** | Unigram Ultra | Сохраняет файл |
+| **Unassigned** | Unigram Ultra | Закрепить сообщение или чат |
+| **Left Arrow** | Unigram Ultra | Читать исходное сообщение, сообщение, на которое был дан ответ |
+| **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
+| **ALT+C** | Unigram Ultra | Показать текст сообщения во всплывающем окне |
+| **ALT+W** | Unigram Ultra | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
+| **ALT+[** | Unigram Ultra | Переключить озвучивание заголовков сообщений до или после содержимого сообщения |
+| **NVDA+Ctrl+0-9** | Unigram Ultra | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
+| **ALT+Shift+A** | Unigram Ultra | Нажать кнопку "Прикрепить файл" |
 | **Ctrl+Shift+E** | Unigram (не документировано) | Открыть выбор эмодзи |
 | **Ctrl+Shift+G** | Unigram (не документировано) | Открыть выбор GIF |
 | **Ctrl+Shift+S** | Unigram (не документировано) | Открыть выбор стикеров |
 | **Ctrl+O** | Unigram (не документировано) | Открыть диалог выбора файлов для отправки документов |
-| **Ctrl+N** | UnigramPlus | Нажать кнопку "Новая беседа" |
+| **Ctrl+N** | Unigram Ultra | Нажать кнопку "Новая беседа" |
 | **Arrow Up** | Unigram | Edit last sent message |
 | **Ctrl+Arrow Up** | Unigram | Reply to last sent message |
 | **Esc / Alt+Arrow Left** | Unigram | Go back |
@@ -148,15 +142,15 @@
 | Сочетание клавиш | Категория | Действие |
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (не документировано) | Приостановить или возобновить голосовое сообщение которое воспроизводится в данный момент |
-| **ALT+P** | UnigramPlus | Приостановить или возобновить голосовое сообщение которое воспроизводится в данный момент |
-| **ALT+S** | UnigramPlus | Увеличить или уменьшить скорость воспроизведения голосовых сообщений |
+| **ALT+P** | Unigram Ultra | Приостановить или возобновить голосовое сообщение которое воспроизводится в данный момент |
+| **ALT+S** | Unigram Ultra | Увеличить или уменьшить скорость воспроизведения голосовых сообщений |
 | **Ctrl+Shift+W** | Unigram (не документировано) | Закрыть аудио плеер |
-| **ALT+E** | UnigramPlus | Закрыть аудио плеер |
+| **ALT+E** | Unigram Ultra | Закрыть аудио плеер |
 | **Ctrl+Shift+A** | Unigram (не документировано) | Воспроизвести предыдущее голосовое сообщение или трек в аудиоплеере |
 | **Ctrl+Shift+D** | Unigram (не документировано) | Воспроизвести следующее голосовое сообщение или трек в аудиоплеере |
-| **NVDA+ALT+R** | UnigramPlus | Преобразовать голосовое сообщение в текст |
-| **Ctrl+ALT+Right Arrow** | UnigramPlus | Перемотать голосовое сообщение вперёд |
-| **Ctrl+ALT+Left Arrow** | UnigramPlus | Перемотать голосовое сообщение назад |
+| **NVDA+ALT+R** | Unigram Ultra | Преобразовать голосовое сообщение в текст |
+| **Ctrl+ALT+Right Arrow** | Unigram Ultra | Перемотать голосовое сообщение вперёд |
+| **Ctrl+ALT+Left Arrow** | Unigram Ultra | Перемотать голосовое сообщение назад |
 
 ### Запись сообщений
 
@@ -166,7 +160,7 @@
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
-| **Ctrl+Shift+R** | UnigramPlus | Переключить запись между голосовыми сообщениями и видеосообщениями |
+| **Ctrl+Shift+R** | Unigram Ultra | Переключить запись между голосовыми сообщениями и видеосообщениями |
 
 ### Звонки
 
@@ -176,12 +170,12 @@
 | **Ctrl+End** | Unigram | Reject incoming call |
 | **Ctrl+Page Up** | Unigram | Toggle camera |
 | **Ctrl+Page Down** | Unigram | Toggle microphone |
-| **ALT+Shift+C** | UnigramPlus | Позвонить если это контакт, или войти в голосовой чат если это группа |
-| **ALT+Shift+V** | UnigramPlus | Нажать кнопку видео звонка |
-| **ALT+Y** | UnigramPlus | Принять звонок |
-| **ALT+N** | UnigramPlus | Нажать на кнопку "Принять звонок" во время входящего звонка, кнопку "Завершить звонок" в процессе разговора, или покинуть голосовой чат если он активен. |
-| **ALT+A** | UnigramPlus | Нажать кнопку "Включить или выключить микрофон" |
-| **ALT+V** | UnigramPlus | Нажать кнопку "Включить или выключить камеру" |
+| **ALT+Shift+C** | Unigram Ultra | Позвонить если это контакт, или войти в голосовой чат если это группа |
+| **ALT+Shift+V** | Unigram Ultra | Нажать кнопку видео звонка |
+| **ALT+Y** | Unigram Ultra | Принять звонок |
+| **ALT+N** | Unigram Ultra | Нажать на кнопку "Принять звонок" во время входящего звонка, кнопку "Завершить звонок" в процессе разговора, или покинуть голосовой чат если он активен. |
+| **ALT+A** | Unigram Ultra | Нажать кнопку "Включить или выключить микрофон" |
+| **ALT+V** | Unigram Ultra | Нажать кнопку "Включить или выключить камеру" |
 
 ### Другие сочетания клавиш
 
@@ -195,20 +189,30 @@
 | **Ctrl+L** | Unigram (не документировано) | Заблокировать Unigram |
 | **Ctrl+M** | Unigram (не документировано) | Свернуть Unigram |
 | **Ctrl+J** | Unigram (не документировано) | Открыть загрузки |
-| **ALT+T** | UnigramPlus | Произнести название и статус открытого чата |
-| **NVDA+Alt+V** | UnigramPlus | Открыть сведения о версиях Unigram и UnigramPlus в окне только для чтения |
-| **ALT+M** | UnigramPlus | Открыть меню навигации |
-| **ALT+O** | UnigramPlus | Нажать кнопку «Ещё» в открытом чате, голосовом чате или окне звонка |
-| **ALT+Shift+M** | UnigramPlus | Открыть настройки Unigram |
-| **ALT+Shift+P** | UnigramPlus | Открыть профиль текущего чата |
-| **ALT+L** | UnigramPlus | Включить автоматическое чтение новых сообщений в текущем чате |
-| **ALT+H** | UnigramPlus | Показать список всех сочетаний клавиш UnigramPlus |
-| **ALT+U** | UnigramPlus | Переключить оповещения индикатора выполнения |
-| **ALT+Shift+L** | UnigramPlus | Скопировать данные для трансляции в буфер обмена |
-| **NVDA+ALT+U** | UnigramPlus | Открыть окно настроек UnigramPlus |
+| **ALT+T** | Unigram Ultra | Произнести название и статус открытого чата |
+| **NVDA+Alt+V** | Unigram Ultra | Открыть сведения о версиях Unigram и Unigram Ultra в окне только для чтения |
+| **ALT+M** | Unigram Ultra | Открыть меню навигации |
+| **ALT+O** | Unigram Ultra | Нажать кнопку «Ещё» в открытом чате, голосовом чате или окне звонка |
+| **ALT+Shift+M** | Unigram Ultra | Открыть настройки Unigram |
+| **ALT+Shift+P** | Unigram Ultra | Открыть профиль текущего чата |
+| **ALT+L** | Unigram Ultra | Включить автоматическое чтение новых сообщений в текущем чате |
+| **ALT+H** | Unigram Ultra | Показать список всех сочетаний клавиш Unigram Ultra |
+| **ALT+U** | Unigram Ultra | Переключить оповещения индикатора выполнения |
+| **ALT+Shift+L** | Unigram Ultra | Скопировать данные для трансляции в буфер обмена |
+| **NVDA+ALT+U** | Unigram Ultra | Открыть окно настроек Unigram Ultra |
 <!-- shortcut-table-end -->
 
 ##Список изменений:
+
+### Version 1.0.0
+
+* Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.
+* Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.
+* Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.
+* Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.
+* Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.
+* Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.
+* Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1.
 
 ###Версия 5.5.3
 

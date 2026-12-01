@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 APP_MODULE = ROOT / "addon" / "appModules" / "unigram.py"
 CONFIG = ROOT / "addon" / "appModules" / "cnf.py"
-SETTINGS_PANEL = ROOT / "addon" / "GlobalPlugins" / "UnigramPlus" / "__init__.py"
+SETTINGS_PANEL = ROOT / "addon" / "GlobalPlugins" / "UnigramUltra" / "__init__.py"
 
 # setting name -> default it must ship with
 NEW_FEATURE_SETTINGS = {
@@ -64,7 +64,7 @@ def test_the_record_button_setting_offers_the_pre_55_behavior():
 	panel = next(
 		node
 		for node in tree.body
-		if isinstance(node, ast.ClassDef) and node.name == "UnigramPlusSettings"
+		if isinstance(node, ast.ClassDef) and node.name == "UnigramUltraSettings"
 	)
 	choices = next(
 		node

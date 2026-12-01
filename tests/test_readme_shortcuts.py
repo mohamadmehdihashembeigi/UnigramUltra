@@ -99,24 +99,24 @@ def test_all_readmes_have_complete_integrated_shortcut_tables():
 		assert text.count("<!-- shortcut-table-end -->") == 1, readme
 		assert text.count("|---|---|---|") == 9, readme
 		assert text.count("| Unigram |") == 44, readme
-		# 6.0.1beta1 adds the author's ALT+Up/Down Arrow, ALT+End, Ctrl+Shift+C, ALT+P, ALT+E and ALT+O.
-		assert text.count("| UnigramPlus |") == 60, readme
-		assert "| **ALT+Shift+M** | UnigramPlus |" in shortcut_table, readme
+		# Unigram Ultra keeps all integrated shortcuts from UnigramPlus 6.0.x.
+		assert text.count("| Unigram Ultra |") == 60, readme
+		assert "| **ALT+Shift+M** | Unigram Ultra |" in shortcut_table, readme
 		# Ctrl+Shift+R is new in 5.8.7, and Ctrl+Shift+A went to Unigram's previous
 		# track, so attaching a file is ALT+Shift+A. ALT+P and ALT+E, removed in 5.8.7,
 		# are back with the author's 6.0.0, beside Unigram's own Ctrl+Shift+Space and W.
-		assert "| **Ctrl+Shift+R** | UnigramPlus |" in shortcut_table, readme
-		assert "| **ALT+Shift+A** | UnigramPlus |" in shortcut_table, readme
-		assert "| **Ctrl+Shift+A** | UnigramPlus |" not in shortcut_table, readme
+		assert "| **Ctrl+Shift+R** | Unigram Ultra |" in shortcut_table, readme
+		assert "| **ALT+Shift+A** | Unigram Ultra |" in shortcut_table, readme
+		assert "| **Ctrl+Shift+A** | Unigram Ultra |" not in shortcut_table, readme
 		for back in ("ALT+P", "ALT+E", "ALT+End", "ALT+O", "Ctrl+S", "Ctrl+Shift+C", "ALT+Down Arrow", "ALT+Up Arrow"):
-			assert shortcut_table.count("| **%s** | UnigramPlus |" % back) == 1, (readme, back)
+			assert shortcut_table.count("| **%s** | Unigram Ultra |" % back) == 1, (readme, back)
 		undocumented_shortcuts = [
 			line
 			for line in shortcut_table.splitlines()
 			if line.startswith("|")
 			and len(line.split("|")) == 5
 			and line.split("|")[2].strip().startswith("Unigram")
-			and line.split("|")[2].strip() not in ("Unigram", "UnigramPlus")
+			and line.split("|")[2].strip() not in ("Unigram", "Unigram Ultra")
 		]
 		assert len(undocumented_shortcuts) == 21, readme
 		for native in ("**Ctrl+Shift+Space**", "**Ctrl+Shift+W**", "**Ctrl+Shift+A**", "**Ctrl+Shift+D**"):
@@ -141,7 +141,7 @@ def test_all_readmes_have_complete_integrated_shortcut_tables():
 		assert "5.7.0" in text, readme
 		assert "5.6.9" in text, readme
 		assert "5.6.8" in text, readme
-		assert "| **NVDA+Alt+V** | UnigramPlus |" in text, readme
+		assert "| **NVDA+Alt+V** | Unigram Ultra |" in text, readme
 		assert "5.7.2" in text, readme
 		if reference_unigram_shortcuts is None:
 			reference_unigram_shortcuts = unigram_shortcuts
@@ -171,8 +171,8 @@ def test_alt_h_lists_the_shortcuts_of_the_tables():
 	text = (Path(__file__).parents[1] / "readme.md").read_text(encoding="utf-8")
 	shortcuts = extractShortcutText(text)
 
-	assert "ALT+P - UnigramPlus - Play/pause the voice message currently playing" in shortcuts
-	assert "ALT+E - UnigramPlus - Close audio player" in shortcuts
+	assert "ALT+P - Unigram Ultra - Play/pause the voice message currently playing" in shortcuts
+	assert "ALT+E - Unigram Ultra - Close audio player" in shortcuts
 	assert "Ctrl+Shift+Space - Unigram (undocumented) - Play/pause the voice message currently playing" in shortcuts
 	assert "Ctrl+Shift+W - Unigram (undocumented) - Close audio player" in shortcuts
-	assert "Ctrl+Shift+R - UnigramPlus - Switch between recording voice and video messages" in shortcuts
+	assert "Ctrl+Shift+R - Unigram Ultra - Switch between recording voice and video messages" in shortcuts

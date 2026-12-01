@@ -107,6 +107,12 @@ typing_keywords += (
     "正在发送",
     "正在上傳",
     "正在上传",
+    # Persian (fa)
+    "در حال نوشتن",
+    "در حال ضبط",
+    "در حال ارسال",
+    "در حال بارگذاری",
+    "در حال انتخاب",
 )
 
 
@@ -147,6 +153,7 @@ phrase_administrator_in_message = {
     "es": ("Administrador", "Propietario"),
     "cs": ("Správce", "Vlastník"),
     "ru": ("Администратор", "Владелец"),
+    "fa": ("مدیر", "مالک", "ادمین"),
 }
 
 phrase_administrator_in_message["zh_TW"] = ("管理員", "擁有者")
@@ -157,6 +164,7 @@ labels_for_button_more_options = {
     "en": ["More options", "Options"],
     "ru": ["Ещё", "Опции"],
     "uk": ["Ще", "Опції"],
+    "fa": ["گزینه‌های بیشتر", "بیشتر", "گزینه‌ها"],
     # Add more languages as needed
 }
 

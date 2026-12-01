@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 6.0.1beta1\n"
+"Project-Id-Version: Unigram Ultra 1.0.0\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2023-12-14 22:48+0200\n"
 "PO-Revision-Date: 2023-12-15 17:29+0100\n"
@@ -82,7 +82,8 @@ msgstr ""
 "- Ažuriran vijetnamski prijevod."
 
 msgid "- NVDA+Alt+V displays the UnigramPlus version on a new line."
-msgstr "- NVDA+Alt+V sada prikazuje verziju programa UnigramPlus u novom retku."
+msgstr ""
+"- NVDA+Alt+V sada prikazuje verziju programa UnigramPlus u novom retku."
 
 #: addon\appModules\cnf.py:12
 msgid "Arabic"
@@ -687,8 +688,8 @@ msgid "Automatic reading of new messages is disabled"
 msgstr "Automatsko čitanje novih poruka je onemogućeno"
 
 #: addon\appModules\unigram.py:1425
-msgid "Show a list of all UnigramPlus shortcuts"
-msgstr "Prikazuje popis svih UnigramPlus prečaca"
+msgid "Show a list of all Unigram Ultra shortcuts"
+msgstr "Prikazuje popis svih Unigram Ultra prečaca"
 
 #: addon\appModules\unigram.py:1439
 msgid "List of shortcuts"
@@ -724,16 +725,16 @@ msgstr "Nema dostupnih ažuriranja"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:29
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:54
-msgid "UnigramPlus update"
-msgstr "UnigramPlus ažuriranje"
+msgid "Unigram Ultra update"
+msgstr "Unigram Ultra ažuriranje"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:55
 msgid ""
-"A new version of the add-on is available. Do you want to update UnigramPlus "
-"to version %version?"
+"A new version of the add-on is available. Do you want to update Unigram "
+"Ultra to version %version?"
 msgstr ""
-"Nova verzija dodatka je dostupna. Želite li ažurirati UnigramPlus na verziju"
-" %version?"
+"Nova verzija dodatka je dostupna. Želite li ažurirati Unigram Ultra na "
+"verziju %version?"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:65
 msgid "Yes, update"
@@ -756,8 +757,8 @@ msgid "No update information"
 msgstr "Nema informacija o ažuriranju"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:133
-msgid "Open UnigramPlus settings window"
-msgstr "Otvara prozor postavki UnigramPlusa"
+msgid "Open Unigram Ultra settings window"
+msgstr "Otvara prozor postavki Unigram Ultraa"
 
 #. Call answer
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:138
@@ -954,8 +955,8 @@ msgstr ""
 
 #. Checking for Updates on NVDA Startup
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:252
-msgid "Check for UnigramPlus updates on NVDA startup"
-msgstr "Provjeri ima li ažuriranja UnigramPlusa pri pokretanju NVDA"
+msgid "Check for Unigram Ultra updates on NVDA startup"
+msgstr "Provjeri ima li ažuriranja Unigram Ultraa pri pokretanju NVDA"
 
 #. Button to check for updates
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:255
@@ -967,8 +968,8 @@ msgstr "Provjerite ima li &ažuriranja"
 #. to be shown on installation and add-on information found in Add-ons
 #. Manager.
 #: buildVars.py:23
-msgid "UnigramPlus"
-msgstr "UnigramPlus"
+msgid "Unigram Ultra"
+msgstr "Unigram Ultra"
 
 #. Add-on description
 #. Translators: Long description to be shown for this add-on on add-on
@@ -1009,26 +1010,36 @@ msgstr "%d posto"
 msgid "File transfer progress announcement interval (percent):"
 msgstr "Interval najave napretka prijenosa datoteka (postotak):"
 
-#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field. %s is the open chat's
+#. name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1057
 #, python-format
 msgid "Message to %s"
 msgstr "Poruka za %s"
 
-#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field while replying to a
+#. message. %s is the open chat's name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1053
 #, python-format
 msgid "Reply to %s"
 msgstr "Odgovor za %s"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:395
-msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
-msgstr "U polju za uređivanje poruke najavi razgovor ili temu kojoj će poruka biti poslana. Kad nije označeno, koristi se ponašanje verzije 5.4 i polje se najavljuje bez te informacije"
+msgid ""
+"Announce the chat or topic a message will be sent to in the message edit "
+"field. When unchecked, version 5.4 behavior is used and the field is "
+"announced without it"
+msgstr ""
+"U polju za uređivanje poruke najavi razgovor ili temu kojoj će poruka biti "
+"poslana. Kad nije označeno, koristi se ponašanje verzije 5.4 i polje se "
+"najavljuje bez te informacije"
 
 msgid "Announce on chat list:"
 msgstr "Najavljuj na popisu razgovora:"
 
-msgid "Announce the roles such as \"Administrator\" and \"Owner\" on messages in communities"
+msgid ""
+"Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
+"communities"
 msgstr "Najavi fraze \"Administrator\" i \"Vlasnik\" na porukama u zajednicama"
 
 msgid "Announcement of message time and reactions is disabled."
@@ -1067,8 +1078,12 @@ msgstr "Prikvačeni razgovor"
 msgid "Premium account"
 msgstr "Premium račun"
 
-msgid "Press \"Decline call\" button if there is an incoming call, \"End call\" button if a call is in progress or leave voice chat if it is active."
-msgstr "Pritišće \"Odbij poziv\" ako postoji dolazni poziv, gumb \"Završi poziv\" ako je poziv u tijeku ili napušta glasovni razgovor ako je aktivan."
+msgid ""
+"Press \"Decline call\" button if there is an incoming call, \"End call\" "
+"button if a call is in progress or leave voice chat if it is active."
+msgstr ""
+"Pritišće \"Odbij poziv\" ako postoji dolazni poziv, gumb \"Završi poziv\" "
+"ako je poziv u tijeku ili napušta glasovni razgovor ako je aktivan."
 
 msgid "Repeat"
 msgstr "Ponovi"
@@ -1085,11 +1100,17 @@ msgstr "Potvrđeni račun"
 msgid "online"
 msgstr "na mreži"
 
-msgid "The new version of UnigramPlus is not compatible with this version of NVDA. Please update NVDA first."
-msgstr "Nova verzija dodatka UnigramPlus nije kompatibilna s ovom verzijom NVDA-a. Najprije ažurirajte NVDA."
+msgid ""
+"The new version of Unigram Ultra is not compatible with this version of "
+"NVDA. Please update NVDA first."
+msgstr ""
+"Nova verzija dodatka Unigram Ultra nije kompatibilna s ovom verzijom NVDA-a."
+" Najprije ažurirajte NVDA."
 
 msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
-msgstr "Pritišće gumb \"Više mogućnosti\" u otvorenom razgovoru, glasovnom razgovoru ili prozoru poziva"
+msgstr ""
+"Pritišće gumb \"Više mogućnosti\" u otvorenom razgovoru, glasovnom razgovoru"
+" ili prozoru poziva"
 
 msgid "Set voice message recording notification method as:"
 msgstr "Postavi način obavijesti pri snimanju glasovne poruke:"
@@ -1100,8 +1121,13 @@ msgstr "Kopira poruke uz očuvano oblikovanje"
 msgid "Message copied"
 msgstr "Poruka kopirana"
 
-msgid "Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information."
-msgstr "Najavljuje vrijeme slanja ili primanja poruke te popis reakcija. Dvostruki pritisak uključuje ili isključuje najavu ovih podataka."
+msgid ""
+"Announces the time a message was sent or received, as well as a list of "
+"reactions. Double-clicking toggles the announcement mode for this "
+"information."
+msgstr ""
+"Najavljuje vrijeme slanja ili primanja poruke te popis reakcija. Dvostruki "
+"pritisak uključuje ili isključuje najavu ovih podataka."
 
 msgid "Move focus to the list of messages"
 msgstr "Premješta fokus na popis poruka"
@@ -1126,36 +1152,6 @@ msgstr ""
 "- U Telegram Desktopu koristi se dodatak Telegram Desktop kada je instaliran; inače Alt+1, Alt+2 i Alt+D premještaju na razgovore, poruke i polje za poruku.\n"
 "- Broj nepročitanih u mapi razgovora uvijek se najavljuje, a gumbi poziva najavljuju vlastito stanje, pa su dvije postavke za njih uklonjene. Alt+2 više ne pritišće najprije Unigramov gumb Idi na dno, a u Unigramu od 13.0 do 13.2 razmaknica više ne reproducira glasovne poruke, koje Unigram 13.3 reproducira sam.\n"
 "- Ažurirani prijevodi."
-
-#~ msgid "Inline results not found"
-#~ msgstr "Inline rezultati nisu pronađeni"
-
-#~ msgid "Inline results not detected"
-#~ msgstr "Inline rezultati nisu otkriveni"
-
-#~ msgid "Fast forward a voice message"
-#~ msgstr "Premotava glasovnu poruku unaprijed"
-
-#~ msgid "Rewind voice message"
-#~ msgstr "Premotava glasovnu poruku unatrag"
-
-#~ msgid "Premium"
-#~ msgstr "Premium"
-
-#~ msgid "Verified"
-#~ msgstr "Potvrđeno"
-
-#~ msgid "there are replies for you"
-#~ msgstr "ima odgovora za vas"
-
-#~ msgid "Announce if there is a reply in the group"
-#~ msgstr "Najavi ako ima odgovora u grupi"
-
-#~ msgid "Announce premium and confirmed accounts"
-#~ msgstr "Najavi premium i potvrđene račune"
-
-#~ msgid "Announce some progress bars"
-#~ msgstr "Najavi neke trake napretka"
 
 #: addon\appModules\unigram.py:1767
 msgid "Recording a voice message, elapsed time"
@@ -1185,9 +1181,14 @@ msgstr "Snimanje glasovne poruke"
 msgid "Recording a video message"
 msgstr "Snimanje videoporuke"
 
-msgid "When recording a voice or video message, NVDA now announces \"Recording a voice message\" or \"Recording a video message\" along with the elapsed time, instead of \"Tn voice message\"."
-msgstr "Pri snimanju glasovne ili videoporuke NVDA sada najavljuje \"Snimanje glasovne poruke\" ili \"Snimanje videoporuke\" zajedno s proteklim vremenom umjesto \"Tn voice message\"."
-
+msgid ""
+"When recording a voice or video message, NVDA now announces \"Recording a "
+"voice message\" or \"Recording a video message\" along with the elapsed "
+"time, instead of \"Tn voice message\"."
+msgstr ""
+"Pri snimanju glasovne ili videoporuke NVDA sada najavljuje \"Snimanje "
+"glasovne poruke\" ili \"Snimanje videoporuke\" zajedno s proteklim vremenom "
+"umjesto \"Tn voice message\"."
 
 msgid "Microphone on"
 msgstr "Mikrofon uključen"
@@ -1201,23 +1202,45 @@ msgstr "Gumb mikrofona nije pronađen"
 msgid "Camera button not found"
 msgstr "Gumb kamere nije pronađen"
 
-msgid "This release restores compatibility with Unigram 12.7, where several shortcuts and announcements had stopped working."
-msgstr "Ovo izdanje vraća kompatibilnost s Unigramom 12.7, gdje je nekoliko prečaca i najava prestalo raditi."
+msgid ""
+"This release restores compatibility with Unigram 12.7, where several "
+"shortcuts and announcements had stopped working."
+msgstr ""
+"Ovo izdanje vraća kompatibilnost s Unigramom 12.7, gdje je nekoliko prečaca "
+"i najava prestalo raditi."
 
-msgid "Poll messages again announce the question and answer options, and the forum topic list again announces the message preview."
-msgstr "Poruke ankete ponovno najavljuju pitanje i mogućnosti odgovora, a popis tema foruma ponovno najavljuje pretpregled poruke."
+msgid ""
+"Poll messages again announce the question and answer options, and the forum "
+"topic list again announces the message preview."
+msgstr ""
+"Poruke ankete ponovno najavljuju pitanje i mogućnosti odgovora, a popis tema"
+" foruma ponovno najavljuje pretpregled poruke."
 
-msgid "During a one-to-one call, the mute microphone (ALT+A), enable or disable camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again moves to the latest message."
-msgstr "Tijekom pojedinačnog poziva ponovno rade prečaci za isključivanje mikrofona (ALT+A), uključivanje ili isključivanje kamere (ALT+V) i završetak poziva (ALT+N), a ALT+End ponovno prelazi na najnoviju poruku."
+msgid ""
+"During a one-to-one call, the mute microphone (ALT+A), enable or disable "
+"camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again "
+"moves to the latest message."
+msgstr ""
+"Tijekom pojedinačnog poziva ponovno rade prečaci za isključivanje mikrofona "
+"(ALT+A), uključivanje ili isključivanje kamere (ALT+V) i završetak poziva "
+"(ALT+N), a ALT+End ponovno prelazi na najnoviju poruku."
 
 msgid "Rich message"
 msgstr "Obogaćena poruka"
 
-msgid "Added support for rich messages. Rich messages are now announced when focused and can be opened with Alt+C in a browseable window."
-msgstr "Dodana je podrška za obogaćene poruke. Sada se izgovaraju kada prime fokus i mogu se otvoriti pomoću Alt+C u prozoru za pregledavanje."
+msgid ""
+"Added support for rich messages. Rich messages are now announced when "
+"focused and can be opened with Alt+C in a browseable window."
+msgstr ""
+"Dodana je podrška za obogaćene poruke. Sada se izgovaraju kada prime fokus i"
+" mogu se otvoriti pomoću Alt+C u prozoru za pregledavanje."
 
-msgid "Links and mixed content in rich messages are preserved, and links can be activated from the browseable window."
-msgstr "Poveznice i mješoviti sadržaj u obogaćenim porukama ostaju sačuvani, a poveznice se mogu aktivirati iz prozora za pregledavanje."
+msgid ""
+"Links and mixed content in rich messages are preserved, and links can be "
+"activated from the browseable window."
+msgstr ""
+"Poveznice i mješoviti sadržaj u obogaćenim porukama ostaju sačuvani, a "
+"poveznice se mogu aktivirati iz prozora za pregledavanje."
 
 msgid "Automatically move focus to the chat list when Unigram starts"
 msgstr "Automatski premjesti fokus na popis razgovora pri pokretanju Unigrama"
@@ -1232,25 +1255,42 @@ msgstr ""
 "- Dodan je Ctrl+Alt+Up/Down za kretanje kroz razgovore s nepročitanim spominjanjima."
 
 msgid "Move to the next or previous chat with unread mentions"
-msgstr "Premješta se na sljedeći ili prethodni razgovor s nepročitanim spominjanjima"
+msgstr ""
+"Premješta se na sljedeći ili prethodni razgovor s nepročitanim spominjanjima"
 
 msgid "No more chats with unread mentions in this direction"
 msgstr "Nema više razgovora s nepročitanim spominjanjima u ovom smjeru"
 
-msgid "- Fixed file-transfer progress tracking so it stops at 100% and no longer creates a new thread on every polling cycle."
-msgstr "- Ispravljeno je praćenje napretka prijenosa datoteka tako da se zaustavlja na 100% i više ne stvara novu dretvu u svakom ciklusu provjere."
+msgid ""
+"- Fixed file-transfer progress tracking so it stops at 100% and no longer "
+"creates a new thread on every polling cycle."
+msgstr ""
+"- Ispravljeno je praćenje napretka prijenosa datoteka tako da se zaustavlja "
+"na 100% i više ne stvara novu dretvu u svakom ciklusu provjere."
 
 msgid "- When Unigram opens, focus now moves automatically to the chat list."
-msgstr "- Pri otvaranju Unigrama fokus se sada automatski premješta na popis razgovora."
+msgstr ""
+"- Pri otvaranju Unigrama fokus se sada automatski premješta na popis "
+"razgovora."
 
 msgid "- Added Ctrl+Alt+Up/Down to move through chats with unread mentions."
-msgstr "- Dodan je Ctrl+Alt+Up/Down za kretanje kroz razgovore s nepročitanim spominjanjima."
+msgstr ""
+"- Dodan je Ctrl+Alt+Up/Down za kretanje kroz razgovore s nepročitanim "
+"spominjanjima."
 
-msgid "Fixed automatic updates: releases are now retrieved securely from GitHub and the downloaded add-on is validated before installation."
-msgstr "Ispravljena su automatska ažuriranja: izdanja se sada sigurno dohvaćaju s GitHuba, a preuzeti dodatak provjerava se prije instalacije."
+msgid ""
+"Fixed automatic updates: releases are now retrieved securely from GitHub and"
+" the downloaded add-on is validated before installation."
+msgstr ""
+"Ispravljena su automatska ažuriranja: izdanja se sada sigurno dohvaćaju s "
+"GitHuba, a preuzeti dodatak provjerava se prije instalacije."
 
-msgid "Toggle whether message headers are announced before or after the message content"
-msgstr "Prebaci izgovaranje zaglavlja poruka između položaja prije i nakon sadržaja poruke"
+msgid ""
+"Toggle whether message headers are announced before or after the message "
+"content"
+msgstr ""
+"Prebaci izgovaranje zaglavlja poruka između položaja prije i nakon sadržaja "
+"poruke"
 
 msgid "Message headers will be announced after the message content"
 msgstr "Zaglavlja poruka izgovarat će se nakon sadržaja poruke"
@@ -1285,11 +1325,18 @@ msgstr ""
 "- Uklonjeni su način web-prikaza i njegova postavka; Alt+C sada uvijek otvara tekst poruke u izvornom wx skočnom prozoru.\n"
 "- Ažurirani su svi prijevodi i priručnici za verziju 5.6.5."
 
-msgid "Open Unigram and UnigramPlus version information in a read-only window"
-msgstr "Otvori podatke o verziji programa Unigram i dodatka UnigramPlus u prozoru samo za čitanje"
+msgid ""
+"Open Unigram and Unigram Ultra version information in a read-only window"
+msgstr ""
+"Otvori podatke o verziji programa Unigram i dodatka Unigram Ultra u prozoru "
+"samo za čitanje"
 
-msgid "Unigram version: {unigramVersion}.\nUnigramPlus version: {addonVersion}."
-msgstr "Verzija programa Unigram: {unigramVersion}.\nVerzija dodatka UnigramPlus: {addonVersion}."
+msgid ""
+"Unigram version: {unigramVersion}.\n"
+"Unigram Ultra version: {addonVersion}."
+msgstr ""
+"Verzija programa Unigram: {unigramVersion}.\n"
+"Verzija dodatka Unigram Ultra: {addonVersion}."
 
 msgid ""
 "- Added NVDA+Shift+V to announce the installed Unigram and UnigramPlus versions.\n"
@@ -1309,11 +1356,87 @@ msgstr ""
 "- Dodana je postavka za ponašanje Alt+[ koja izgovara zaglavlja poruka nakon njihova sadržaja; prema zadanim postavkama je isključena.\n"
 "- Dodana je neobavezna zvučna obavijest pri dosezanju kraja razgovora."
 
-msgid "- Restored folder-switch announcements with a nonzero unread count while retaining the file-transfer progress tracker safeguards."
-msgstr "Vraćene su najave pri promjeni mape s brojem nepročitanih poruka različitim od nule, uz zadržavanje zaštitnih mjera praćenja napretka prijenosa datoteka."
+msgid ""
+"- Restored folder-switch announcements with a nonzero unread count while "
+"retaining the file-transfer progress tracker safeguards."
+msgstr ""
+"Vraćene su najave pri promjeni mape s brojem nepročitanih poruka različitim "
+"od nule, uz zadržavanje zaštitnih mjera praćenja napretka prijenosa "
+"datoteka."
 
-msgid "- Updated the shortcut lists from the current Unigram source and identified built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
-msgstr "Ažurirani su popisi prečaca prema trenutačnom izvornom kodu Unigrama te su označeni ugrađeni prečaci koji još nisu navedeni u službenoj datoteci Shortcuts.md za Unigram."
+msgid ""
+"- Updated the shortcut lists from the current Unigram source and identified "
+"built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
+msgstr ""
+"Ažurirani su popisi prečaca prema trenutačnom izvornom kodu Unigrama te su "
+"označeni ugrađeni prečaci koji još nisu navedeni u službenoj datoteci "
+"Shortcuts.md za Unigram."
+
+msgid "Unable to open Unigram Ultra sounds folder"
+msgstr "Unable to open Unigram Ultra sounds folder"
+
+msgid "Open Unigram Ultra sounds folder"
+msgstr "Open Unigram Ultra sounds folder"
+
+msgid ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+msgstr ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+
+msgid ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
+msgstr ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
+
+#~ msgid "Inline results not found"
+#~ msgstr "Inline rezultati nisu pronađeni"
+
+#~ msgid "Inline results not detected"
+#~ msgstr "Inline rezultati nisu otkriveni"
+
+#~ msgid "Fast forward a voice message"
+#~ msgstr "Premotava glasovnu poruku unaprijed"
+
+#~ msgid "Rewind voice message"
+#~ msgstr "Premotava glasovnu poruku unatrag"
+
+#~ msgid "Premium"
+#~ msgstr "Premium"
+
+#~ msgid "Verified"
+#~ msgstr "Potvrđeno"
+
+#~ msgid "there are replies for you"
+#~ msgstr "ima odgovora za vas"
+
+#~ msgid "Announce if there is a reply in the group"
+#~ msgstr "Najavi ako ima odgovora u grupi"
+
+#~ msgid "Announce premium and confirmed accounts"
+#~ msgstr "Najavi premium i potvrđene račune"
+
+#~ msgid "Announce some progress bars"
+#~ msgstr "Najavi neke trake napretka"
 
 #~ msgid ""
 #~ "- Ctrl+Shift+R is a new shortcut that moves the focus to the record button and switches it between voice and video messages.\n"

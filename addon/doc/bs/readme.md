@@ -1,10 +1,10 @@
-# Unigram Plus
+# Unigram Ultra
+
+* Maintainer: Mohamad Mehdi Hashembeigi ([@avanet_team](https://t.me/avanet_team))
+* GitHub: [mohamadmehdihashembeigi/UnigramUltra](https://github.com/mohamadmehdihashembeigi/UnigramUltra)
+* Based on UnigramPlus (GPL 2) by Kostya Gladkiy and contributors.
 
 * Autor: Kostya Gladkiy (Ukrajina)
-* [Telegram kanal](https://t.me/unigramPlus)
-* Telegram: @unigramPlus
-* Poveznica za donacije: [https://unigramplus.diaka.ua/donate](https://unigramplus.diaka.ua/donate)
-* PayPal: gladkiy.kostya@gmail.com
 
 
 Koristite Unigram na udobniji i produktivniji način. Ovaj dodatak nudi mnogo prečica za brzu i udobnu upotrebu Unigrama i dodaje puno malih poboljšanja.
@@ -20,10 +20,6 @@ Koristite Unigram na udobniji i produktivniji način. Ovaj dodatak nudi mnogo pr
 * Značajno je poboljšana funkcija snimanja glasovnih poruka. Snimanje, slanje i otkazivanje snimanja glasovne poruke popraćeni su karakterističnim zvukovima. Također, prilikom izvođenja ovih funkcija fokus ostaje na svom mjestu i ne premiješta se niti na dugme za snimanje niti na polje za unos teksta.
 * Ako se datoteka priložena poruci otvori pomoću tastera `razmak`, tada će se nakon zatvaranja fokus vratiti na zadnji element koji je bio u fokusu.
 * Dodatak vam omogućava da u potpunosti onemogućite najavljivanje traka napretka, kao i da onemogućite samo najavu trake napretka za reprodukovanje glasovnih poruka.
-
-## Informacije o donacijama
-Ako vam se jako sviđa ovaj dodatak i imate želju, a što je najvažnije priliku, finansijski podržati programera i time ga motivisati za daljnji razvoj ovog dodatka, to možete učiniti prijenosom manjeg iznosa na sljedeće bankovne podatke: [poveznica za donacije](https://unigramplus.diaka.ua/donate), ili broj kartice 5169360009004502(Ukrajina).
-I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno podržati programera, ali to neću biti ja.
 
 ## Popis prečica:
 * ALT+1: Move focus to chat list;

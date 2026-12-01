@@ -1,9 +1,9 @@
-# Unigram Plus
+# Unigram Ultra
 
-* Autor: Kostya Gladkiy (Ukrajina)
-* [Telegram kanal](https://t.me/unigramPlus)
-* Telegram: @unigramPlus
-* link za donaciju: [https://unigramplus.diaka.ua/donate](https://unigramplus.diaka.ua/donate)
+* Maintainer: Mohamad Mehdi Hashembeigi
+* Telegram: [@avanet_team](https://t.me/avanet_team)
+* GitHub: [mohamadmehdihashembeigi/UnigramUltra](https://github.com/mohamadmehdihashembeigi/UnigramUltra)
+* License: GPL 2 — based on UnigramPlus by Kostya Gladkiy and contributors.
 
 Koristite Unigram na ugodniji i produktivniji način. Ovaj dodatak nudi mnoge tasterske prečice za brzo i ugodno korišćenje Unigrama i čini mnogo malih poboljšanja.
 
@@ -21,24 +21,17 @@ Koristite Unigram na ugodniji i produktivniji način. Ovaj dodatak nudi mnoge ta
 * Moguće je onemogućiti zvuk svih indikatora performansi ili samo indikatora toka reprodukcije glasovnih poruka.
 
 ## Prilagođeni zvukovi
-Zvukovi UnigramPlus nalaze se u fascikli `appModules\media` dodatka. Otvorite NVDA podešavanja > UnigramPlus i pritisnite **Otvori fasciklu zvukova UnigramPlus**. Da prilagodite zvuk, kopirajte zamensku WAV datoteku u tu fasciklu sa istim nazivom kao zvuk koji želite da zamenite, zatim ponovo pokrenite NVDA ili ponovo učitajte dodatke. Ažuriranja dodatka mogu vratiti ugrađene zvukove, zato sačuvajte kopiju svojih datoteka.
-
-## Podaci o donacijama programeru:
-
-Ako Vam se ovaj dodatak zaista sviđa i imate želju, a što je najvažnije priliku, finansijski podržati razvojnog programera i time ga motivisati da nastavi razvijati ovaj dodatak, to možete učiniti prenosom male količine pomoću sledećih bankovnih podataka:
-[Link za donaciju](https://unigramplus.diaka.ua/donate) ili broj kartice je 5169360009004502 (Ukrajina).
-
-I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno podržati programera ali to neću biti ja.
+Zvukovi Unigram Ultra nalaze se u fascikli `appModules\media` dodatka. Otvorite NVDA podešavanja > Unigram Ultra i pritisnite **Otvori fasciklu zvukova Unigram Ultra**. Da prilagodite zvuk, kopirajte zamensku WAV datoteku u tu fasciklu sa istim nazivom kao zvuk koji želite da zamenite, zatim ponovo pokrenite NVDA ili ponovo učitajte dodatke. Ažuriranja dodatka mogu vratiti ugrađene zvukove, zato sačuvajte kopiju svojih datoteka.
 
 <!-- shortcut-table-start -->
 ## Lista prečica:
 
-> In the Category column, `UnigramPlus` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
+> In the Category column, `Unigram Ultra` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
 
 > `Unigram (nedokumentovano)` označava prečice ugrađene u trenutni izvorni kod Unigrama koje još nisu navedene u zvaničnom Shortcuts.md dokumentu.
 
 > [!TIP]
-> You can customize UnigramPlus shortcuts from NVDA menu > Preferences > Input gestures.
+> You can customize Unigram Ultra shortcuts from NVDA menu > Preferences > Input gestures.
 
 ### Kretanje između ćaskanja
 
@@ -48,17 +41,17 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 | **Ctrl+Shift+Tab / Alt+Arrow Down / Ctrl+Page Down** | Unigram | Previous chat |
 | **Ctrl+Alt+Home** | Unigram (nedokumentovano) | Prvi razgovor |
 | **Ctrl+Alt+End** | Unigram (nedokumentovano) | Poslednji razgovor |
-| **Ctrl+Alt+Up/Down** | UnigramPlus | Prelazak na sledeće ili prethodno ćaskanje sa nepročitanim pominjanjima |
-| **ALT+Down Arrow** | UnigramPlus | Prelazi na sledeće ćaskanje na listi |
-| **ALT+Up Arrow** | UnigramPlus | Prelazi na prethodno ćaskanje na listi |
-| **ALT+1** | UnigramPlus | Pomeranje fokusa u listu ćaskanja |
-| **ALT+2** | UnigramPlus | Pomeranje fokusa na poslednju poruku u ćaskanju |
-| **ALT+End** | UnigramPlus | Idi do kraja |
-| **ALT+3** | UnigramPlus | Premeštanje fokusa na oznaku nepročitane poruke |
-| **ALT+4** | UnigramPlus | Pomeranje fokusa u listu fascikli za ćaskanje |
-| **ALT+5** | UnigramPlus | pomerite fokus da otvorite profil |
-| **ALT+6** | UnigramPlus | Pomeraj fokus na listu grupnih niti |
-| **ALT+D** | UnigramPlus | Pomeri fokus u polje za uređivanje. Ako je fokus već u polju za uređivanje, nakon pritiska na interventne tastere on će biti pomeren tamo gde je bio ranije |
+| **Ctrl+Alt+Up/Down** | Unigram Ultra | Prelazak na sledeće ili prethodno ćaskanje sa nepročitanim pominjanjima |
+| **ALT+Down Arrow** | Unigram Ultra | Prelazi na sledeće ćaskanje na listi |
+| **ALT+Up Arrow** | Unigram Ultra | Prelazi na prethodno ćaskanje na listi |
+| **ALT+1** | Unigram Ultra | Pomeranje fokusa u listu ćaskanja |
+| **ALT+2** | Unigram Ultra | Pomeranje fokusa na poslednju poruku u ćaskanju |
+| **ALT+End** | Unigram Ultra | Idi do kraja |
+| **ALT+3** | Unigram Ultra | Premeštanje fokusa na oznaku nepročitane poruke |
+| **ALT+4** | Unigram Ultra | Pomeranje fokusa u listu fascikli za ćaskanje |
+| **ALT+5** | Unigram Ultra | pomerite fokus da otvorite profil |
+| **ALT+6** | Unigram Ultra | Pomeraj fokus na listu grupnih niti |
+| **ALT+D** | Unigram Ultra | Pomeri fokus u polje za uređivanje. Ako je fokus već u polju za uređivanje, nakon pritiska na interventne tastere on će biti pomeren tamo gde je bio ranije |
 
 ### Pretraga
 
@@ -68,9 +61,9 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 | **Ctrl+F** | Unigram | Messages search per chat |
 | **Ctrl+Shift+F** | Unigram (nedokumentovano) | Chat search |
 | **Search key** | Unigram (nedokumentovano) | Pretraži trenutnu stranicu |
-| **ALT+I** | UnigramPlus | Idite na listu sa rezultatima pretrage |
-| **F3** | UnigramPlus | Idi na sledeći rezultat pretrage |
-| **Shift+F3** | UnigramPlus | Idite na prethodni rezultat pretrage |
+| **ALT+I** | Unigram Ultra | Idite na listu sa rezultatima pretrage |
+| **F3** | Unigram Ultra | Idi na sledeći rezultat pretrage |
+| **Shift+F3** | Unigram Ultra | Idite na prethodni rezultat pretrage |
 
 ### Izabrani tekst u polju za unos
 
@@ -114,33 +107,33 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 
 | Prečica | Kategorija | Radnja |
 |---|---|---|
-| **Space** | UnigramPlus | Play or stop the focused voice or video message, or open media attached to the message |
-| **Ctrl+C** | UnigramPlus | Kopiraj poruku ako sadrži tekst. Ako je fokus na linku, link će biti kopiran |
-| **Ctrl+Shift+C** | UnigramPlus | Kopira poruke uz zadržano formatiranje |
-| **ALT+Q** | UnigramPlus | Pritisni instant viev ako se nalazi u trenutnoj poruci |
-| **ALT+Delete** | UnigramPlus | Brisanje poruke ili ćaskanja |
-| **Shift+Delete** | UnigramPlus | Brisanje poruke ili ćaskanja obe strane |
+| **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
+| **Ctrl+C** | Unigram Ultra | Kopiraj poruku ako sadrži tekst. Ako je fokus na linku, link će biti kopiran |
+| **Ctrl+Shift+C** | Unigram Ultra | Kopira poruke uz zadržano formatiranje |
+| **ALT+Q** | Unigram Ultra | Pritisni instant viev ako se nalazi u trenutnoj poruci |
+| **ALT+Delete** | Unigram Ultra | Brisanje poruke ili ćaskanja |
+| **Shift+Delete** | Unigram Ultra | Brisanje poruke ili ćaskanja obe strane |
 | **Delete** | Unigram (nedokumentovano) | Obriši izabranu ili fokusiranu poruku |
-| **Ctrl+ALT+C** | UnigramPlus | Otvori komentare |
-| **Enter** | UnigramPlus | Odgovori na poruku |
-| **ALT+F** | UnigramPlus | Prosledi poruku |
-| **Backspace** | UnigramPlus | Izmeni poruku |
-| **ALT+Shift+R** | UnigramPlus | Označi ćaskanje kao pročitano |
-| **Ctrl+Space** | UnigramPlus | Prebacivanje u režim izbora |
-| **Ctrl+S** | UnigramPlus | Čuva datoteku |
-| **Unassigned** | UnigramPlus | Prikači poruke ili ćaskanje |
-| **Left Arrow** | UnigramPlus | Najavi originalnu poruku, poruku na koju je odgovoreno |
-| **Right Arrow** | UnigramPlus | Move to the next media attachment in the focused message |
-| **ALT+C** | UnigramPlus | Prikaži tekst poruke u iskačućem prozoru |
-| **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
-| **ALT+[** | UnigramPlus | Prebacuje izgovaranje zaglavlja poruka pre ili posle sadržaja poruke |
-| **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **ALT+Shift+A** | UnigramPlus | Pritisni priloži datoteku dugme |
+| **Ctrl+ALT+C** | Unigram Ultra | Otvori komentare |
+| **Enter** | Unigram Ultra | Odgovori na poruku |
+| **ALT+F** | Unigram Ultra | Prosledi poruku |
+| **Backspace** | Unigram Ultra | Izmeni poruku |
+| **ALT+Shift+R** | Unigram Ultra | Označi ćaskanje kao pročitano |
+| **Ctrl+Space** | Unigram Ultra | Prebacivanje u režim izbora |
+| **Ctrl+S** | Unigram Ultra | Čuva datoteku |
+| **Unassigned** | Unigram Ultra | Prikači poruke ili ćaskanje |
+| **Left Arrow** | Unigram Ultra | Najavi originalnu poruku, poruku na koju je odgovoreno |
+| **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
+| **ALT+C** | Unigram Ultra | Prikaži tekst poruke u iskačućem prozoru |
+| **ALT+W** | Unigram Ultra | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
+| **ALT+[** | Unigram Ultra | Prebacuje izgovaranje zaglavlja poruka pre ili posle sadržaja poruke |
+| **NVDA+Ctrl+0-9** | Unigram Ultra | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
+| **ALT+Shift+A** | Unigram Ultra | Pritisni priloži datoteku dugme |
 | **Ctrl+Shift+E** | Unigram (nedokumentovano) | Otvori birač emodžija |
 | **Ctrl+Shift+G** | Unigram (nedokumentovano) | Otvori birač GIF-ova |
 | **Ctrl+Shift+S** | Unigram (nedokumentovano) | Otvori birač stikera |
 | **Ctrl+O** | Unigram (nedokumentovano) | Otvori birač datoteka za slanje dokumenata |
-| **Ctrl+N** | UnigramPlus | Pritisni novi razgovor dugme |
+| **Ctrl+N** | Unigram Ultra | Pritisni novi razgovor dugme |
 | **Arrow Up** | Unigram | Edit last sent message |
 | **Ctrl+Arrow Up** | Unigram | Reply to last sent message |
 | **Esc / Alt+Arrow Left** | Unigram | Go back |
@@ -151,15 +144,15 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 | Prečica | Kategorija | Radnja |
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (nedokumentovano) | Pusti/pauziraj glasovnu poruku koja se trenutno reprodukuje |
-| **ALT+P** | UnigramPlus | Pusti/pauziraj glasovnu poruku koja se trenutno reprodukuje |
-| **ALT+S** | UnigramPlus | Povećavanje i smanjivanje brzine reprodukcije glasovne poruke |
+| **ALT+P** | Unigram Ultra | Pusti/pauziraj glasovnu poruku koja se trenutno reprodukuje |
+| **ALT+S** | Unigram Ultra | Povećavanje i smanjivanje brzine reprodukcije glasovne poruke |
 | **Ctrl+Shift+W** | Unigram (nedokumentovano) | Zatvori audio plejer |
-| **ALT+E** | UnigramPlus | Zatvori audio plejer |
+| **ALT+E** | Unigram Ultra | Zatvori audio plejer |
 | **Ctrl+Shift+A** | Unigram (nedokumentovano) | Pusti prethodnu glasovnu poruku ili pesmu u audio plejeru |
 | **Ctrl+Shift+D** | Unigram (nedokumentovano) | Pusti sledeću glasovnu poruku ili pesmu u audio plejeru |
-| **NVDA+ALT+R** | UnigramPlus | Pretvori glasovnu poruku u tekst |
-| **Ctrl+ALT+Right Arrow** | UnigramPlus | Fast forward a voice message |
-| **Ctrl+ALT+Left Arrow** | UnigramPlus | Rewind voice message |
+| **NVDA+ALT+R** | Unigram Ultra | Pretvori glasovnu poruku u tekst |
+| **Ctrl+ALT+Right Arrow** | Unigram Ultra | Fast forward a voice message |
+| **Ctrl+ALT+Left Arrow** | Unigram Ultra | Rewind voice message |
 
 ### Snimanje poruka
 
@@ -169,7 +162,7 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
-| **Ctrl+Shift+R** | UnigramPlus | Prebaci između snimanja glasovnih i video poruka |
+| **Ctrl+Shift+R** | Unigram Ultra | Prebaci između snimanja glasovnih i video poruka |
 
 ### Pozivi
 
@@ -179,12 +172,12 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 | **Ctrl+End** | Unigram | Reject incoming call |
 | **Ctrl+Page Up** | Unigram | Toggle camera |
 | **Ctrl+Page Down** | Unigram | Toggle microphone |
-| **ALT+Shift+C** | UnigramPlus | Pozovite ako je kontakt ili uđite u glasovno ćaskanje ako je grupa |
-| **ALT+Shift+V** | UnigramPlus | Pritisni video poziv dugme |
-| **ALT+Y** | UnigramPlus | Prihvati poziv |
-| **ALT+N** | UnigramPlus | Pritisni odbij poziv ako postoji dolazni poziv, dugme završi poziv ako je poziv u toku ili napusti glasovno ćaskanje ako je aktivno. |
-| **ALT+A** | UnigramPlus | Pritisni "Uključi/isključi mikrofon" dugme |
-| **ALT+V** | UnigramPlus | Pritisni "Uključi/isključi kameru" dugme |
+| **ALT+Shift+C** | Unigram Ultra | Pozovite ako je kontakt ili uđite u glasovno ćaskanje ako je grupa |
+| **ALT+Shift+V** | Unigram Ultra | Pritisni video poziv dugme |
+| **ALT+Y** | Unigram Ultra | Prihvati poziv |
+| **ALT+N** | Unigram Ultra | Pritisni odbij poziv ako postoji dolazni poziv, dugme završi poziv ako je poziv u toku ili napusti glasovno ćaskanje ako je aktivno. |
+| **ALT+A** | Unigram Ultra | Pritisni "Uključi/isključi mikrofon" dugme |
+| **ALT+V** | Unigram Ultra | Pritisni "Uključi/isključi kameru" dugme |
 
 ### Ostale prečice
 
@@ -198,20 +191,30 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 | **Ctrl+L** | Unigram (nedokumentovano) | Zaključaj Unigram |
 | **Ctrl+M** | Unigram (nedokumentovano) | Umanji Unigram |
 | **Ctrl+J** | Unigram (nedokumentovano) | Otvori preuzimanja |
-| **ALT+T** | UnigramPlus | Najavi ime i status otvorenog ćaskanja |
-| **NVDA+Alt+V** | UnigramPlus | Otvori informacije o verzijama programa Unigram i dodatka UnigramPlus u prozoru samo za čitanje |
-| **ALT+M** | UnigramPlus | Otvori meni za navigaciju |
-| **ALT+O** | UnigramPlus | Pritiska dugme "Više opcija" u otvorenom ćaskanju, glasovnom ćaskanju ili prozoru poziva |
-| **ALT+Shift+M** | UnigramPlus | Otvori podešavanja Unigrama |
-| **ALT+Shift+P** | UnigramPlus | Otvori trenutni profil za ćaskanje |
-| **ALT+L** | UnigramPlus | Omogući automatsko čitanje novih poruka u trenutnom ćaskanju |
-| **ALT+H** | UnigramPlus | Prikaži listu svih UnigramPlus prečica |
-| **ALT+U** | UnigramPlus | Uključi najave trake napredovanja |
-| **ALT+Shift+L** | UnigramPlus | Kopiraj podatke da biste izvršili emitivanje u privermenu memoriju |
-| **NVDA+ALT+U** | UnigramPlus | Otvori prozor sa podešavanjima za UnigramPlus |
+| **ALT+T** | Unigram Ultra | Najavi ime i status otvorenog ćaskanja |
+| **NVDA+Alt+V** | Unigram Ultra | Otvori informacije o verzijama programa Unigram i dodatka Unigram Ultra u prozoru samo za čitanje |
+| **ALT+M** | Unigram Ultra | Otvori meni za navigaciju |
+| **ALT+O** | Unigram Ultra | Pritiska dugme "Više opcija" u otvorenom ćaskanju, glasovnom ćaskanju ili prozoru poziva |
+| **ALT+Shift+M** | Unigram Ultra | Otvori podešavanja Unigrama |
+| **ALT+Shift+P** | Unigram Ultra | Otvori trenutni profil za ćaskanje |
+| **ALT+L** | Unigram Ultra | Omogući automatsko čitanje novih poruka u trenutnom ćaskanju |
+| **ALT+H** | Unigram Ultra | Prikaži listu svih Unigram Ultra prečica |
+| **ALT+U** | Unigram Ultra | Uključi najave trake napredovanja |
+| **ALT+Shift+L** | Unigram Ultra | Kopiraj podatke da biste izvršili emitivanje u privermenu memoriju |
+| **NVDA+ALT+U** | Unigram Ultra | Otvori prozor sa podešavanjima za Unigram Ultra |
 <!-- shortcut-table-end -->
 
 ## Lista promena:
+
+### Version 1.0.0
+
+* Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.
+* Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.
+* Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.
+* Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.
+* Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.
+* Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.
+* Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1.
 
 ###Verzija 5.5.3
 

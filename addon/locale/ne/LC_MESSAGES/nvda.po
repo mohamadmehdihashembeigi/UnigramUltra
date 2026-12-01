@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 6.0.1beta1\n"
+"Project-Id-Version: Unigram Ultra 1.0.0\n"
 "POT-Creation-Date: 2022-10-07 22:33+0300\n"
 "PO-Revision-Date: 2022-10-20 12:30+0300\n"
 "Last-Translator: samrat kc <samrat.kc7@gmail.com>\n"
@@ -14,7 +14,7 @@ msgstr ""
 "X-Generator: Poedit 3.1.1\n"
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SearchPath-0: appModules\n"
-"X-Poedit-SearchPath-1: GlobalPlugins\n"
+"X-Poedit-SearchPath-1: GlobalPlugins/UnigramUltra\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 msgid ""
@@ -88,13 +88,13 @@ msgstr "कुनै अद्यावधिक उपलब्ध छैन"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:23
 #: GlobalPlugins/UnigramPlus/__init__.py:48
-msgid "UnigramPlus update"
+msgid "Unigram Ultra update"
 msgstr "युनिग्राम प्लस  अद्यावधिक"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:49
 msgid ""
-"A new version of the add-on is available. Do you want to update UnigramPlus "
-"to version %version?"
+"A new version of the add-on is available. Do you want to update Unigram "
+"Ultra to version %version?"
 msgstr ""
 "यस औजारको नयाँ संस्करण उपलब्ध छ। के तपाइँ युनिग्राम प्लस लाई संस्करण "
 "%version मा अद्यावधिक गर्न चाहनुहुन्छ?"
@@ -120,7 +120,7 @@ msgid "No update information"
 msgstr "अद्यावधिक संवन्दमा कुनैजानकारि छैन"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:127
-msgid "Open UnigramPlus settings window"
+msgid "Open Unigram Ultra settings window"
 msgstr "युनिग्राम प्लसको सेटिङ् खोल्नुहोस ।"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:134
@@ -271,8 +271,9 @@ msgstr ""
 "प्रकार्यले ठीकसँग काम गर्दैन भने यो बाकसलाई जाँच गर्नुहोस्"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:202
-msgid "Check for UnigramPlus updates on NVDA startup"
-msgstr "NVDA सुरु हुँदा UnigramPlus अद्यावधिक उपलब्ध भए नभएको जाँच गर्नुहोस्"
+msgid "Check for Unigram Ultra updates on NVDA startup"
+msgstr ""
+"NVDA सुरु हुँदा Unigram Ultra अद्यावधिक उपलब्ध भए नभएको जाँच गर्नुहोस्"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:205
 msgid "Check for &updates"
@@ -893,26 +894,36 @@ msgstr "%d प्रतिशत"
 msgid "File transfer progress announcement interval (percent):"
 msgstr "फाइल स्थानान्तरण प्रगति घोषणा अन्तराल (प्रतिशत):"
 
-#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field. %s is the open chat's
+#. name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1057
 #, python-format
 msgid "Message to %s"
 msgstr "%s लाई सन्देश"
 
-#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field while replying to a
+#. message. %s is the open chat's name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1053
 #, python-format
 msgid "Reply to %s"
 msgstr "%s लाई जवाफ"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:395
-msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
-msgstr "सन्देश सम्पादन फिल्डमा सन्देश पठाइने च्याट वा विषय घोषणा गर्नुहोस्। अनचेक गर्दा संस्करण 5.4 को व्यवहार प्रयोग हुन्छ र फिल्ड त्यो जानकारीबिना घोषणा गरिन्छ"
+msgid ""
+"Announce the chat or topic a message will be sent to in the message edit "
+"field. When unchecked, version 5.4 behavior is used and the field is "
+"announced without it"
+msgstr ""
+"सन्देश सम्पादन फिल्डमा सन्देश पठाइने च्याट वा विषय घोषणा गर्नुहोस्। अनचेक "
+"गर्दा संस्करण 5.4 को व्यवहार प्रयोग हुन्छ र फिल्ड त्यो जानकारीबिना घोषणा "
+"गरिन्छ"
 
 msgid "Announce on chat list:"
 msgstr "च्याट सूचीमा घोषणा गर्नुहोस्:"
 
-msgid "Announce the roles such as \"Administrator\" and \"Owner\" on messages in communities"
+msgid ""
+"Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
+"communities"
 msgstr "समुदायका सन्देशहरूमा \"प्रशासक\" र \"मालिक\" जस्ता भूमिकाहरू घोषणा गर्नुहोस्"
 
 msgid "Announcement of message time and reactions is disabled."
@@ -951,8 +962,13 @@ msgstr "पिन गरिएको च्याट"
 msgid "Premium account"
 msgstr "प्रिमियम खाता"
 
-msgid "Press \"Decline call\" button if there is an incoming call, \"End call\" button if a call is in progress or leave voice chat if it is active."
-msgstr "यदि आगमन कल हो भने \"कल अस्वीकार गर्नुहोस्\" बटन थिच्नुहोस्, यदि कल चलिरहेको छ भने \"कल अन्त्य गर्नुहोस्\" बटन थिच्नुहोस् वा यदि भ्वाइस च्याट चलिरहेको छ भने, छोड्नुहोस् बटनमा थिच्नुहोस।"
+msgid ""
+"Press \"Decline call\" button if there is an incoming call, \"End call\" "
+"button if a call is in progress or leave voice chat if it is active."
+msgstr ""
+"यदि आगमन कल हो भने \"कल अस्वीकार गर्नुहोस्\" बटन थिच्नुहोस्, यदि कल चलिरहेको"
+" छ भने \"कल अन्त्य गर्नुहोस्\" बटन थिच्नुहोस् वा यदि भ्वाइस च्याट चलिरहेको छ"
+" भने, छोड्नुहोस् बटनमा थिच्नुहोस।"
 
 msgid "Repeat"
 msgstr "दोहोर्याउनुहोस्"
@@ -969,8 +985,12 @@ msgstr "प्रमाणित खाता"
 msgid "online"
 msgstr "अनलाइन"
 
-msgid "The new version of UnigramPlus is not compatible with this version of NVDA. Please update NVDA first."
-msgstr "UnigramPlus को नयाँ संस्करण NVDA को यो संस्करणसँग मिल्दैन। कृपया पहिले NVDA अद्यावधिक गर्नुहोस्।"
+msgid ""
+"The new version of Unigram Ultra is not compatible with this version of "
+"NVDA. Please update NVDA first."
+msgstr ""
+"Unigram Ultra को नयाँ संस्करण NVDA को यो संस्करणसँग मिल्दैन। कृपया पहिले "
+"NVDA अद्यावधिक गर्नुहोस्।"
 
 msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr "खुला च्याट, भ्वाइस च्याट वा कल सञ्झ्यालमा \"थप विकल्पहरू\" बटन थिच्नुहोस्"
@@ -981,8 +1001,13 @@ msgstr "भ्वाइस सन्देश रेकर्डिङ सूच
 msgid "Go to the end"
 msgstr "अन्त्यमा जानुहोस्"
 
-msgid "Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information."
-msgstr "सन्देश पठाइएको वा प्राप्त भएको समय र प्रतिक्रियाहरूको सूची घोषणा गर्छ। दुई पटक थिच्दा यो जानकारीको घोषणा मोड परिवर्तन हुन्छ।"
+msgid ""
+"Announces the time a message was sent or received, as well as a list of "
+"reactions. Double-clicking toggles the announcement mode for this "
+"information."
+msgstr ""
+"सन्देश पठाइएको वा प्राप्त भएको समय र प्रतिक्रियाहरूको सूची घोषणा गर्छ। दुई "
+"पटक थिच्दा यो जानकारीको घोषणा मोड परिवर्तन हुन्छ।"
 
 msgid "Move focus to the list of messages"
 msgstr "फोकस सन्देशहरूको सूचीमा सार्नुहोस्"
@@ -1007,6 +1032,260 @@ msgstr ""
 "- Telegram Desktop मा Telegram Desktop एड-अन स्थापना गरिएको भए त्यही प्रयोग हुन्छ; नत्र Alt+1, Alt+2 र Alt+D ले च्याटहरू, सन्देशहरू र सन्देश क्षेत्रमा लैजान्छन्।\n"
 "- च्याट फोल्डरको नपढिएको सङ्ख्या सधैं घोषणा हुन्छ र कल बटनहरूले आफ्नै अवस्था घोषणा गर्छन्, त्यसैले तिनका दुई सेटिङहरू हटाइएका छन्। Alt+2 ले अब Unigram को तल जाने बटन पहिले थिच्दैन, र Unigram 13.0 देखि 13.2 मा Space ले अब भ्वाइस सन्देशहरू बजाउँदैन, जुन Unigram 13.3 आफैं बजाउँछ।\n"
 "- अनुवादहरू अद्यावधिक गरिए।"
+
+#: addon\appModules\unigram.py:1767
+msgid "Recording a voice message, elapsed time"
+msgstr "आवाज सन्देश रेकर्ड गर्दै, बितेको समय"
+
+#: addon\appModules\unigram.py:1767
+msgid "Recording a video message, elapsed time"
+msgstr "भिडियो सन्देश रेकर्ड गर्दै, बितेको समय"
+
+#: addon\appModules\unigram.py:1770
+msgid "Record a voice message"
+msgstr "आवाज सन्देश रेकर्ड गर्नुहोस्"
+
+#: addon\appModules\unigram.py:1770
+msgid "Record a video message"
+msgstr "भिडियो सन्देश रेकर्ड गर्नुहोस्"
+
+#: addon\appModules\unigram.py:3181
+msgid "Switch between recording voice and video messages"
+msgstr "आवाज सन्देश र भिडियो सन्देश रेकर्डिङबीच बदल्नुहोस्"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a voice message"
+msgstr "आवाज सन्देश रेकर्ड गर्दै"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a video message"
+msgstr "भिडियो सन्देश रेकर्ड गर्दै"
+
+msgid ""
+"When recording a voice or video message, NVDA now announces \"Recording a "
+"voice message\" or \"Recording a video message\" along with the elapsed "
+"time, instead of \"Tn voice message\"."
+msgstr ""
+"आवाज वा भिडियो सन्देश रेकर्ड गर्दा, NVDA ले अब \"Tn voice message\" को सट्टा"
+" बितेको समयसहित \"आवाज सन्देश रेकर्ड गर्दै\" वा \"भिडियो सन्देश रेकर्ड "
+"गर्दै\" घोषणा गर्छ।"
+
+msgid "Microphone on"
+msgstr "माइक्रोफोन खुला"
+
+msgid "Microphone muted"
+msgstr "माइक्रोफोन म्युट"
+
+msgid "Microphone button not found"
+msgstr "माइक्रोफोन बटन फेला परेन"
+
+msgid "Camera button not found"
+msgstr "क्यामेरा बटन फेला परेन"
+
+msgid ""
+"This release restores compatibility with Unigram 12.7, where several "
+"shortcuts and announcements had stopped working."
+msgstr ""
+"यो संस्करणले Unigram 12.7 सँगको उपयुक्तता पुनःस्थापना गर्छ, जहाँ धेरै सर्टकट"
+" र घोषणाहरूले काम गर्न बन्द गरेका थिए।"
+
+msgid ""
+"Poll messages again announce the question and answer options, and the forum "
+"topic list again announces the message preview."
+msgstr ""
+"मतदान सन्देशहरूले फेरि प्रश्न र उत्तरका विकल्पहरू घोषणा गर्छन्, र फोरम विषय "
+"सूचीले फेरि सन्देशको पूर्वावलोकन घोषणा गर्छ।"
+
+msgid ""
+"During a one-to-one call, the mute microphone (ALT+A), enable or disable "
+"camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again "
+"moves to the latest message."
+msgstr ""
+"एक-एक कलमा माइक्रोफोन म्युट (ALT+A), क्यामेरा सक्रिय वा निष्क्रिय (ALT+V) र "
+"कल अन्त्य (ALT+N) का सर्टकटहरू फेरि काम गर्छन्, र ALT+End ले फेरि सबैभन्दा "
+"नयाँ सन्देशमा जान्छ।"
+
+msgid "Rich message"
+msgstr "रिच सन्देश"
+
+msgid ""
+"Added support for rich messages. Rich messages are now announced when "
+"focused and can be opened with Alt+C in a browseable window."
+msgstr ""
+"रिच सन्देशहरूको समर्थन थपियो। फोकस हुँदा अब तिनीहरू घोषणा गरिन्छन् र Alt+C "
+"प्रयोग गरेर ब्राउज गर्न मिल्ने सञ्झ्यालमा खोल्न सकिन्छ।"
+
+msgid ""
+"Links and mixed content in rich messages are preserved, and links can be "
+"activated from the browseable window."
+msgstr ""
+"रिच सन्देशका लिङ्कहरू र मिश्रित सामग्री सुरक्षित राखिन्छन्, र लिङ्कहरू "
+"ब्राउज गर्न मिल्ने सञ्झ्यालबाट सक्रिय गर्न सकिन्छन्।"
+
+msgid "Automatically move focus to the chat list when Unigram starts"
+msgstr "Unigram सुरु हुँदा फोकसलाई स्वतः च्याट सूचीमा सार्नुहोस्"
+
+msgid ""
+"- Fixed file-transfer progress tracking so it stops at 100% and no longer creates a new thread on every polling cycle.\n"
+"- When Unigram opens, focus now moves automatically to the chat list.\n"
+"- Added Ctrl+Alt+Up/Down to move through chats with unread mentions."
+msgstr ""
+"- फाइल स्थानान्तरण प्रगति ट्र्याकिङलाई 100% मा रोक्न र प्रत्येक जाँच चक्रमा नयाँ थ्रेड नबनाउन सुधार गरियो।\n"
+"- Unigram खोल्दा फोकस अब स्वतः च्याट सूचीमा सर्छ।\n"
+"- नपढिएका उल्लेख भएका च्याटहरूमा जान Ctrl+Alt+Up/Down थपियो।"
+
+msgid "Move to the next or previous chat with unread mentions"
+msgstr "नपढिएका उल्लेख भएको अर्को वा अघिल्लो च्याटमा जानुहोस्"
+
+msgid "No more chats with unread mentions in this direction"
+msgstr "यस दिशामा नपढिएका उल्लेख भएका थप च्याट छैनन्"
+
+msgid ""
+"- Fixed file-transfer progress tracking so it stops at 100% and no longer "
+"creates a new thread on every polling cycle."
+msgstr ""
+"- फाइल स्थानान्तरण प्रगति ट्र्याकिङलाई 100% मा रोक्न र प्रत्येक जाँच चक्रमा "
+"नयाँ थ्रेड नबनाउन सुधार गरियो।"
+
+msgid "- When Unigram opens, focus now moves automatically to the chat list."
+msgstr "- Unigram खोल्दा फोकस अब स्वतः च्याट सूचीमा सर्छ।"
+
+msgid "- Added Ctrl+Alt+Up/Down to move through chats with unread mentions."
+msgstr "- नपढिएका उल्लेख भएका च्याटहरूमा जान Ctrl+Alt+Up/Down थपियो।"
+
+msgid ""
+"Fixed automatic updates: releases are now retrieved securely from GitHub and"
+" the downloaded add-on is validated before installation."
+msgstr ""
+"स्वचालित अद्यावधिक सुधारियो: संस्करणहरू अब GitHub बाट सुरक्षित रूपमा प्राप्त"
+" हुन्छन् र डाउनलोड गरिएको एड-अन स्थापना गर्नुअघि प्रमाणीकरण गरिन्छ।"
+
+msgid ""
+"Toggle whether message headers are announced before or after the message "
+"content"
+msgstr ""
+"सन्देश हेडरहरूलाई सन्देशको सामग्री अघि वा पछि घोषणा गर्ने विकल्प टगल "
+"गर्नुहोस्"
+
+msgid "Message headers will be announced after the message content"
+msgstr "सन्देश हेडरहरू सन्देशको सामग्रीपछि घोषणा गरिनेछन्"
+
+msgid "Message headers will be announced before the message content"
+msgstr "सन्देश हेडरहरू सन्देशको सामग्रीअघि घोषणा गरिनेछन्"
+
+msgid "No search results"
+msgstr "खोज परिणामहरू छैनन्"
+
+msgid ""
+"- Fixed Ctrl+Alt+Left/Right so they seek the current voice message playback again.\n"
+"- Fixed Alt+I so it moves to Unigram's inline chat search results list.\n"
+"- Added Alt+[ to announce message headers after the content, so file names can be announced before sender names in profile media sections."
+msgstr ""
+"- हाल बजिरहेको आवाज सन्देशमा फेरि अगाडि वा पछाडि जान सक्ने गरी Ctrl+Alt+Left/Right सुधारियो।\n"
+"- Unigram को च्याटमा रहेको इनलाइन खोज परिणाम सूचीमा फोकस सार्ने गरी Alt+I सुधारियो।\n"
+"- सामग्रीपछि सन्देश हेडरहरू घोषणा गर्न Alt+[ थपियो, जसले प्रोफाइलका मिडिया खण्डहरूमा प्रेषकका नामभन्दा पहिले फाइलका नाम घोषणा गर्न दिन्छ।"
+
+msgid "Announce message headers after the message content"
+msgstr "सन्देशको सामग्रीपछि सन्देश हेडरहरू घोषणा गर्नुहोस्"
+
+msgid "Play a sound when reaching the end of a chat"
+msgstr "च्याटको अन्त्यमा पुग्दा ध्वनि बजाउनुहोस्"
+
+msgid ""
+"- Fixed Enter for replying to messages and Alt+Shift+R for marking chats as read in current Unigram versions.\n"
+"- Removed the web view mode and its setting; Alt+C now always opens message text in the original wx popup window.\n"
+"- Updated all translations and manuals for version 5.6.5."
+msgstr ""
+"- हालका Unigram संस्करणहरूमा सन्देशको जवाफ दिन Enter र च्याटलाई पढिएको चिन्ह लगाउन Alt+Shift+R सुधार गरियो।\n"
+"- वेब दृश्य मोड र यसको सेटिङ हटाइयो; Alt+C ले अब सधैं मूल wx पपअप सञ्झ्यालमा सन्देश पाठ खोल्छ।\n"
+"- संस्करण 5.6.5 का लागि सबै अनुवाद र पुस्तिकाहरू अद्यावधिक गरियो।"
+
+msgid ""
+"Open Unigram and Unigram Ultra version information in a read-only window"
+msgstr ""
+"Unigram र Unigram Ultra का संस्करण जानकारी पढ्ने-मात्र विन्डोमा खोल्नुहोस्"
+
+msgid ""
+"Unigram version: {unigramVersion}.\n"
+"Unigram Ultra version: {addonVersion}."
+msgstr ""
+"Unigram संस्करण: {unigramVersion}.\n"
+"Unigram Ultra संस्करण: {addonVersion}."
+
+msgid ""
+"- Added NVDA+Shift+V to announce the installed Unigram and UnigramPlus versions.\n"
+"- Removed the temporary Unigram 12.9 inline-button workaround after Unigram 12.9.1 fixed button labels; this avoids UIA stalls in bot lists, message navigation, reactions, and the chat list.\n"
+"- Updated all translations and manuals for version 5.6.6."
+msgstr ""
+"- स्थापित Unigram र UnigramPlus संस्करणहरू घोषणा गर्न NVDA+Shift+V थपियो।\n"
+"- Unigram 12.9.1 ले बटनका लेबलहरू सच्याएपछि Unigram 12.9 को अस्थायी इनलाइन-बटन समाधान हटाइयो; यसले बोट सूची, सन्देश नेभिगेसन, प्रतिक्रिया र च्याट सूचीमा UIA अड्किनबाट जोगाउँछ।\n"
+"- संस्करण 5.6.6 का लागि सबै अनुवाद र पुस्तिकाहरू अद्यावधिक गरियो।"
+
+msgid ""
+"- Fixed an intermittent issue where NVDA announced \"list\" before a message while navigating with the Up and Down Arrow keys.\n"
+"- Added a setting for the Alt+[ behavior that announces message headers after their content; it is disabled by default.\n"
+"- Added an optional sound notification when reaching the end of a chat."
+msgstr ""
+"- माथि र तल एरो कुञ्जीबाट सन्देशहरूमा सर्दा NVDA ले सन्देशअघि कहिलेकाहीँ “सूची” पढ्ने समस्या समाधान गरियो।\n"
+"- Alt+[ को व्यवहारका लागि, जसले सन्देश हेडरलाई सामग्रीपछि पढ्छ, सेटिङ थपियो; यो पूर्वनिर्धारित रूपमा निष्क्रिय छ।\n"
+"- च्याटको अन्त्यमा पुग्दा बज्ने वैकल्पिक ध्वनि सूचना थपियो।"
+
+msgid ""
+"- Restored folder-switch announcements with a nonzero unread count while "
+"retaining the file-transfer progress tracker safeguards."
+msgstr ""
+"शून्य नभएको नपढिएको सङ्ख्यासहित फोल्डर बदल्दा हुने घोषणा पुनःस्थापित गरिएको "
+"छ, साथै फाइल स्थानान्तरण प्रगति ट्र्याकरका सुरक्षा उपायहरू कायम राखिएको छ।"
+
+msgid ""
+"- Updated the shortcut lists from the current Unigram source and identified "
+"built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
+msgstr ""
+"हालको Unigram स्रोतबाट सर्टकट सूचीहरू अद्यावधिक गरिएका छन् र Unigram को "
+"आधिकारिक Shortcuts.md मा अझै समावेश नभएका अन्तर्निर्मित सर्टकटहरू पहिचान "
+"गरिएका छन्।"
+
+msgid "Unigram Ultra"
+msgstr "Unigram Ultra"
+
+msgid "Unable to open Unigram Ultra sounds folder"
+msgstr "Unable to open Unigram Ultra sounds folder"
+
+msgid "Open Unigram Ultra sounds folder"
+msgstr "Open Unigram Ultra sounds folder"
+
+msgid "Show a list of all Unigram Ultra shortcuts"
+msgstr "Show a list of all Unigram Ultra shortcuts"
+
+msgid ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+msgstr ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+
+msgid ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
+msgstr ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
 
 #~ msgid "Announce some progress bars"
 #~ msgstr "Озвучувати деякі індикатори виконання"
@@ -1045,164 +1324,6 @@ msgstr ""
 
 #~ msgid "Answer"
 #~ msgstr "Відповідь"
-
-#: addon\appModules\unigram.py:1767
-msgid "Recording a voice message, elapsed time"
-msgstr "आवाज सन्देश रेकर्ड गर्दै, बितेको समय"
-
-#: addon\appModules\unigram.py:1767
-msgid "Recording a video message, elapsed time"
-msgstr "भिडियो सन्देश रेकर्ड गर्दै, बितेको समय"
-
-#: addon\appModules\unigram.py:1770
-msgid "Record a voice message"
-msgstr "आवाज सन्देश रेकर्ड गर्नुहोस्"
-
-#: addon\appModules\unigram.py:1770
-msgid "Record a video message"
-msgstr "भिडियो सन्देश रेकर्ड गर्नुहोस्"
-
-#: addon\appModules\unigram.py:3181
-msgid "Switch between recording voice and video messages"
-msgstr "आवाज सन्देश र भिडियो सन्देश रेकर्डिङबीच बदल्नुहोस्"
-
-#: addon\appModules\unigram.py:3200
-msgid "Recording a voice message"
-msgstr "आवाज सन्देश रेकर्ड गर्दै"
-
-#: addon\appModules\unigram.py:3200
-msgid "Recording a video message"
-msgstr "भिडियो सन्देश रेकर्ड गर्दै"
-
-msgid "When recording a voice or video message, NVDA now announces \"Recording a voice message\" or \"Recording a video message\" along with the elapsed time, instead of \"Tn voice message\"."
-msgstr "आवाज वा भिडियो सन्देश रेकर्ड गर्दा, NVDA ले अब \"Tn voice message\" को सट्टा बितेको समयसहित \"आवाज सन्देश रेकर्ड गर्दै\" वा \"भिडियो सन्देश रेकर्ड गर्दै\" घोषणा गर्छ।"
-
-
-msgid "Microphone on"
-msgstr "माइक्रोफोन खुला"
-
-msgid "Microphone muted"
-msgstr "माइक्रोफोन म्युट"
-
-msgid "Microphone button not found"
-msgstr "माइक्रोफोन बटन फेला परेन"
-
-msgid "Camera button not found"
-msgstr "क्यामेरा बटन फेला परेन"
-
-msgid "This release restores compatibility with Unigram 12.7, where several shortcuts and announcements had stopped working."
-msgstr "यो संस्करणले Unigram 12.7 सँगको उपयुक्तता पुनःस्थापना गर्छ, जहाँ धेरै सर्टकट र घोषणाहरूले काम गर्न बन्द गरेका थिए।"
-
-msgid "Poll messages again announce the question and answer options, and the forum topic list again announces the message preview."
-msgstr "मतदान सन्देशहरूले फेरि प्रश्न र उत्तरका विकल्पहरू घोषणा गर्छन्, र फोरम विषय सूचीले फेरि सन्देशको पूर्वावलोकन घोषणा गर्छ।"
-
-msgid "During a one-to-one call, the mute microphone (ALT+A), enable or disable camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again moves to the latest message."
-msgstr "एक-एक कलमा माइक्रोफोन म्युट (ALT+A), क्यामेरा सक्रिय वा निष्क्रिय (ALT+V) र कल अन्त्य (ALT+N) का सर्टकटहरू फेरि काम गर्छन्, र ALT+End ले फेरि सबैभन्दा नयाँ सन्देशमा जान्छ।"
-
-msgid "Rich message"
-msgstr "रिच सन्देश"
-
-msgid "Added support for rich messages. Rich messages are now announced when focused and can be opened with Alt+C in a browseable window."
-msgstr "रिच सन्देशहरूको समर्थन थपियो। फोकस हुँदा अब तिनीहरू घोषणा गरिन्छन् र Alt+C प्रयोग गरेर ब्राउज गर्न मिल्ने सञ्झ्यालमा खोल्न सकिन्छ।"
-
-msgid "Links and mixed content in rich messages are preserved, and links can be activated from the browseable window."
-msgstr "रिच सन्देशका लिङ्कहरू र मिश्रित सामग्री सुरक्षित राखिन्छन्, र लिङ्कहरू ब्राउज गर्न मिल्ने सञ्झ्यालबाट सक्रिय गर्न सकिन्छन्।"
-
-msgid "Automatically move focus to the chat list when Unigram starts"
-msgstr "Unigram सुरु हुँदा फोकसलाई स्वतः च्याट सूचीमा सार्नुहोस्"
-
-msgid ""
-"- Fixed file-transfer progress tracking so it stops at 100% and no longer creates a new thread on every polling cycle.\n"
-"- When Unigram opens, focus now moves automatically to the chat list.\n"
-"- Added Ctrl+Alt+Up/Down to move through chats with unread mentions."
-msgstr ""
-"- फाइल स्थानान्तरण प्रगति ट्र्याकिङलाई 100% मा रोक्न र प्रत्येक जाँच चक्रमा नयाँ थ्रेड नबनाउन सुधार गरियो।\n"
-"- Unigram खोल्दा फोकस अब स्वतः च्याट सूचीमा सर्छ।\n"
-"- नपढिएका उल्लेख भएका च्याटहरूमा जान Ctrl+Alt+Up/Down थपियो।"
-
-msgid "Move to the next or previous chat with unread mentions"
-msgstr "नपढिएका उल्लेख भएको अर्को वा अघिल्लो च्याटमा जानुहोस्"
-
-msgid "No more chats with unread mentions in this direction"
-msgstr "यस दिशामा नपढिएका उल्लेख भएका थप च्याट छैनन्"
-
-msgid "- Fixed file-transfer progress tracking so it stops at 100% and no longer creates a new thread on every polling cycle."
-msgstr "- फाइल स्थानान्तरण प्रगति ट्र्याकिङलाई 100% मा रोक्न र प्रत्येक जाँच चक्रमा नयाँ थ्रेड नबनाउन सुधार गरियो।"
-
-msgid "- When Unigram opens, focus now moves automatically to the chat list."
-msgstr "- Unigram खोल्दा फोकस अब स्वतः च्याट सूचीमा सर्छ।"
-
-msgid "- Added Ctrl+Alt+Up/Down to move through chats with unread mentions."
-msgstr "- नपढिएका उल्लेख भएका च्याटहरूमा जान Ctrl+Alt+Up/Down थपियो।"
-
-msgid "Fixed automatic updates: releases are now retrieved securely from GitHub and the downloaded add-on is validated before installation."
-msgstr "स्वचालित अद्यावधिक सुधारियो: संस्करणहरू अब GitHub बाट सुरक्षित रूपमा प्राप्त हुन्छन् र डाउनलोड गरिएको एड-अन स्थापना गर्नुअघि प्रमाणीकरण गरिन्छ।"
-
-msgid "Toggle whether message headers are announced before or after the message content"
-msgstr "सन्देश हेडरहरूलाई सन्देशको सामग्री अघि वा पछि घोषणा गर्ने विकल्प टगल गर्नुहोस्"
-
-msgid "Message headers will be announced after the message content"
-msgstr "सन्देश हेडरहरू सन्देशको सामग्रीपछि घोषणा गरिनेछन्"
-
-msgid "Message headers will be announced before the message content"
-msgstr "सन्देश हेडरहरू सन्देशको सामग्रीअघि घोषणा गरिनेछन्"
-
-msgid "No search results"
-msgstr "खोज परिणामहरू छैनन्"
-
-msgid ""
-"- Fixed Ctrl+Alt+Left/Right so they seek the current voice message playback again.\n"
-"- Fixed Alt+I so it moves to Unigram's inline chat search results list.\n"
-"- Added Alt+[ to announce message headers after the content, so file names can be announced before sender names in profile media sections."
-msgstr ""
-"- हाल बजिरहेको आवाज सन्देशमा फेरि अगाडि वा पछाडि जान सक्ने गरी Ctrl+Alt+Left/Right सुधारियो।\n"
-"- Unigram को च्याटमा रहेको इनलाइन खोज परिणाम सूचीमा फोकस सार्ने गरी Alt+I सुधारियो।\n"
-"- सामग्रीपछि सन्देश हेडरहरू घोषणा गर्न Alt+[ थपियो, जसले प्रोफाइलका मिडिया खण्डहरूमा प्रेषकका नामभन्दा पहिले फाइलका नाम घोषणा गर्न दिन्छ।"
-
-msgid "Announce message headers after the message content"
-msgstr "सन्देशको सामग्रीपछि सन्देश हेडरहरू घोषणा गर्नुहोस्"
-
-msgid "Play a sound when reaching the end of a chat"
-msgstr "च्याटको अन्त्यमा पुग्दा ध्वनि बजाउनुहोस्"
-
-msgid ""
-"- Fixed Enter for replying to messages and Alt+Shift+R for marking chats as read in current Unigram versions.\n"
-"- Removed the web view mode and its setting; Alt+C now always opens message text in the original wx popup window.\n"
-"- Updated all translations and manuals for version 5.6.5."
-msgstr ""
-"- हालका Unigram संस्करणहरूमा सन्देशको जवाफ दिन Enter र च्याटलाई पढिएको चिन्ह लगाउन Alt+Shift+R सुधार गरियो।\n"
-"- वेब दृश्य मोड र यसको सेटिङ हटाइयो; Alt+C ले अब सधैं मूल wx पपअप सञ्झ्यालमा सन्देश पाठ खोल्छ।\n"
-"- संस्करण 5.6.5 का लागि सबै अनुवाद र पुस्तिकाहरू अद्यावधिक गरियो।"
-
-msgid "Open Unigram and UnigramPlus version information in a read-only window"
-msgstr "Unigram र UnigramPlus का संस्करण जानकारी पढ्ने-मात्र विन्डोमा खोल्नुहोस्"
-
-msgid "Unigram version: {unigramVersion}.\nUnigramPlus version: {addonVersion}."
-msgstr "Unigram संस्करण: {unigramVersion}.\nUnigramPlus संस्करण: {addonVersion}."
-
-msgid ""
-"- Added NVDA+Shift+V to announce the installed Unigram and UnigramPlus versions.\n"
-"- Removed the temporary Unigram 12.9 inline-button workaround after Unigram 12.9.1 fixed button labels; this avoids UIA stalls in bot lists, message navigation, reactions, and the chat list.\n"
-"- Updated all translations and manuals for version 5.6.6."
-msgstr ""
-"- स्थापित Unigram र UnigramPlus संस्करणहरू घोषणा गर्न NVDA+Shift+V थपियो।\n"
-"- Unigram 12.9.1 ले बटनका लेबलहरू सच्याएपछि Unigram 12.9 को अस्थायी इनलाइन-बटन समाधान हटाइयो; यसले बोट सूची, सन्देश नेभिगेसन, प्रतिक्रिया र च्याट सूचीमा UIA अड्किनबाट जोगाउँछ।\n"
-"- संस्करण 5.6.6 का लागि सबै अनुवाद र पुस्तिकाहरू अद्यावधिक गरियो।"
-
-msgid ""
-"- Fixed an intermittent issue where NVDA announced \"list\" before a message while navigating with the Up and Down Arrow keys.\n"
-"- Added a setting for the Alt+[ behavior that announces message headers after their content; it is disabled by default.\n"
-"- Added an optional sound notification when reaching the end of a chat."
-msgstr ""
-"- माथि र तल एरो कुञ्जीबाट सन्देशहरूमा सर्दा NVDA ले सन्देशअघि कहिलेकाहीँ “सूची” पढ्ने समस्या समाधान गरियो।\n"
-"- Alt+[ को व्यवहारका लागि, जसले सन्देश हेडरलाई सामग्रीपछि पढ्छ, सेटिङ थपियो; यो पूर्वनिर्धारित रूपमा निष्क्रिय छ।\n"
-"- च्याटको अन्त्यमा पुग्दा बज्ने वैकल्पिक ध्वनि सूचना थपियो।"
-
-msgid "- Restored folder-switch announcements with a nonzero unread count while retaining the file-transfer progress tracker safeguards."
-msgstr "शून्य नभएको नपढिएको सङ्ख्यासहित फोल्डर बदल्दा हुने घोषणा पुनःस्थापित गरिएको छ, साथै फाइल स्थानान्तरण प्रगति ट्र्याकरका सुरक्षा उपायहरू कायम राखिएको छ।"
-
-msgid "- Updated the shortcut lists from the current Unigram source and identified built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
-msgstr "हालको Unigram स्रोतबाट सर्टकट सूचीहरू अद्यावधिक गरिएका छन् र Unigram को आधिकारिक Shortcuts.md मा अझै समावेश नभएका अन्तर्निर्मित सर्टकटहरू पहिचान गरिएका छन्।"
 
 #~ msgid ""
 #~ "- Ctrl+Shift+R is a new shortcut that moves the focus to the record button and switches it between voice and video messages.\n"

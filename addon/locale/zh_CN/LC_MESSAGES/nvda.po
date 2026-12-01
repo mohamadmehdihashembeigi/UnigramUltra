@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 6.0.1beta1\n"
+"Project-Id-Version: Unigram Ultra 1.0.0\n"
 "Report-Msgid-Bugs-To: nvda-translations@groups.io\n"
 "POT-Creation-Date: 2026-05-24 00:00+0800\n"
 "PO-Revision-Date: 2026-05-24 00:00+0800\n"
@@ -290,15 +290,22 @@ msgid "Video"
 msgstr "视频"
 
 #: addon\appModules\unigram.py:436
-msgid "Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information."
+msgid ""
+"Announces the time a message was sent or received, as well as a list of "
+"reactions. Double-clicking toggles the announcement mode for this "
+"information."
 msgstr "读出消息的发送或接收时间，以及回应列表。连按两次可切换是否读出此信息。"
 
 #: addon\appModules\unigram.py:442
-msgid "The display of message sending or receiving time and the list of installed emojis is enabled."
+msgid ""
+"The display of message sending or receiving time and the list of installed "
+"emojis is enabled."
 msgstr "已启用消息发送或接收时间以及已安装表情列表的读出。"
 
 #: addon\appModules\unigram.py:443
-msgid "The display of message sending or receiving time and the list of installed emojis is  disabled."
+msgid ""
+"The display of message sending or receiving time and the list of installed "
+"emojis is  disabled."
 msgstr "已禁用消息发送或接收时间以及已安装表情列表的读出。"
 
 #. message(obj.name)
@@ -456,16 +463,21 @@ msgstr "按下“启用或禁用摄像头”按钮"
 
 #. Copy current message to clipboard
 #: addon\appModules\unigram.py:1230
-msgid "Copy the message if it contains text. If the focus is on a link, the link will be copied"
+msgid ""
+"Copy the message if it contains text. If the focus is on a link, the link "
+"will be copied"
 msgstr "如果消息包含文本则复制消息；如果焦点位于链接上，则复制该链接"
 
 #: addon\appModules\unigram.py:1239
 msgid "Link copied"
 msgstr "链接已复制"
 
-#. Move the focus to the message input field. If the focus is already in this field, then move it to the last element that had focus before this field
+#. Move the focus to the message input field. If the focus is already in this
+#. field, then move it to the last element that had focus before this field
 #: addon\appModules\unigram.py:1261
-msgid "Move the focus to the edit field. If the focus is already in the edit field, then after pressing the hotkey, it will move to where it was before"
+msgid ""
+"Move the focus to the edit field. If the focus is already in the edit field,"
+" then after pressing the hotkey, it will move to where it was before"
 msgstr "将焦点移到编辑字段。如果焦点已在编辑字段中，按下快捷键后会移回先前所在的位置"
 
 #: addon\appModules\unigram.py:1278
@@ -506,7 +518,9 @@ msgid "Open current chat profile"
 msgstr "打开当前聊天的个人资料"
 
 #: addon\appModules\unigram.py:1343
-msgid "Recording a voice message will not be available until the edit field is empty"
+msgid ""
+"Recording a voice message will not be available until the edit field is "
+"empty"
 msgstr "必须清空编辑字段后才能录制语音消息"
 
 #: addon\appModules\unigram.py:1352
@@ -705,8 +719,8 @@ msgid "Automatic reading of new messages is disabled"
 msgstr "已禁用新消息自动读出"
 
 #: addon\appModules\unigram.py:1963
-msgid "Show a list of all UnigramPlus shortcuts"
-msgstr "显示所有 UnigramPlus 快捷键列表"
+msgid "Show a list of all Unigram Ultra shortcuts"
+msgstr "显示所有 Unigram Ultra 快捷键列表"
 
 #: addon\appModules\unigram.py:1977
 msgid "List of shortcuts"
@@ -742,16 +756,18 @@ msgstr "没有可用更新"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:30
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:77
-msgid "UnigramPlus update"
-msgstr "UnigramPlus 更新"
+msgid "Unigram Ultra update"
+msgstr "Unigram Ultra 更新"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:73
-msgid "Unable to open UnigramPlus sounds folder"
-msgstr "无法打开 UnigramPlus 声音文件夹"
+msgid "Unable to open Unigram Ultra sounds folder"
+msgstr "无法打开 Unigram Ultra 声音文件夹"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:78
-msgid "A new version of the add-on is available. Do you want to update UnigramPlus to version %version?"
-msgstr "有新版本插件可用。是否将 UnigramPlus 更新到 %version 版？"
+msgid ""
+"A new version of the add-on is available. Do you want to update Unigram "
+"Ultra to version %version?"
+msgstr "有新版本插件可用。是否将 Unigram Ultra 更新到 %version 版？"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:88
 msgid "Yes, update"
@@ -774,8 +790,8 @@ msgid "No update information"
 msgstr "没有更新信息"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:156
-msgid "Open UnigramPlus settings window"
-msgstr "打开 UnigramPlus 设置窗口"
+msgid "Open Unigram Ultra settings window"
+msgstr "打开 Unigram Ultra 设置窗口"
 
 #. Call answer
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:161
@@ -784,7 +800,9 @@ msgstr "接听来电"
 
 #. End a call, decline call, or leave a voice chat
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:172
-msgid "Press \"Decline call\" button  if there is an incoming call, \"End call\" button if a call is in progress or leave voice chat if it is active."
+msgid ""
+"Press \"Decline call\" button  if there is an incoming call, \"End call\" "
+"button if a call is in progress or leave voice chat if it is active."
 msgstr "如果有来电则按下“拒绝通话”按钮；如果正在通话则按下“结束通话”按钮；如果语音聊天处于活动状态则离开语音聊天。"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:190
@@ -848,7 +866,9 @@ msgid "Move focus to the last focused message in a chat"
 msgstr "将焦点移到聊天中最后获得焦点的消息"
 
 #. Selecting an interface language
-#. self.lang = settingsSizerHelper.addLabeledControl(_("Interface language in Unigram:"), wx.Choice, choices=[listLanguages[item] for item in listLanguages])
+#. self.lang = settingsSizerHelper.addLabeledControl(_("Interface language in
+#. Unigram:"), wx.Choice, choices=[listLanguages[item] for item in
+#. listLanguages])
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:222
 msgid "Interface language in Unigram:"
 msgstr "Unigram 界面语言："
@@ -893,7 +913,9 @@ msgid "Speak \"Not Seen\" before reading contents of a message"
 msgstr "读出消息内容前先读出“未读”"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:239
-msgid "Announce the phrases \"Administrator\" and \"Owner\" on messages in communities"
+msgid ""
+"Announce the phrases \"Administrator\" and \"Owner\" on messages in "
+"communities"
 msgstr "在社区消息中读出“管理员”和“所有者”"
 
 #. Speak active folder name when switching between them
@@ -937,10 +959,13 @@ msgid "Read full video description in YouTube URLs"
 msgstr "读出 YouTube 网址的完整视频描述"
 
 #. Report if the group has replies for you
-#. self.isAnnouncesAnswers = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Announce if there is a reply in the group")))
+#. self.isAnnouncesAnswers = settingsSizerHelper.addItem(wx.CheckBox(self,
+#. label=_("Announce if there is a reply in the group")))
 #. self.isAnnouncesAnswers.SetValue(conf.get("isAnnouncesAnswers"))
 #. Report information about premium and verified accounts
-#. self.report_premium_accounts = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Announce premium and confirmed accounts")))
+#. self.report_premium_accounts =
+#. settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Announce premium and
+#. confirmed accounts")))
 #. self.report_premium_accounts.SetValue(conf.get("report premium accounts"))
 #. Report if the message contains a reaction
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:273
@@ -949,23 +974,26 @@ msgstr "消息包含回应时读出提示"
 
 #. Fix toggle buttons for some users
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:276
-msgid "Check this box if the voice message recording function or the voice message playback speed change function does not work properly"
+msgid ""
+"Check this box if the voice message recording function or the voice message "
+"playback speed change function does not work properly"
 msgstr "如果语音消息录制功能或语音消息播放速度更改功能无法正常工作，请选中此复选框"
 
-#. Play looped Typing.wav while the other side is typing/recording in the open chat
+#. Play looped Typing.wav while the other side is typing/recording in the open
+#. chat
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:279
 msgid "Play a sound while the other side is typing in the open chat"
 msgstr "在已打开聊天中对方正在输入时播放声音"
 
 #. Button to open the bundled sounds folder
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:282
-msgid "Open UnigramPlus sounds folder"
-msgstr "打开 UnigramPlus 声音文件夹"
+msgid "Open Unigram Ultra sounds folder"
+msgstr "打开 Unigram Ultra 声音文件夹"
 
 #. Checking for Updates on NVDA Startup
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:285
-msgid "Check for UnigramPlus updates on NVDA startup"
-msgstr "NVDA 启动时检查 UnigramPlus 更新"
+msgid "Check for Unigram Ultra updates on NVDA startup"
+msgstr "NVDA 启动时检查 Unigram Ultra 更新"
 
 #. Button to check for updates
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:288
@@ -976,12 +1004,17 @@ msgstr "检查更新(&U)"
 #. Translators: Summary/title for this add-on
 #. to be shown on installation and add-on information found in add-on store.
 #: buildVars.py:15
-msgid "UnigramPlus"
-msgstr "UnigramPlus"
+msgid "Unigram Ultra"
+msgstr "Unigram Ultra"
 
 #: buildVars.py:19
-msgid "This add-on adds a lot of hotkeys for quick navigation through the main elements of the Unigram application, convenient interaction with Chat messages, and also adds many small improvements that make working in Unigram much easier"
-msgstr "此插件新增了许多快捷键，可快速浏览 Unigram 应用的主要元素、方便地与聊天消息交互，并加入许多小改进，使使用 Unigram 更加轻松。"
+msgid ""
+"This add-on adds a lot of hotkeys for quick navigation through the main "
+"elements of the Unigram application, convenient interaction with Chat "
+"messages, and also adds many small improvements that make working in Unigram"
+" much easier"
+msgstr ""
+"此插件新增了许多快捷键，可快速浏览 Unigram 应用的主要元素、方便地与聊天消息交互，并加入许多小改进，使使用 Unigram 更加轻松。"
 
 #: buildVars.py:26
 msgid ""
@@ -994,7 +1027,6 @@ msgstr ""
 "- 新增打开 UnigramPlus 声音文件夹的设置，用户可替换内置声音文件。\n"
 "- 新增上方向键操作，可从消息编辑字段移到最后获得焦点的消息。\n"
 "- 新增独立的繁体中文和简体中文本地化。"
-
 
 #: addon\appModules\unigram.py:1767
 msgid "Recording a voice message, elapsed time"
@@ -1024,9 +1056,12 @@ msgstr "正在录制语音消息"
 msgid "Recording a video message"
 msgstr "正在录制视频消息"
 
-msgid "When recording a voice or video message, NVDA now announces \"Recording a voice message\" or \"Recording a video message\" along with the elapsed time, instead of \"Tn voice message\"."
-msgstr "录制语音或视频消息时，NVDA 现在会朗读「正在录制语音消息」或「正在录制视频消息」并念出经过时间，而不再是「Tn voice message」。"
-
+msgid ""
+"When recording a voice or video message, NVDA now announces \"Recording a "
+"voice message\" or \"Recording a video message\" along with the elapsed "
+"time, instead of \"Tn voice message\"."
+msgstr ""
+"录制语音或视频消息时，NVDA 现在会朗读「正在录制语音消息」或「正在录制视频消息」并念出经过时间，而不再是「Tn voice message」。"
 
 msgid "Microphone on"
 msgstr "麦克风开启"
@@ -1040,22 +1075,34 @@ msgstr "找不到麦克风按钮"
 msgid "Camera button not found"
 msgstr "找不到摄像头按钮"
 
-msgid "This release restores compatibility with Unigram 12.7, where several shortcuts and announcements had stopped working."
+msgid ""
+"This release restores compatibility with Unigram 12.7, where several "
+"shortcuts and announcements had stopped working."
 msgstr "此版本恢复了与 Unigram 12.7 的兼容性，此前有多个快捷键和语音提示失效。"
 
-msgid "Poll messages again announce the question and answer options, and the forum topic list again announces the message preview."
+msgid ""
+"Poll messages again announce the question and answer options, and the forum "
+"topic list again announces the message preview."
 msgstr "投票消息会再次朗读问题和答案选项，论坛话题列表会再次朗读消息预览。"
 
-msgid "During a one-to-one call, the mute microphone (ALT+A), enable or disable camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again moves to the latest message."
-msgstr "一对一通话中，静音麦克风（ALT+A）、开启或关闭摄像头（ALT+V）和结束通话（ALT+N）的快捷键可再次使用，ALT+End 会再次回到最新消息。"
+msgid ""
+"During a one-to-one call, the mute microphone (ALT+A), enable or disable "
+"camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again "
+"moves to the latest message."
+msgstr ""
+"一对一通话中，静音麦克风（ALT+A）、开启或关闭摄像头（ALT+V）和结束通话（ALT+N）的快捷键可再次使用，ALT+End 会再次回到最新消息。"
 
 msgid "Rich message"
 msgstr "富文本消息"
 
-msgid "Added support for rich messages. Rich messages are now announced when focused and can be opened with Alt+C in a browseable window."
+msgid ""
+"Added support for rich messages. Rich messages are now announced when "
+"focused and can be opened with Alt+C in a browseable window."
 msgstr "新增富文本消息支持。富文本消息获得焦点时会被朗读，并可按 Alt+C 在浏览窗口中打开。"
 
-msgid "Links and mixed content in rich messages are preserved, and links can be activated from the browseable window."
+msgid ""
+"Links and mixed content in rich messages are preserved, and links can be "
+"activated from the browseable window."
 msgstr "富文本消息中的链接和混合内容会被保留，且可在浏览窗口中激活链接。"
 
 msgid "Automatically move focus to the chat list when Unigram starts"
@@ -1076,7 +1123,9 @@ msgstr "移到下一个或上一个含未读提及的聊天"
 msgid "No more chats with unread mentions in this direction"
 msgstr "此方向没有更多含未读提及的聊天"
 
-msgid "- Fixed file-transfer progress tracking so it stops at 100% and no longer creates a new thread on every polling cycle."
+msgid ""
+"- Fixed file-transfer progress tracking so it stops at 100% and no longer "
+"creates a new thread on every polling cycle."
 msgstr "- 修复文件传输进度跟踪：进度达到 100% 时停止，并且不再于每次轮询时创建新线程。"
 
 msgid "- When Unigram opens, focus now moves automatically to the chat list."
@@ -1085,10 +1134,14 @@ msgstr "- 打开 Unigram 时，焦点现在会自动移到聊天列表。"
 msgid "- Added Ctrl+Alt+Up/Down to move through chats with unread mentions."
 msgstr "- 新增 Ctrl+Alt+Up/Down，用于在含未读提及的聊天之间移动。"
 
-msgid "Fixed automatic updates: releases are now retrieved securely from GitHub and the downloaded add-on is validated before installation."
+msgid ""
+"Fixed automatic updates: releases are now retrieved securely from GitHub and"
+" the downloaded add-on is validated before installation."
 msgstr "修复自动更新：现在会从 GitHub 安全获取版本，并在安装前验证下载的插件。"
 
-msgid "Toggle whether message headers are announced before or after the message content"
+msgid ""
+"Toggle whether message headers are announced before or after the message "
+"content"
 msgstr "切换在消息内容之前或之后读出消息标头"
 
 msgid "Message headers will be announced after the message content"
@@ -1124,11 +1177,16 @@ msgstr ""
 "- 移除了 Web 视图模式及其设置；Alt+C 现在始终在原始 wx 弹出窗口中打开消息文本。\n"
 "- 已将所有翻译和说明文档更新至版本 5.6.5。"
 
-msgid "Open Unigram and UnigramPlus version information in a read-only window"
-msgstr "在只读窗口中打开 Unigram 和 UnigramPlus 的版本信息"
+msgid ""
+"Open Unigram and Unigram Ultra version information in a read-only window"
+msgstr "在只读窗口中打开 Unigram 和 Unigram Ultra 的版本信息"
 
-msgid "Unigram version: {unigramVersion}.\nUnigramPlus version: {addonVersion}."
-msgstr "Unigram 版本：{unigramVersion}。\nUnigramPlus 版本：{addonVersion}。"
+msgid ""
+"Unigram version: {unigramVersion}.\n"
+"Unigram Ultra version: {addonVersion}."
+msgstr ""
+"Unigram 版本：{unigramVersion}。\n"
+"Unigram Ultra 版本：{addonVersion}。"
 
 msgid ""
 "- Added NVDA+Shift+V to announce the installed Unigram and UnigramPlus versions.\n"
@@ -1148,32 +1206,43 @@ msgstr ""
 "- 新增 Alt+[ 功能的设置：在消息内容之后读出消息标头；该功能默认关闭。\n"
 "- 新增到达聊天末尾时的可选声音提示。"
 
-msgid "- Restored folder-switch announcements with a nonzero unread count while retaining the file-transfer progress tracker safeguards."
+msgid ""
+"- Restored folder-switch announcements with a nonzero unread count while "
+"retaining the file-transfer progress tracker safeguards."
 msgstr "恢复了切换文件夹时播报非零未读数的功能，同时保留文件传输进度跟踪器的保护范围。"
 
-msgid "- Updated the shortcut lists from the current Unigram source and identified built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
+msgid ""
+"- Updated the shortcut lists from the current Unigram source and identified "
+"built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
 msgstr "已根据当前 Unigram 源代码更新快捷键列表，并标识出尚未列入 Unigram 官方 Shortcuts.md 的内置快捷键。"
 
-#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field. %s is the open chat's
+#. name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1057
 #, python-format
 msgid "Message to %s"
 msgstr "发消息给 %s"
 
-#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field while replying to a
+#. message. %s is the open chat's name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1053
 #, python-format
 msgid "Reply to %s"
 msgstr "回复 %s"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:395
-msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
+msgid ""
+"Announce the chat or topic a message will be sent to in the message edit "
+"field. When unchecked, version 5.4 behavior is used and the field is "
+"announced without it"
 msgstr "在消息输入框中读出消息将发送到的聊天或话题。取消勾选时使用 5.4 版的行为，读出输入框时不包含此信息"
 
 msgid "Announce on chat list:"
 msgstr "在聊天列表中读出："
 
-msgid "Announce the roles such as \"Administrator\" and \"Owner\" on messages in communities"
+msgid ""
+"Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
+"communities"
 msgstr "在社区消息中读出“管理员”和“所有者”"
 
 msgid "Announcement of message time and reactions is disabled."
@@ -1212,7 +1281,9 @@ msgstr "已置顶的聊天"
 msgid "Premium account"
 msgstr "Premium 账户"
 
-msgid "Press \"Decline call\" button if there is an incoming call, \"End call\" button if a call is in progress or leave voice chat if it is active."
+msgid ""
+"Press \"Decline call\" button if there is an incoming call, \"End call\" "
+"button if a call is in progress or leave voice chat if it is active."
 msgstr "如果有来电则按下“拒绝通话”按钮；如果正在通话则按下“结束通话”按钮；如果语音聊天处于活动状态则离开语音聊天。"
 
 msgid "Repeat"
@@ -1230,8 +1301,10 @@ msgstr "已认证账户"
 msgid "online"
 msgstr "在线"
 
-msgid "The new version of UnigramPlus is not compatible with this version of NVDA. Please update NVDA first."
-msgstr "新版本的 UnigramPlus 与此版本的 NVDA 不兼容。请先更新 NVDA。"
+msgid ""
+"The new version of Unigram Ultra is not compatible with this version of "
+"NVDA. Please update NVDA first."
+msgstr "新版本的 Unigram Ultra 与此版本的 NVDA 不兼容。请先更新 NVDA。"
 
 msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr "在已打开的聊天、语音聊天或通话窗口中按下“更多选项”按钮"
@@ -1268,6 +1341,36 @@ msgstr ""
 "- 在 Telegram Desktop 中，若已安装 Telegram Desktop 插件就使用它；否则 Alt+1、Alt+2 和 Alt+D 分别移到聊天、消息和消息编辑字段。\n"
 "- 聊天文件夹的未读数一律读出，通话按钮也会自行读出状态，因此相关的两个设置已移除。Alt+2 不再先按下 Unigram 的“转到底部”按钮；在 Unigram 13.0 至 13.2 中，空格键不再播放语音消息，Unigram 13.3 会自行播放。\n"
 "- 更新了翻译。"
+
+msgid ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+msgstr ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+
+msgid ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
+msgstr ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
 
 #~ msgid ""
 #~ "- Ctrl+Shift+R is a new shortcut that moves the focus to the record button and switches it between voice and video messages.\n"

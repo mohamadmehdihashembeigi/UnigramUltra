@@ -3,13 +3,13 @@ requires = ["setuptools~=80.9", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "unigramplus"
-version = "6.0.1beta1"
-description = "NVDA add-on for Unigram"
+name = "unigramultra"
+version = "1.0.0"
+description = "Unigram Ultra - Enhanced NVDA add-on for Unigram"
 maintainers = [
-	{name = "Kostya Gladkiy", email = "gladkiy.kostya@gmail.com"},
+	{name = "Mohamad Mehdi Hashembeigi", email = "361111003+mohamadmehdihashembeigi@users.noreply.github.com"},
 ]
-requires-python = ">=3.13,<3.14"
+requires-python = ">=3.12,<3.14"
 classifiers = [
 	"Development Status :: 5 - Production/Stable",
 	"Intended Audience :: End Users/Desktop",
@@ -26,8 +26,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Kostya-Gladkiy/UnigramPlus"
-Repository = "https://github.com/Kostya-Gladkiy/UnigramPlus"
+Homepage = "https://t.me/avanet_team"
+Repository = "https://github.com/mohamadmehdihashembeigi/UnigramUltra"
 
 [tool.uv]
 package = false

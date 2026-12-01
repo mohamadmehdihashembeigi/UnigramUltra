@@ -1,6 +1,7 @@
 from configobj import ConfigObj
 from configobj.validate import Validator
 import os
+import shutil
 import globalVars
 import languageHandler
 import addonHandler
@@ -132,8 +133,26 @@ spec = (
 )
 
 class cnf:
+    CONFIG_FILENAME = "UnigramUltra.ini"
+    LEGACY_CONFIG_FILENAME = "UnigramPlus.ini"
+
+    @classmethod
+    def migrate_legacy_config(cls, config_dir):
+        """Copy UnigramPlus.ini to UnigramUltra.ini on first launch so users keep their settings."""
+        target = os.path.join(config_dir, cls.CONFIG_FILENAME)
+        legacy = os.path.join(config_dir, cls.LEGACY_CONFIG_FILENAME)
+        exists = getattr(os.path, "exists", None)
+        if not exists or exists(target) or not exists(legacy):
+            return target
+        try:
+            shutil.copy2(legacy, target)
+        except OSError:
+            pass
+        return target
+
     def __init__(self):
-        self.path = os.path.join(globalVars.appArgs.configPath, "UnigramPlus.ini")
+        config_dir = globalVars.appArgs.configPath
+        self.path = self.migrate_legacy_config(config_dir)
         self.conf = ConfigObj(self.path, configspec=spec)
         validator = Validator()
         # A saved progress level is kept, "none" from UnigramPlus 6.0.0 too: it may have
@@ -162,8 +181,8 @@ except Exception:
     # Anything else (parse/validation errors, unexpected values, etc.) means
     # the ini content itself is the problem: drop it and rebuild from defaults.
     from logHandler import log
-    log.error("UnigramPlus.ini could not be loaded, recreating it with defaults", exc_info=True)
-    path = os.path.join(globalVars.appArgs.configPath, "UnigramPlus.ini")
+    log.error("UnigramUltra.ini could not be loaded, recreating it with defaults", exc_info=True)
+    path = os.path.join(globalVars.appArgs.configPath, cnf.CONFIG_FILENAME)
     if os.path.exists(path):
         os.remove(path)
     conf = cnf()

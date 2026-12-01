@@ -31,7 +31,7 @@ import re
 import UIAHandler
 sys.path.insert(0, ".")
 from .data import *
-from .unigramplus_text_window import TextWindow
+from .unigramultra_text_window import TextWindow
 from .cnf import conf, lang
 from .readme_shortcuts import extractShortcutText  # noqa: E402
 from .message_header import move_message_header_after_content  # noqa: E402
@@ -1127,7 +1127,7 @@ class Message_list_item(ListItem):
     media = None
     list_media = []
     UIAAutomationId = "Message_item"
-    scriptCategory = "UnigramPlus"
+    scriptCategory = "Unigram Ultra"
     last_part_in_message = None
     index_last_part_in_message = 0
     # The FileButton downloading or uploading this message's file, found on focus.
@@ -1372,7 +1372,7 @@ class _BackgroundPoller:
             if cls._thread is None or not cls._thread.is_alive():
                 cls._thread = threading.Thread(
                     target=cls._run,
-                    name="UnigramPlusPoller",
+                    name="UnigramUltraPoller",
                     daemon=True,
                 )
                 cls._thread.start()
@@ -1534,9 +1534,12 @@ class Chat_update(Periodic_check):
             except:
                 title = False
             keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
-            if ((title == last_saved_message[0]) or not title) and keywords[3] in last_message.name[-60:]:
-                text = cls.app.action_message_focus(last_message.firstChild)
-                queueHandler.queueFunction(queueHandler.eventQueue, message, text)
+            last_name = last_message.name or ""
+            if ((title == last_saved_message[0]) or not title) and keywords[3] in last_name[-60:]:
+                target_msg = last_message.firstChild or last_message
+                text = cls.app.action_message_focus(target_msg)
+                if text:
+                    queueHandler.queueFunction(queueHandler.eventQueue, message, text)
             try:
                 cls.app.saved_items.save("last message", (title, index_in_group))
             except: pass
@@ -1777,7 +1780,7 @@ class AppModule(appModuleHandler.AppModule):
         self._voiceRecordingMonitorRunning = True
         self._scheduleVoiceRecordingPoll()
 
-    scriptCategory = "UnigramPlus"
+    scriptCategory = "Unigram Ultra"
     profile_panel_element = False
     isDelete = False
     isOpenProfile = False
@@ -2494,6 +2497,54 @@ class AppModule(appModuleHandler.AppModule):
             File_transfer_progress_tracking._read_fresh_value(button)
         ) == 0
 
+    def _space_on_message_legacy(self, obj, gesture):
+        """Unigram < 13.3: activate album items, voice FileButtons, and media/download buttons."""
+        media = getattr(obj, "media", None)
+        if media is not None:
+            try:
+                children = list(media.children)
+            except Exception:
+                children = []
+            button = next(
+                (
+                    c for c in children
+                    if (c.role in (Role.BUTTON, Role.LINK) and getattr(c, "UIAAutomationId", "") in self._MEDIA_BUTTON_IDS)
+                    or (c.role == Role.BUTTON and _is_file_button(c))
+                ),
+                None,
+            )
+            if button is not None:
+                button.doAction()
+                self.is_exit_from_media = True
+                return
+        try:
+            children = list(obj.children)
+        except Exception:
+            children = []
+        button = next(
+            (
+                c for c in children
+                if c.role == Role.BUTTON
+                and (
+                    getattr(c, "UIAAutomationId", "") in self._MEDIA_BUTTON_IDS
+                    or (not getattr(c, "UIAAutomationId", "") and _is_file_button(c))
+                )
+            ),
+            None,
+        )
+        if button is None:
+            gesture.send()
+            return
+        if self._media_button_opens_viewer(button):
+            self.is_exit_from_media = True
+            button.doAction()
+            return
+        starts_download = self._is_not_downloaded(button)
+        button.doAction()
+        obj.setFocus()
+        if starts_download:
+            File_transfer_progress_tracking.watch(button, obj)
+
     def script_actionMediaInMessage(self, gesture):
         obj = api.getFocusObject()
 
@@ -2508,11 +2559,13 @@ class AppModule(appModuleHandler.AppModule):
             if self._unigram_presses_content_on_space():
                 self._space_on_message(obj, gesture)
                 return
+            self._space_on_message_legacy(obj, gesture)
+            return
 
         # Check if we're in a list item that has a download button (in any list, not just profile)
         if obj.role == Role.LISTITEM:
             # Look for a download button in this list item
-            download_button = next((child for child in obj.children if child.UIAAutomationId == "Button" and child.role == Role.BUTTON), None)
+            download_button = next((child for child in obj.children if getattr(child, "UIAAutomationId", "") in self._MEDIA_BUTTON_IDS and child.role == Role.BUTTON), None)
             if download_button:
                 download_button.doAction()
                 # Vrati fokus na originalni objekt bez kašnjenja
@@ -2714,6 +2767,45 @@ class AppModule(appModuleHandler.AppModule):
         description=_("Announce the name and status of an open chat"),
         gesture="kb:ALT+T"
     )
+    @staticmethod
+    def _is_active_call_header(item):
+        """Match legacy GroupCallActiveHeader (TitleInfo) and Unigram 13.3+ CallTitleBarIndicator (TitleLabel)."""
+        try:
+            if item.role == Role.LINK and getattr(item, "UIAAutomationId", "") == "GroupCall":
+                return True
+            next_item = getattr(item, "next", None)
+            if not next_item or getattr(next_item, "UIAAutomationId", "") != "Audio":
+                return False
+            first_child = getattr(item, "firstChild", None)
+            if first_child and getattr(first_child, "UIAAutomationId", "") in ("TitleInfo", "TitleLabel"):
+                return True
+            if getattr(item, "UIAAutomationId", "") == "Root":
+                return any(
+                    getattr(child, "UIAAutomationId", "") in ("TitleInfo", "TitleLabel")
+                    for child in (getattr(item, "children", None) or ())
+                )
+        except Exception:
+            return False
+        return False
+
+    @staticmethod
+    def _active_call_header_text(item):
+        try:
+            if getattr(item, "UIAAutomationId", "") == "GroupCall":
+                return getattr(_relative(item, "firstChild"), "name", "") or getattr(item, "name", "") or ""
+            parts = []
+            for child in getattr(item, "children", None) or ():
+                aid = getattr(child, "UIAAutomationId", "")
+                if aid in ("TitleInfo", "TitleLabel", "StatusLabel"):
+                    text = (getattr(child, "name", "") or "").strip()
+                    if text:
+                        parts.append(text)
+            if parts:
+                return ", ".join(parts)
+            return getattr(_relative(item, "firstChild"), "name", "") or getattr(item, "name", "") or ""
+        except Exception:
+            return ""
+
     def script_read_prifile_name(self, gesture):
         if scriptHandler.getLastScriptRepeatCount() == 1:
             if Title_change_tracking.toggle(self.saved_items): 
@@ -2733,7 +2825,8 @@ class AppModule(appModuleHandler.AppModule):
             if not title and item.role == Role.BUTTON and item.UIAAutomationId == "Profile":
                 message(item.name)
                 title = item
-            elif item.role == Role.LINK and item.UIAAutomationId == "GroupCall": isGroupCall = getattr(_relative(item, "firstChild"), "name", "")
+            elif not isGroupCall and self._is_active_call_header(item):
+                isGroupCall = self._active_call_header_text(item)
         if title:
             self.saved_items.save("profile name", title)
             if isGroupCall: message(isGroupCall)
@@ -2775,8 +2868,17 @@ class AppModule(appModuleHandler.AppModule):
         gesture="kb:shift+alt+C"
     )
     def script_call(self, gesture):
-        try: targetButton = next((item for item in self.getElements() if (item.role == Role.BUTTON and item.UIAAutomationId == "Call") or (item.role == Role.LINK and item.UIAAutomationId == "GroupCall") or (item.next and item.next.UIAAutomationId == "Audio" and item.firstChild and item.firstChild.UIAAutomationId == "TitleInfo") ), False)
-        except: targetButton =False
+        try:
+            targetButton = next(
+                (
+                    item for item in self.getElements()
+                    if (item.role == Role.BUTTON and getattr(item, "UIAAutomationId", "") == "Call")
+                    or self._is_active_call_header(item)
+                ),
+                False,
+            )
+        except Exception:
+            targetButton = False
         if targetButton: targetButton.doAction()
         else: 
             # TRANSLATORS: Message spoken when call is unavailable
@@ -3499,32 +3601,57 @@ class AppModule(appModuleHandler.AppModule):
 
     # Processing the message that got into focus
     def action_message_focus(self, obj):
-        keywords = obj.keywords
+        if obj is None:
+            return ""
+        obj.name = obj.name or ""
+        keywords = getattr(obj, "keywords", None)
+        if not keywords:
+            keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
+            obj.keywords = keywords
+        end_text = getattr(obj, "end_text", None)
+        if end_text is None:
+            end_text = obj.name[-200:]
+        sender_message = getattr(obj, "sender_message", None)
+        if sender_message is None:
+            sender_message = "received" if keywords[3] in end_text else "send" if keywords[2] in end_text else ""
+        if getattr(obj, "index_last_part_in_message", None) is None:
+            idx = obj.name.find(keywords[2])
+            if idx == -1:
+                idx = obj.name.find(keywords[3])
+            obj.index_last_part_in_message = idx if idx > 0 else 0
         sender = ""
         header = False
         admin_label = ""
         reactions = []
-        sender_message = getattr(obj, "sender_message", "") or ""
-        end_text = getattr(obj, "end_text", "") or ""
         transfer = None
         file_buttons = []
-        item = obj.firstChild
+        item = getattr(obj, "firstChild", None)
         while item:
-            if item.UIAAutomationId in ("Question", "QuestionText"):
+            item_aid = getattr(item, "UIAAutomationId", "") or ""
+            item_name = item.name or ""
+            if item_aid in ("Question", "QuestionText"):
                 # Processing messages containing a poll (Unigram 12.7 renamed Question to QuestionText)
                 options, votes = "", ""
-                for el in obj.children:
-                    if el.UIAAutomationId == "Votes": votes = ". "+el.name+". "
+                for el in getattr(obj, "children", None) or ():
+                    el_aid = getattr(el, "UIAAutomationId", "") or ""
+                    if el_aid == "Votes": votes = ". "+(el.name or "")+". "
                     elif el.role == Role.TOGGLEBUTTON and _relative(el, "firstChild", "role") == Role.PROGRESSBAR:
                         if el.childCount == 3: options += self.processing_of_answer_options_in_surveys(el)
-                        elif el.childCount == 2: options+=el.children[1].name+", "
+                        elif el.childCount == 2 and len(el.children) > 1: options += (el.children[1].name or "")+", "
                 if options: 
                     # TRANSLATORS: Label for answer options in surveys
                     options = _("Answer options")+": "+options
-                obj.name = obj.name.replace(item.name+", ", item.name+votes+options)
-            elif conf.get("actionDescriptionForLinks")  and item.role == Role.LINK and len(item.name) > 30 and not item.UIAAutomationId and item.firstChild.UIAAutomationId == "Label":
+                if item_name:
+                    obj.name = obj.name.replace(item_name+", ", item_name+votes+options)
+            elif (
+                conf.get("actionDescriptionForLinks")
+                and item.role == Role.LINK
+                and len(item_name) > 30
+                and not item_aid
+                and getattr(_relative(item, "firstChild"), "UIAAutomationId", "") == "Label"
+            ):
                 # Processing the description of the link contained in the message
-                description = item.name.strip()
+                description = item_name.strip()
                 if not conf.get("voiceFullDescriptionOfLinkToYoutube") and description.startswith("YouTube "):
                     description = description.split("\n")
                     description = "\n".join(description[:2])
@@ -3532,11 +3659,11 @@ class AppModule(appModuleHandler.AppModule):
                 description = description.replace("\\", "").replace("http:\\", "\\\\")
                 obj.name =re.sub(r"[.,]?{}|{}".format(keywords[3], keywords[2]), r". \n{}\g<0>".format(description), obj.name)
                 obj.name =re.sub(r"(https?://\S+)\?[^\s,]+", r"\g<1>", obj.name)
-            elif item.UIAAutomationId == "Subtitle":
+            elif item_aid == "Subtitle":
                 # Before Unigram 13.0 a file's Subtitle, which shows "5.0 / 50.0 MB" while it
                 # downloads or a song's "1:23 / 3:45", was a child of the message
-                transfer = transfer or _subtitle_progress(item.name)
-            elif item.UIAAutomationId == "HeaderLabel": header = item
+                transfer = transfer or _subtitle_progress(item_name)
+            elif item_aid == "HeaderLabel": header = item
             elif _is_message_file_button(item): file_buttons.append(item)
             item = item.next
         # Since Unigram 13.0 the Subtitle is inside the content's FileButton (5.8.7).
@@ -3602,7 +3729,7 @@ class AppModule(appModuleHandler.AppModule):
             obj.name = _put_transfer_progress_first(obj.name, transfer[0], sender)
         # Check if a message is selected
         selected = getattr(obj, "selected_on_focus", None)
-        if selected is None: selected = State.SELECTED in obj.states
+        if selected is None: selected = State.SELECTED in (getattr(obj, "states", None) or ())
         # Not twice when the same message is announced again (5.6.3)
         if selected and not obj.name.startswith(_("Selected")+". "):
             # TRANSLATORS: Label for selected message
@@ -3611,17 +3738,18 @@ class AppModule(appModuleHandler.AppModule):
 
     # Processing the focused element from the list of chats
     def actionChatElementInFocus(self, obj):
+        obj.name = obj.name or ""
         # Get original chat name
         chat_name = obj.name
         
         # Handle chat type ordering based on voiceTypeAfterChatName setting
         # This part remains the same as before
         title = ""
-        item = obj.firstChild
+        item = getattr(obj, "firstChild", None)
         while item:
-            if item.UIAAutomationId == "TitleLabel":
-                title = item.name
-                type = obj.name.split(", ")[0] if not obj.name.startswith(title) else ""
+            if getattr(item, "UIAAutomationId", "") == "TitleLabel":
+                title = item.name or ""
+                type = obj.name.split(", ")[0] if title and not obj.name.startswith(title) else ""
                 if not type: break
                 elif type and conf.get("voiceTypeAfterChatName") == "afterName":
                     obj.name = obj.name.replace(type+", "+title, title+", "+type, 1)
@@ -3722,8 +3850,8 @@ class AppModule(appModuleHandler.AppModule):
             return
         i = 0
         while target:
-            child = target.firstChild
-            if child.role not in (Role.BUTTON, Role.GROUPING):
+            child = getattr(target, "firstChild", None)
+            if child and child.role not in (Role.BUTTON, Role.GROUPING):
                 i += 1
                 if i == index:
                     message(self.action_message_focus(target))
@@ -3917,6 +4045,8 @@ class AppModule(appModuleHandler.AppModule):
             self.last_chat_title = obj.name
         
         if obj.role == Role.LISTITEM:
+            parent_id = getattr(getattr(obj, "parent", None), "UIAAutomationId", "")
+            obj_name = obj.name or ""
             if self.is_message_object(obj):
                 self.saved_items.save("last focus object", obj)
                 obj.name = self.action_message_focus(obj)
@@ -3924,7 +4054,7 @@ class AppModule(appModuleHandler.AppModule):
                 transfer_button = getattr(obj, "transfer_button", None)
                 if transfer_button is not None:
                     File_transfer_progress_tracking.watch(transfer_button, obj)
-            elif obj.parent.UIAAutomationId == "ChatsList":
+            elif parent_id == "ChatsList":
                 # Remove SELECTED and SELECTABLE states to prevent "selected" and "not selected" announcements
                 obj.states.discard(State.SELECTED)
                 obj.states.discard(State.SELECTABLE)
@@ -3933,16 +4063,16 @@ class AppModule(appModuleHandler.AppModule):
                 if getattr(obj, "selected_on_focus", False) and not obj.name.startswith(_("Selected")+". "):
                     # TRANSLATORS: Label for selected message
                     obj.name = _("Selected")+". "+obj.name
-            elif obj.parent.UIAAutomationId == "TopicList":
+            elif parent_id == "TopicList":
                 # Remove SELECTED and SELECTABLE states to prevent "selected" and "not selected" announcements
                 obj.states.discard(State.SELECTED)
                 obj.states.discard(State.SELECTABLE)
                 self.saved_items.save("last focused chat", obj)
                 obj.name = self.actionChatElementInFocus(obj)
-            elif obj.name.startswith("forumTopic {\n  info = forumTopicInfo {"):
+            elif obj_name.startswith("forumTopic {\n  info = forumTopicInfo {"):
                 # A raw TDLib dump of a forum topic, also in the 12.x topic list, which is a ScrollingHost (from PR #18)
                 obj.name = self._format_forum_topic_name(obj)
-            elif obj.parent.UIAAutomationId == "ScrollingHost":
+            elif parent_id == "ScrollingHost":
                 # Ovo su stavke u postavkama, uključujući Telegram Premium
                 # Pronađi Title i Subtitle elemente (slično kao u whatsapp.py za vrijeme)
                 title, subtitle = self.find_title_and_subtitle_elements(obj)
@@ -3954,9 +4084,9 @@ class AppModule(appModuleHandler.AppModule):
                     obj.name = title
                 elif subtitle:
                     obj.name = subtitle
-                elif obj.name == "" and obj.childCount != 0:
-                    for item in obj.children: obj.name+=item.name
-                elif obj.name.startswith("inlineQueryResult"):
+                elif obj_name == "" and obj.childCount != 0:
+                    obj.name = "".join((item.name or "") for item in obj.children)
+                elif obj_name.startswith("inlineQueryResult"):
                     # Processing inline results
                     name = [item.name for item in obj.children if item.name != ""]
                     obj.name = ". ".join(name)
@@ -4725,7 +4855,7 @@ class AppModule(appModuleHandler.AppModule):
         # TRANSLATORS: Input help message for fast forwarding voice messages
         description=_("Fast forward a voice message"),
         gesture="kb:control+ALT+rightArrow"
-    )    
+    )
     def script_rewindVoiceMessageForward(self, gesture):
         self.rewind_voice_message_alt_control("rightArrow")
 
@@ -4737,31 +4867,15 @@ class AppModule(appModuleHandler.AppModule):
     def script_rewindVoiceMessageBack(self, gesture):
         self.rewind_voice_message_alt_control("leftArrow")
 
-    @script(
-        # TRANSLATORS: Input help message for rewinding voice messages
-        description=_("Rewinds voice message"),
-        gesture="kb:alt+control+leftArrow"
-    )
-    def script_rewindVoiceMessageBackAltControl(self, gesture):
-        self.rewind_voice_message_alt_control("leftArrow")
-
-    @script(
-        # TRANSLATORS: Input help message for fast forwarding voice messages
-        description=_("Fast forwards voice message"),
-        gesture="kb:alt+control+rightArrow"
-    )
-    def script_rewindVoiceMessageForwardAltControl(self, gesture):
-        self.rewind_voice_message_alt_control("rightArrow")
-
     def processing_of_answer_options_in_surveys(self, obj):
-        tmp_el = obj.firstChild
+        tmp_el = getattr(obj, "firstChild", None)
         processing_of_answer_options_in_surveys = False # Checking the correctness of the answer in the vote
-        while tmp_el.next: # Going through the elements, checking if this option is the correct answer in the vote
+        while tmp_el and tmp_el.next: # Going through the elements, checking if this option is the correct answer in the vote
             tmp_el = tmp_el.next
             if tmp_el.name == "\uf13e": processing_of_answer_options_in_surveys = True
         # TRANSLATORS: Label for correct answer in surveys
         _("Right answer") # This is necessary for this phrase to appear in the translation dictionary
-        return f'{_("Right answer")+": " if processing_of_answer_options_in_surveys else ""}{obj.name}, '
+        return f'{_("Right answer")+": " if processing_of_answer_options_in_surveys else ""}{obj.name or ""}, '
 
 
     # A timer that checks if the voice message has been converted to text
@@ -4850,7 +4964,7 @@ class AppModule(appModuleHandler.AppModule):
 
     # Translators: Input gesture description for NVDA+Alt+V in Unigram.
     @script(
-        description=_("Open Unigram and UnigramPlus version information in a read-only window"),
+        description=_("Open Unigram and Unigram Ultra version information in a read-only window"),
         gesture="kb:NVDA+alt+V",
     )
     def script_announceVersions(self, gesture):
@@ -4873,24 +4987,31 @@ class AppModule(appModuleHandler.AppModule):
         # Translators: Shown when NVDA+Alt+V is pressed in Unigram. Keep the
         # content inside braces unchanged; it is replaced with each installed version.
         version_text = _(
-            "Unigram version: {unigramVersion}.\nUnigramPlus version: {addonVersion}."
+            "Unigram version: {unigramVersion}.\nUnigram Ultra version: {addonVersion}."
         ).format(
             unigramVersion=unigram_version or "-",
             addonVersion=addon_version or "-",
         )
-        TextWindow(version_text, _("UnigramPlus"), readOnly=True)
+        TextWindow(version_text, _("Unigram Ultra"), readOnly=True)
     
     @script(
         # TRANSLATORS: Input help message for showing help with shortcuts
-        description=_("Show a list of all UnigramPlus shortcuts"),
+        description=_("Show a list of all Unigram Ultra shortcuts"),
         gesture="kb:ALT+H"
     )
     def script_help(self, gesture):
-        a = next((item for item in list(addonHandler.getAvailableAddons()) if item.name == "unigramPlus"), None)
-        a = a.getDocFilePath()
+        try:
+            addon = addonHandler.getCodeAddon()
+        except Exception:
+            addon = None
+        if addon is None:
+            addon = next((item for item in list(addonHandler.getAvailableAddons()) if item.name == "unigramUltra"), None)
+        doc_path = addon.getDocFilePath() if addon else None
+        if not doc_path:
+            return
         # We replace the file extension, because we need an md file
-        a = a[:-4]+"md"
-        with open(a, "r", encoding="utf-8") as file:
+        md_path = doc_path[:-4]+"md"
+        with open(md_path, "r", encoding="utf-8") as file:
             text = extractShortcutText(file.read())
         TextWindow(text.strip(), _("List of shortcuts"), readOnly=True)
 

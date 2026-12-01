@@ -1,11 +1,9 @@
-# Unigram Plus
+# Unigram Ultra
 
-* लेखक: Kostya Gladkiy(Ukrain)
-* [टेलिग्राम च्यानल](https://t.me/unigramPlus)
-* टेलिग्राम: @unigramPlus
-* दान गर्ने लिङ्क: [https://unigramplus.diaka.ua/donate](https://unigramplus.diaka.ua/donate)
-* PayPal: gladkiy.kostya@gmail.com
-
+* Maintainer: Mohamad Mehdi Hashembeigi
+* Telegram: [@avanet_team](https://t.me/avanet_team)
+* GitHub: [mohamadmehdihashembeigi/UnigramUltra](https://github.com/mohamadmehdihashembeigi/UnigramUltra)
+* License: GPL 2 — based on UnigramPlus by Kostya Gladkiy and contributors.
 
 अब अत्यन्त सहज र उत्पादक रुपमा Unigram प्रयोग गर्नुहोस्!!!। यो औजारले Unigram को द्रुत र सहज प्रयोगको लागि धेरै सर्टकर्ट कुन्जिहरू उपलब्ध गराउँदछ, र धेरै ससाना सुधारहरू गर्दछ।##यस औजारका केही प्रमुख सुधारहरू:
 
@@ -19,21 +17,18 @@
 * यदि सन्देशमा संलग्न मिडिया स्पेसबार प्रयोग गरेर खोलिएको छ भने, त्यसपछि यसलाई बन्द गरेपछि, फोकस पहिलेकै स्थितिमा फर्किनेछ ।
 * औजारले तपाईंलाई प्रगति पट्टीहरूको घोषणालाई पूर्ण रूपमा असक्षम गर्न अनुमति दिन्छ, साथै आवाज सन्देशहरू बजिरहेको समयमा प्रगति पट्टीको घोषणा मात्र असक्षम पार्छ।
 
-##विकासकर्तालाई दान गर्ने अवसरको बारेमा जानकारी:
-यदि तपाईंलाई यो औजार साँच्चै मनपर्छ र तपाईंसँग विकासकर्तालाई आर्थिक रूपमा सहयोग गर्ने र यस औजारलाई थप विकास गर्न उत्प्रेरित गर्ने इच्छाछ भने, तपाईंले निम्न बैंकमा थोरै रकम हस्तान्तरण गरेर यो गर्न सक्नुहुन्छ। विवरण:[दान लिङ्क](https://unigramplus.diaka.ua/donate), अथवा  कार्ड नम्बर: 5169360009004502(Ukraine).
-र याद गर्नुहोस् कि यो लाइन पढ्ने सबैले सोँचेका छनकि कि कसैले निश्चित रूपमा विकासकर्तालाई समर्थन गर्नेछ, तर मैले होईन ।
 ## Custom sounds
-UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Open NVDA Settings > UnigramPlus and press **Open UnigramPlus sounds folder** to open it. To customize a sound, copy your replacement WAV file into that folder using the same file name as the sound you want to replace, then restart NVDA or reload add-ons. Add-on updates may restore bundled sounds, so keep a backup of your custom files.
+Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. Open NVDA Settings > Unigram Ultra and press **Open Unigram Ultra sounds folder** to open it. To customize a sound, copy your replacement WAV file into that folder using the same file name as the sound you want to replace, then restart NVDA or reload add-ons. Add-on updates may restore bundled sounds, so keep a backup of your custom files.
 
 <!-- shortcut-table-start -->
 ## Hotkey list:
 
-> In the Category column, `UnigramPlus` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
+> In the Category column, `Unigram Ultra` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
 
 > `Unigram (कागजातमा उल्लेख नभएको)` ले हालको Unigram स्रोतमा कार्यान्वयन गरिएका तर आधिकारिक Shortcuts.md मा अझै सूचीकृत नभएका सर्टकटहरू जनाउँछ।
 
 > [!TIP]
-> You can customize UnigramPlus shortcuts from NVDA menu > Preferences > Input gestures.
+> You can customize Unigram Ultra shortcuts from NVDA menu > Preferences > Input gestures.
 
 ### च्याटहरू बीच नेभिगेसन
 
@@ -43,17 +38,17 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 | **Ctrl+Shift+Tab / Alt+Arrow Down / Ctrl+Page Down** | Unigram | Previous chat |
 | **Ctrl+Alt+Home** | Unigram (कागजातमा उल्लेख नभएको) | पहिलो च्याट |
 | **Ctrl+Alt+End** | Unigram (कागजातमा उल्लेख नभएको) | अन्तिम च्याट |
-| **Ctrl+Alt+Up/Down** | UnigramPlus | नपढिएका उल्लेख भएको अर्को वा अघिल्लो च्याटमा जानुहोस् |
-| **ALT+Down Arrow** | UnigramPlus | सूचीको अर्को च्याटमा जानुहोस् |
-| **ALT+Up Arrow** | UnigramPlus | सूचीको अघिल्लो च्याटमा जानुहोस् |
-| **ALT+1** | UnigramPlus | फोकस लाई च्याट सूचीमा लैजानुहोस |
-| **ALT+2** | UnigramPlus | हाल चलिरहेको च्याटमा फोकसलाई लैजानुहोस |
-| **ALT+End** | UnigramPlus | अन्त्यमा जानुहोस् |
-| **ALT+3** | UnigramPlus | 'नपढिएका सन्देशहरू' लेबलमा फोकस सार्नुहोस् |
-| **ALT+4** | UnigramPlus | फोकस लाई च्याट फोल्डरहरूको सूचीमा सार्नुहोस् |
-| **ALT+5** | UnigramPlus | हाल खोलिएको च्याट प्रोफाइलमा फोकस सार्नुहोस । |
-| **ALT+6** | UnigramPlus | Move focus to the list of group threads |
-| **ALT+D** | UnigramPlus | सम्पादन बाकसमा फोकस सार्नुहोस्। यदि फोकस पहिले नै सम्पादन बाकसमा छ भने, हटकी थिचेपछि, यो पहिलेकै स्थानमा सर्नेछ। |
+| **Ctrl+Alt+Up/Down** | Unigram Ultra | नपढिएका उल्लेख भएको अर्को वा अघिल्लो च्याटमा जानुहोस् |
+| **ALT+Down Arrow** | Unigram Ultra | सूचीको अर्को च्याटमा जानुहोस् |
+| **ALT+Up Arrow** | Unigram Ultra | सूचीको अघिल्लो च्याटमा जानुहोस् |
+| **ALT+1** | Unigram Ultra | फोकस लाई च्याट सूचीमा लैजानुहोस |
+| **ALT+2** | Unigram Ultra | हाल चलिरहेको च्याटमा फोकसलाई लैजानुहोस |
+| **ALT+End** | Unigram Ultra | अन्त्यमा जानुहोस् |
+| **ALT+3** | Unigram Ultra | 'नपढिएका सन्देशहरू' लेबलमा फोकस सार्नुहोस् |
+| **ALT+4** | Unigram Ultra | फोकस लाई च्याट फोल्डरहरूको सूचीमा सार्नुहोस् |
+| **ALT+5** | Unigram Ultra | हाल खोलिएको च्याट प्रोफाइलमा फोकस सार्नुहोस । |
+| **ALT+6** | Unigram Ultra | Move focus to the list of group threads |
+| **ALT+D** | Unigram Ultra | सम्पादन बाकसमा फोकस सार्नुहोस्। यदि फोकस पहिले नै सम्पादन बाकसमा छ भने, हटकी थिचेपछि, यो पहिलेकै स्थानमा सर्नेछ। |
 
 ### खोज
 
@@ -63,9 +58,9 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 | **Ctrl+F** | Unigram | Messages search per chat |
 | **Ctrl+Shift+F** | Unigram (कागजातमा उल्लेख नभएको) | Chat search |
 | **Search key** | Unigram (कागजातमा उल्लेख नभएको) | हालको पृष्ठमा खोज्नुहोस् |
-| **ALT+I** | UnigramPlus | Go to the list with search results |
-| **F3** | UnigramPlus | Go to the next search result |
-| **Shift+F3** | UnigramPlus | Go to the previous search result |
+| **ALT+I** | Unigram Ultra | Go to the list with search results |
+| **F3** | Unigram Ultra | Go to the next search result |
+| **Shift+F3** | Unigram Ultra | Go to the previous search result |
 
 ### टाइप गर्ने क्षेत्रमा चयन गरिएको पाठ
 
@@ -109,33 +104,33 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 
 | सर्टकट | श्रेणी | कार्य |
 |---|---|---|
-| **Space** | UnigramPlus | Play or stop the focused voice or video message, or open media attached to the message |
-| **Ctrl+C** | UnigramPlus | यदि यदि सन्देश लिखितहो भने सन्देश प्रतिलिपि गर्नुहोस्। यदि फोकस लिङ्कमा छ भने, लिङ्क प्रतिलिपि गरिनेछ |
-| **Ctrl+Shift+C** | UnigramPlus | ढाँचा सुरक्षित गरी सन्देशहरू प्रतिलिपि गर्नुहोस् |
-| **ALT+Q** | UnigramPlus | यदि हालको सन्देशमा तत्काल हेर्ने विकल्प समावेश छभने, "तत्काल हेर्ने" बटन थिच्नुहोस् |
-| **ALT+Delete** | UnigramPlus | सन्देश वा कुराकानि मेटाउनुहोस् |
-| **Shift+Delete** | UnigramPlus | दुबै तर्फबाट सन्देश वा कुराकानि मेटाउनुहोस् |
+| **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
+| **Ctrl+C** | Unigram Ultra | यदि यदि सन्देश लिखितहो भने सन्देश प्रतिलिपि गर्नुहोस्। यदि फोकस लिङ्कमा छ भने, लिङ्क प्रतिलिपि गरिनेछ |
+| **Ctrl+Shift+C** | Unigram Ultra | ढाँचा सुरक्षित गरी सन्देशहरू प्रतिलिपि गर्नुहोस् |
+| **ALT+Q** | Unigram Ultra | यदि हालको सन्देशमा तत्काल हेर्ने विकल्प समावेश छभने, "तत्काल हेर्ने" बटन थिच्नुहोस् |
+| **ALT+Delete** | Unigram Ultra | सन्देश वा कुराकानि मेटाउनुहोस् |
+| **Shift+Delete** | Unigram Ultra | दुबै तर्फबाट सन्देश वा कुराकानि मेटाउनुहोस् |
 | **Delete** | Unigram (कागजातमा उल्लेख नभएको) | चयन गरिएको वा फोकसमा रहेको सन्देश मेटाउनुहोस् |
-| **Ctrl+ALT+C** | UnigramPlus | टिप्पणीहरू खोल्नुहोस् |
-| **Enter** | UnigramPlus | सन्देशको जवाफ दिनुहोस् |
-| **ALT+F** | UnigramPlus | सन्देश फर्वार्ड गर्नुहोस् |
-| **Backspace** | UnigramPlus | सन्देश सम्पादन गर्नुहोस् |
-| **ALT+Shift+R** | UnigramPlus | च्याटलाई पढिएको भनी चिन्ह लगाउनुहोस् |
-| **Ctrl+Space** | UnigramPlus | चयन मोडमा जाँनुहोस् |
-| **Ctrl+S** | UnigramPlus | फाइल सुरक्षित गर्छ |
-| **Unassigned** | UnigramPlus | सन्देश वा च्याट पिन गर्नुहोस् |
-| **Left Arrow** | UnigramPlus | कुन् शन्देशमा जबाफ प्राप्त भएकोहो, त्यो पनि पढ्नुहोस । |
-| **Right Arrow** | UnigramPlus | Move to the next media attachment in the focused message |
-| **ALT+C** | UnigramPlus | पपअप विन्डोमा लिखित शन्देश देखाउनुहोस् |
-| **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
-| **ALT+[** | UnigramPlus | सन्देश हेडरहरू सन्देशको सामग्रीभन्दा अघि वा पछि पढिने क्रम बदल्नुहोस् |
-| **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **ALT+Shift+A** | UnigramPlus | "फाइल संलग्न गर्नुहोस्" बटन थिच्नुहोस् |
+| **Ctrl+ALT+C** | Unigram Ultra | टिप्पणीहरू खोल्नुहोस् |
+| **Enter** | Unigram Ultra | सन्देशको जवाफ दिनुहोस् |
+| **ALT+F** | Unigram Ultra | सन्देश फर्वार्ड गर्नुहोस् |
+| **Backspace** | Unigram Ultra | सन्देश सम्पादन गर्नुहोस् |
+| **ALT+Shift+R** | Unigram Ultra | च्याटलाई पढिएको भनी चिन्ह लगाउनुहोस् |
+| **Ctrl+Space** | Unigram Ultra | चयन मोडमा जाँनुहोस् |
+| **Ctrl+S** | Unigram Ultra | फाइल सुरक्षित गर्छ |
+| **Unassigned** | Unigram Ultra | सन्देश वा च्याट पिन गर्नुहोस् |
+| **Left Arrow** | Unigram Ultra | कुन् शन्देशमा जबाफ प्राप्त भएकोहो, त्यो पनि पढ्नुहोस । |
+| **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
+| **ALT+C** | Unigram Ultra | पपअप विन्डोमा लिखित शन्देश देखाउनुहोस् |
+| **ALT+W** | Unigram Ultra | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
+| **ALT+[** | Unigram Ultra | सन्देश हेडरहरू सन्देशको सामग्रीभन्दा अघि वा पछि पढिने क्रम बदल्नुहोस् |
+| **NVDA+Ctrl+0-9** | Unigram Ultra | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
+| **ALT+Shift+A** | Unigram Ultra | "फाइल संलग्न गर्नुहोस्" बटन थिच्नुहोस् |
 | **Ctrl+Shift+E** | Unigram (कागजातमा उल्लेख नभएको) | इमोजी चयनकर्ता खोल्नुहोस् |
 | **Ctrl+Shift+G** | Unigram (कागजातमा उल्लेख नभएको) | GIF चयनकर्ता खोल्नुहोस् |
 | **Ctrl+Shift+S** | Unigram (कागजातमा उल्लेख नभएको) | स्टिकर चयनकर्ता खोल्नुहोस् |
 | **Ctrl+O** | Unigram (कागजातमा उल्लेख नभएको) | कागजात पठाउन फाइल चयनकर्ता खोल्नुहोस् |
-| **Ctrl+N** | UnigramPlus | "नयाँ कुराकानी" बटन थिच्नुहोस् |
+| **Ctrl+N** | Unigram Ultra | "नयाँ कुराकानी" बटन थिच्नुहोस् |
 | **Arrow Up** | Unigram | Edit last sent message |
 | **Ctrl+Arrow Up** | Unigram | Reply to last sent message |
 | **Esc / Alt+Arrow Left** | Unigram | Go back |
@@ -146,15 +141,15 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 | सर्टकट | श्रेणी | कार्य |
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (कागजातमा उल्लेख नभएको) | हाल चलिरहेको आवाज सन्देश बजाउँनुहोस/रोक्नुहोस |
-| **ALT+P** | UnigramPlus | हाल चलिरहेको आवाज सन्देश बजाउँनुहोस/रोक्नुहोस |
-| **ALT+S** | UnigramPlus | आवाज शन्देशहरूको बज्ने गति बढाउनुहोस्/घटाउनुहोस् |
+| **ALT+P** | Unigram Ultra | हाल चलिरहेको आवाज सन्देश बजाउँनुहोस/रोक्नुहोस |
+| **ALT+S** | Unigram Ultra | आवाज शन्देशहरूको बज्ने गति बढाउनुहोस्/घटाउनुहोस् |
 | **Ctrl+Shift+W** | Unigram (कागजातमा उल्लेख नभएको) | अडियो प्लेयर बन्द गर्नुहोस् |
-| **ALT+E** | UnigramPlus | अडियो प्लेयर बन्द गर्नुहोस् |
+| **ALT+E** | Unigram Ultra | अडियो प्लेयर बन्द गर्नुहोस् |
 | **Ctrl+Shift+A** | Unigram (कागजातमा उल्लेख नभएको) | अडियो प्लेयरमा अघिल्लो आवाज सन्देश वा गीत बजाउनुहोस् |
 | **Ctrl+Shift+D** | Unigram (कागजातमा उल्लेख नभएको) | अडियो प्लेयरमा अर्को आवाज सन्देश वा गीत बजाउनुहोस् |
-| **NVDA+ALT+R** | UnigramPlus | आवाज सन्देशलाई लेख्य रुपमा रूपान्तरण गर्नुहोस् |
-| **Ctrl+ALT+Right Arrow** | UnigramPlus | आवाज सन्देशलाइ फर्वार्ड गर्नुहोस |
-| **Ctrl+ALT+Left Arrow** | UnigramPlus | आवाज सन्देश रिवाइन्ड गर्नुहोस् |
+| **NVDA+ALT+R** | Unigram Ultra | आवाज सन्देशलाई लेख्य रुपमा रूपान्तरण गर्नुहोस् |
+| **Ctrl+ALT+Right Arrow** | Unigram Ultra | आवाज सन्देशलाइ फर्वार्ड गर्नुहोस |
+| **Ctrl+ALT+Left Arrow** | Unigram Ultra | आवाज सन्देश रिवाइन्ड गर्नुहोस् |
 
 ### सन्देश रेकर्डिङ
 
@@ -164,7 +159,7 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
-| **Ctrl+Shift+R** | UnigramPlus | आवाज सन्देश र भिडियो सन्देश रेकर्डिङबीच बदल्नुहोस् |
+| **Ctrl+Shift+R** | Unigram Ultra | आवाज सन्देश र भिडियो सन्देश रेकर्डिङबीच बदल्नुहोस् |
 
 ### कलहरू
 
@@ -174,12 +169,12 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 | **Ctrl+End** | Unigram | Reject incoming call |
 | **Ctrl+Page Up** | Unigram | Toggle camera |
 | **Ctrl+Page Down** | Unigram | Toggle microphone |
-| **ALT+Shift+C** | UnigramPlus | यदि ब्यक्तिलाई हो भने कल गर्नुहोस्, यदि समूह हो भने भ्वाइस च्याट मा जाँनुहोस |
-| **ALT+Shift+V** | UnigramPlus | भिडियो कल बटनमा थिच्नुहोस |
-| **ALT+Y** | UnigramPlus | कल स्वीकार गर्नुहोस् |
-| **ALT+N** | UnigramPlus | यदि आगमन कल हो भने "कल अस्वीकार गर्नुहोस्" बटन थिच्नुहोस्, यदि कल चलिरहेको छ भने "कल अन्त्य गर्नुहोस्" बटन थिच्नुहोस् वा यदि भ्वाइस च्याट चलिरहेको छ भने, छोड्नुहोस् बटनमा थिच्नुहोस। |
-| **ALT+A** | UnigramPlus | "म्युट/अनम्युट माइक्रोफोन" बटन थिच्नुहोस् |
-| **ALT+V** | UnigramPlus | "क्यामेरा सक्षम/असक्षम गर्नुहोस्" बटन थिच्नुहोस् |
+| **ALT+Shift+C** | Unigram Ultra | यदि ब्यक्तिलाई हो भने कल गर्नुहोस्, यदि समूह हो भने भ्वाइस च्याट मा जाँनुहोस |
+| **ALT+Shift+V** | Unigram Ultra | भिडियो कल बटनमा थिच्नुहोस |
+| **ALT+Y** | Unigram Ultra | कल स्वीकार गर्नुहोस् |
+| **ALT+N** | Unigram Ultra | यदि आगमन कल हो भने "कल अस्वीकार गर्नुहोस्" बटन थिच्नुहोस्, यदि कल चलिरहेको छ भने "कल अन्त्य गर्नुहोस्" बटन थिच्नुहोस् वा यदि भ्वाइस च्याट चलिरहेको छ भने, छोड्नुहोस् बटनमा थिच्नुहोस। |
+| **ALT+A** | Unigram Ultra | "म्युट/अनम्युट माइक्रोफोन" बटन थिच्नुहोस् |
+| **ALT+V** | Unigram Ultra | "क्यामेरा सक्षम/असक्षम गर्नुहोस्" बटन थिच्नुहोस् |
 
 ### अन्य सर्टकटहरू
 
@@ -193,20 +188,30 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 | **Ctrl+L** | Unigram (कागजातमा उल्लेख नभएको) | Unigram लक गर्नुहोस् |
 | **Ctrl+M** | Unigram (कागजातमा उल्लेख नभएको) | Unigram सानो बनाउनुहोस् |
 | **Ctrl+J** | Unigram (कागजातमा उल्लेख नभएको) | डाउनलोडहरू खोल्नुहोस् |
-| **ALT+T** | UnigramPlus | हाल खुला रहेको च्याटको नाम र स्थिति घोषणा गर्नुहोस् |
-| **NVDA+Alt+V** | UnigramPlus | Unigram र UnigramPlus का संस्करण जानकारी पढ्ने-मात्र विन्डोमा खोल्नुहोस् |
-| **ALT+M** | UnigramPlus | नेभिगेसन मेनु खोल्नुहोस् |
-| **ALT+O** | UnigramPlus | खुला च्याट, भ्वाइस च्याट वा कल सञ्झ्यालमा "थप विकल्पहरू" बटन थिच्नुहोस् |
-| **ALT+Shift+M** | UnigramPlus | Unigram को सेटिङ खोल्नुहोस् |
-| **ALT+Shift+P** | UnigramPlus | हाल च्याट गरिरहेको प्रोफाइल खोल्नुहोस् |
-| **ALT+L** | UnigramPlus | हाल चलिरहेको च्याटमा नयाँ सन्देशहरूको स्वचालित पठन सक्षम गर्नुहोस् |
-| **ALT+H** | UnigramPlus | Show a list of all UnigramPlus shortcuts |
-| **ALT+U** | UnigramPlus | प्रगति पट्टी घोषणा परिवर्तन गर्नुहोस् |
-| **ALT+Shift+L** | UnigramPlus | क्लिपबोर्डमा प्रसारणको लागि डेटा प्रतिलिपि गर्नुहोस् |
-| **NVDA+ALT+U** | UnigramPlus | युनिग्राम प्लसको सेटिङ् खोल्नुहोस । |
+| **ALT+T** | Unigram Ultra | हाल खुला रहेको च्याटको नाम र स्थिति घोषणा गर्नुहोस् |
+| **NVDA+Alt+V** | Unigram Ultra | Unigram र Unigram Ultra का संस्करण जानकारी पढ्ने-मात्र विन्डोमा खोल्नुहोस् |
+| **ALT+M** | Unigram Ultra | नेभिगेसन मेनु खोल्नुहोस् |
+| **ALT+O** | Unigram Ultra | खुला च्याट, भ्वाइस च्याट वा कल सञ्झ्यालमा "थप विकल्पहरू" बटन थिच्नुहोस् |
+| **ALT+Shift+M** | Unigram Ultra | Unigram को सेटिङ खोल्नुहोस् |
+| **ALT+Shift+P** | Unigram Ultra | हाल च्याट गरिरहेको प्रोफाइल खोल्नुहोस् |
+| **ALT+L** | Unigram Ultra | हाल चलिरहेको च्याटमा नयाँ सन्देशहरूको स्वचालित पठन सक्षम गर्नुहोस् |
+| **ALT+H** | Unigram Ultra | Show a list of all Unigram Ultra shortcuts |
+| **ALT+U** | Unigram Ultra | प्रगति पट्टी घोषणा परिवर्तन गर्नुहोस् |
+| **ALT+Shift+L** | Unigram Ultra | क्लिपबोर्डमा प्रसारणको लागि डेटा प्रतिलिपि गर्नुहोस् |
+| **NVDA+ALT+U** | Unigram Ultra | युनिग्राम प्लसको सेटिङ् खोल्नुहोस । |
 <!-- shortcut-table-end -->
 
 ##यस संस्करणका परिवर्तनहरू:
+
+### Version 1.0.0
+
+* Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.
+* Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.
+* Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.
+* Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.
+* Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.
+* Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.
+* Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1.
 
 ###संस्करण ५.५.२
 

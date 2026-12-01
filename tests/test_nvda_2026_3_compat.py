@@ -15,7 +15,7 @@ from types import SimpleNamespace
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PLUGIN_PATH = ROOT / "addon" / "GlobalPlugins" / "UnigramPlus" / "__init__.py"
+PLUGIN_PATH = ROOT / "addon" / "GlobalPlugins" / "UnigramUltra" / "__init__.py"
 APP_MODULE_PATH = ROOT / "addon" / "appModules" / "unigram.py"
 
 # The real wx values, so composing them is checked rather than assumed.
@@ -93,7 +93,7 @@ def test_alert_dialog_uses_message_dialog_on_current_nvda(monkeypatch):
 
 	namespace["no_updates_dialog"]()
 
-	assert shown == [(None, "No updates available", "UnigramPlus update", DIALOG_TYPE.STANDARD, {})]
+	assert shown == [(None, "No updates available", "Unigram Ultra update", DIALOG_TYPE.STANDARD, {})]
 	# Like MessageDialog.alert, the dialog is built on NVDA's main thread.
 	assert len(main_thread_calls) == 1
 	# The deprecated call must not also run, or the user sees two dialogs.
@@ -106,9 +106,9 @@ def test_alert_dialog_keeps_the_warning_style_on_current_nvda(monkeypatch):
 	_install_modern_gui(monkeypatch, shown)
 	namespace = _load_plugin_functions({"_alert_dialog"}, _namespace([]))
 
-	namespace["_alert_dialog"]("Incompatible", "UnigramPlus update", WX_ICON_WARNING)
+	namespace["_alert_dialog"]("Incompatible", "Unigram Ultra update", WX_ICON_WARNING)
 
-	assert shown == [(None, "Incompatible", "UnigramPlus update", DIALOG_TYPE.WARNING, {})]
+	assert shown == [(None, "Incompatible", "Unigram Ultra update", DIALOG_TYPE.WARNING, {})]
 
 
 def test_alert_dialog_falls_back_to_message_box_on_older_nvda(monkeypatch):
@@ -117,11 +117,11 @@ def test_alert_dialog_falls_back_to_message_box_on_older_nvda(monkeypatch):
 	namespace = _load_plugin_functions({"_alert_dialog", "no_updates_dialog"}, _namespace(message_box_calls))
 
 	namespace["no_updates_dialog"]()
-	namespace["_alert_dialog"]("Incompatible", "UnigramPlus update", WX_ICON_WARNING)
+	namespace["_alert_dialog"]("Incompatible", "Unigram Ultra update", WX_ICON_WARNING)
 
 	assert message_box_calls == [
-		("No updates available", "UnigramPlus update", WX_OK | WX_ICON_INFORMATION),
-		("Incompatible", "UnigramPlus update", WX_OK | WX_ICON_WARNING),
+		("No updates available", "Unigram Ultra update", WX_OK | WX_ICON_INFORMATION),
+		("Incompatible", "Unigram Ultra update", WX_OK | WX_ICON_WARNING),
 	]
 
 

@@ -491,7 +491,7 @@ def test_alt_2_at_the_last_message_plays_the_sound():
 def test_end_of_chat_sound_setting_is_enabled_by_default_and_persisted():
 	config_source = (ROOT / "addon" / "appModules" / "cnf.py").read_text(encoding="utf-8")
 	settings_source = (
-		ROOT / "addon" / "GlobalPlugins" / "UnigramPlus" / "__init__.py"
+		ROOT / "addon" / "GlobalPlugins" / "UnigramUltra" / "__init__.py"
 	).read_text(encoding="utf-8-sig")
 
 	assert '"play_end_of_chat_sound = boolean(default=True)"' in config_source

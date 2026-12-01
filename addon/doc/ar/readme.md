@@ -1,10 +1,11 @@
-# Unigram Plus
+# Unigram Ultra
+
+* Maintainer: Mohamad Mehdi Hashembeigi
+* Telegram: [@avanet_team](https://t.me/avanet_team)
+* GitHub: [mohamadmehdihashembeigi/UnigramUltra](https://github.com/mohamadmehdihashembeigi/UnigramUltra)
+* License: GPL 2 — based on UnigramPlus by Kostya Gladkiy and contributors.
 
 * المطور: Kostya Gladkiy (Ukrain)
-* [قناة Telegram](https://t.me/unigramPlus)
-* Telegram: @unigramPlus
-* رابط التبرع: [https://unigramplus.diaka.ua/donate](https://unigramplus.diaka.ua/donate)
-* PayPal: gladkiy.kostya@gmail.com
 
 استخدم Unigram بطريقة أكثر راحة وإنتاجية. توفر هذه الإضافة العديد من مفاتيح الاختصار للاستخدام السريع والمريح لـ Unigram وتقوم بالكثير من التحسينات الصغيرة.
 
@@ -21,22 +22,21 @@
 * تسمح لك الإضافة بتعطيل الإعلان عن أشرطة التقدم كليًا، وكذلك تعطيل الإعلان عن شريط تقدم تشغيل الرسائل الصوتية فقط.
 
 ## أصوات مخصصة
-توجد أصوات UnigramPlus في مجلد `appModules\media` داخل الإضافة. افتح إعدادات NVDA > UnigramPlus واضغط **فتح مجلد أصوات UnigramPlus**. لتخصيص صوت، انسخ ملف WAV البديل إلى هذا المجلد بالاسم نفسه للصوت الذي تريد استبداله، ثم أعد تشغيل NVDA أو أعد تحميل الإضافات. قد تعيد تحديثات الإضافة الأصوات المضمنة، لذلك احتفظ بنسخة من ملفاتك المخصصة.
+توجد أصوات Unigram Ultra في مجلد `appModules\media` داخل الإضافة. افتح إعدادات NVDA > Unigram Ultra واضغط **فتح مجلد أصوات Unigram Ultra**. لتخصيص صوت، انسخ ملف WAV البديل إلى هذا المجلد بالاسم نفسه للصوت الذي تريد استبداله، ثم أعد تشغيل NVDA أو أعد تحميل الإضافات. قد تعيد تحديثات الإضافة الأصوات المضمنة، لذلك احتفظ بنسخة من ملفاتك المخصصة.
 
 ## معلومات عن التبرع للمطور:
 
-إذا كنت تحب هذه الإضافة ولديك الرغبة ، والأهم من ذلك ، الفرصة ، لدعم المطور ماليًا وبالتالي تحفيزه على تطوير هذه الإضافة، يمكنك القيام بذلك عن طريق تحويل مبلغ صغير إلى التفاصيل التالية: [رابط التبرع](https://unigramplus.diaka.ua/donate), أو رقم البطاقة  5169360009004502(Ukraine).
 وتذكر أن كل من قرأ هذا السطر يعتقد أن شخصًا ما سيدعم المطور بالتأكيد ، لكنه لن يكون أنا.
 
 <!-- shortcut-table-start -->
 ## قائمة مفاتيح الاختصارات
 
-> In the Category column, `UnigramPlus` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
+> In the Category column, `Unigram Ultra` identifies shortcuts provided by the add-on and `Unigram` identifies shortcuts built into Unigram.
 
 > يشير `Unigram (غير موثق)` إلى الاختصارات المطبقة في مصدر Unigram الحالي ولكنها غير مدرجة بعد في ملف Shortcuts.md الرسمي.
 
 > [!TIP]
-> You can customize UnigramPlus shortcuts from NVDA menu > Preferences > Input gestures.
+> You can customize Unigram Ultra shortcuts from NVDA menu > Preferences > Input gestures.
 
 ### التنقل بين الدردشات
 
@@ -46,17 +46,17 @@
 | **Ctrl+Shift+Tab / Alt+Arrow Down / Ctrl+Page Down** | Unigram | Previous chat |
 | **Ctrl+Alt+Home** | Unigram (غير موثق) | الدردشة الأولى |
 | **Ctrl+Alt+End** | Unigram (غير موثق) | الدردشة الأخيرة |
-| **Ctrl+Alt+Up/Down** | UnigramPlus | الانتقال إلى الدردشة التالية أو السابقة التي تحتوي على إشارات غير مقروءة |
-| **ALT+Down Arrow** | UnigramPlus | الانتقال إلى الدردشة التالية في القائمة |
-| **ALT+Up Arrow** | UnigramPlus | الانتقال إلى الدردشة السابقة في القائمة |
-| **ALT+1** | UnigramPlus | نقل التركيز إلى قائمة الدردشات |
-| **ALT+2** | UnigramPlus | نقل التركيز إلى الرسالة الأخيرة في الدردشة |
-| **ALT+End** | UnigramPlus | الذهاب إلى التفاعل التالي |
-| **ALT+3** | UnigramPlus | نقل التركيز إلى تصنيف "الرسائل غير المقروءة" |
-| **ALT+4** | UnigramPlus | الإنتقال إلى مجلد قائمة المحادثات |
-| **ALT+5** | UnigramPlus | نقل التركيز لفتح الملف الشخصي |
-| **ALT+6** | UnigramPlus | نقل التركيز إلى قائمة مواضيع المجموعة |
-| **ALT+D** | UnigramPlus | نقل التركيز إلى حقل كتابة الرسائل. إذا كان التركيز موجودًا بالفعل في هذا الحقل، فبعد الضغط على مفاتيح الاختصار هذه سينتقل إلى حيث كان سابقًا |
+| **Ctrl+Alt+Up/Down** | Unigram Ultra | الانتقال إلى الدردشة التالية أو السابقة التي تحتوي على إشارات غير مقروءة |
+| **ALT+Down Arrow** | Unigram Ultra | الانتقال إلى الدردشة التالية في القائمة |
+| **ALT+Up Arrow** | Unigram Ultra | الانتقال إلى الدردشة السابقة في القائمة |
+| **ALT+1** | Unigram Ultra | نقل التركيز إلى قائمة الدردشات |
+| **ALT+2** | Unigram Ultra | نقل التركيز إلى الرسالة الأخيرة في الدردشة |
+| **ALT+End** | Unigram Ultra | الذهاب إلى التفاعل التالي |
+| **ALT+3** | Unigram Ultra | نقل التركيز إلى تصنيف "الرسائل غير المقروءة" |
+| **ALT+4** | Unigram Ultra | الإنتقال إلى مجلد قائمة المحادثات |
+| **ALT+5** | Unigram Ultra | نقل التركيز لفتح الملف الشخصي |
+| **ALT+6** | Unigram Ultra | نقل التركيز إلى قائمة مواضيع المجموعة |
+| **ALT+D** | Unigram Ultra | نقل التركيز إلى حقل كتابة الرسائل. إذا كان التركيز موجودًا بالفعل في هذا الحقل، فبعد الضغط على مفاتيح الاختصار هذه سينتقل إلى حيث كان سابقًا |
 
 ### البحث
 
@@ -66,9 +66,9 @@
 | **Ctrl+F** | Unigram | Messages search per chat |
 | **Ctrl+Shift+F** | Unigram (غير موثق) | Chat search |
 | **Search key** | Unigram (غير موثق) | البحث في الصفحة الحالية |
-| **ALT+I** | UnigramPlus | الانتقال إلى القائمة التي تحتوي على نتائج البحث |
-| **F3** | UnigramPlus | الانتقال إلى نتيجة البحث التالية |
-| **Shift+F3** | UnigramPlus | الانتقال إلى نتيجة البحث السابقة |
+| **ALT+I** | Unigram Ultra | الانتقال إلى القائمة التي تحتوي على نتائج البحث |
+| **F3** | Unigram Ultra | الانتقال إلى نتيجة البحث التالية |
+| **Shift+F3** | Unigram Ultra | الانتقال إلى نتيجة البحث السابقة |
 
 ### النص المحدد في منطقة الكتابة
 
@@ -112,33 +112,33 @@
 
 | الاختصار | الفئة | الإجراء |
 |---|---|---|
-| **Space** | UnigramPlus | Play or stop the focused voice or video message, or open media attached to the message |
-| **Ctrl+C** | UnigramPlus | نسخ الرسالة إذا كانت تحتوي على نص. إذا كان التركيز على رابط، فسيتم نسخ الرابط |
-| **Ctrl+Shift+C** | UnigramPlus | نسخ الرسائل مع الحفاظ على التنسيق |
-| **ALT+Q** | UnigramPlus | الضغط على زر "استعراض فوري" إذا كان موجودًا في الرسالة الحالية |
-| **ALT+Delete** | UnigramPlus | حذف الرسالة أو الدردشة |
-| **Shift+Delete** | UnigramPlus | حذف الرسالة أو الدردشة على كلا الجانبين |
+| **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
+| **Ctrl+C** | Unigram Ultra | نسخ الرسالة إذا كانت تحتوي على نص. إذا كان التركيز على رابط، فسيتم نسخ الرابط |
+| **Ctrl+Shift+C** | Unigram Ultra | نسخ الرسائل مع الحفاظ على التنسيق |
+| **ALT+Q** | Unigram Ultra | الضغط على زر "استعراض فوري" إذا كان موجودًا في الرسالة الحالية |
+| **ALT+Delete** | Unigram Ultra | حذف الرسالة أو الدردشة |
+| **Shift+Delete** | Unigram Ultra | حذف الرسالة أو الدردشة على كلا الجانبين |
 | **Delete** | Unigram (غير موثق) | حذف الرسالة المحددة أو التي عليها التركيز |
-| **Ctrl+ALT+C** | UnigramPlus | فتح التعليقات |
-| **Enter** | UnigramPlus | الرَدُّ على الرسالة |
-| **ALT+F** | UnigramPlus | تحويل الرسالة |
-| **Backspace** | UnigramPlus | تعديلُ الرسالة |
-| **ALT+Shift+R** | UnigramPlus | تعليم الدردشة كمقروءة |
-| **Ctrl+Space** | UnigramPlus | التبديل إلى وضع التحديد |
-| **Ctrl+S** | UnigramPlus | يحفظ الملف |
-| **Unassigned** | UnigramPlus | تثبيت رسالة أو دردشة |
-| **Left Arrow** | UnigramPlus | قراءة الرسالة الأصلية التي تم الرد عليها |
-| **Right Arrow** | UnigramPlus | Move to the next media attachment in the focused message |
-| **ALT+C** | UnigramPlus | إظهار نص الرسالة في نافذة منبثقة |
-| **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
-| **ALT+[** | UnigramPlus | التبديل بين الإعلان عن رؤوس الرسائل قبل محتوى الرسالة أو بعده |
-| **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **ALT+Shift+A** | UnigramPlus | الضغط على زر "إرفاق ملف" |
+| **Ctrl+ALT+C** | Unigram Ultra | فتح التعليقات |
+| **Enter** | Unigram Ultra | الرَدُّ على الرسالة |
+| **ALT+F** | Unigram Ultra | تحويل الرسالة |
+| **Backspace** | Unigram Ultra | تعديلُ الرسالة |
+| **ALT+Shift+R** | Unigram Ultra | تعليم الدردشة كمقروءة |
+| **Ctrl+Space** | Unigram Ultra | التبديل إلى وضع التحديد |
+| **Ctrl+S** | Unigram Ultra | يحفظ الملف |
+| **Unassigned** | Unigram Ultra | تثبيت رسالة أو دردشة |
+| **Left Arrow** | Unigram Ultra | قراءة الرسالة الأصلية التي تم الرد عليها |
+| **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
+| **ALT+C** | Unigram Ultra | إظهار نص الرسالة في نافذة منبثقة |
+| **ALT+W** | Unigram Ultra | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
+| **ALT+[** | Unigram Ultra | التبديل بين الإعلان عن رؤوس الرسائل قبل محتوى الرسالة أو بعده |
+| **NVDA+Ctrl+0-9** | Unigram Ultra | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
+| **ALT+Shift+A** | Unigram Ultra | الضغط على زر "إرفاق ملف" |
 | **Ctrl+Shift+E** | Unigram (غير موثق) | فتح منتقي الرموز التعبيرية |
 | **Ctrl+Shift+G** | Unigram (غير موثق) | فتح منتقي صور GIF |
 | **Ctrl+Shift+S** | Unigram (غير موثق) | فتح منتقي الملصقات |
 | **Ctrl+O** | Unigram (غير موثق) | فتح منتقي الملفات لإرسال المستندات |
-| **Ctrl+N** | UnigramPlus | الضغط على زر "محادثة جديدة" |
+| **Ctrl+N** | Unigram Ultra | الضغط على زر "محادثة جديدة" |
 | **Arrow Up** | Unigram | Edit last sent message |
 | **Ctrl+Arrow Up** | Unigram | Reply to last sent message |
 | **Esc / Alt+Arrow Left** | Unigram | Go back |
@@ -149,15 +149,15 @@
 | الاختصار | الفئة | الإجراء |
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (غير موثق) | قم بتشغيل / إيقاف الرسالة الصوتية قيد التشغيل حاليًّا |
-| **ALT+P** | UnigramPlus | قم بتشغيل / إيقاف الرسالة الصوتية قيد التشغيل حاليًّا |
-| **ALT+S** | UnigramPlus | زيادة / تقليل سرعة تشغيل الرسائل الصوتية |
+| **ALT+P** | Unigram Ultra | قم بتشغيل / إيقاف الرسالة الصوتية قيد التشغيل حاليًّا |
+| **ALT+S** | Unigram Ultra | زيادة / تقليل سرعة تشغيل الرسائل الصوتية |
 | **Ctrl+Shift+W** | Unigram (غير موثق) | إغلاق مُشَغِّل الصوتيات |
-| **ALT+E** | UnigramPlus | إغلاق مُشَغِّل الصوتيات |
+| **ALT+E** | Unigram Ultra | إغلاق مُشَغِّل الصوتيات |
 | **Ctrl+Shift+A** | Unigram (غير موثق) | تشغيل الرسالة الصوتية أو الأغنية السابقة في مُشَغِّل الصوتيات |
 | **Ctrl+Shift+D** | Unigram (غير موثق) | تشغيل الرسالة الصوتية أو الأغنية التالية في مُشَغِّل الصوتيات |
-| **NVDA+ALT+R** | UnigramPlus | تحويل الرسالة الصوتية إلى نص |
-| **Ctrl+ALT+Right Arrow** | UnigramPlus | Fast forward a voice message |
-| **Ctrl+ALT+Left Arrow** | UnigramPlus | Rewind voice message |
+| **NVDA+ALT+R** | Unigram Ultra | تحويل الرسالة الصوتية إلى نص |
+| **Ctrl+ALT+Right Arrow** | Unigram Ultra | Fast forward a voice message |
+| **Ctrl+ALT+Left Arrow** | Unigram Ultra | Rewind voice message |
 
 ### تسجيل الرسائل
 
@@ -167,7 +167,7 @@
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
-| **Ctrl+Shift+R** | UnigramPlus | التبديل بين تسجيل الرسائل الصوتية والرسائل المرئية |
+| **Ctrl+Shift+R** | Unigram Ultra | التبديل بين تسجيل الرسائل الصوتية والرسائل المرئية |
 
 ### المكالمات
 
@@ -177,12 +177,12 @@
 | **Ctrl+End** | Unigram | Reject incoming call |
 | **Ctrl+Page Up** | Unigram | Toggle camera |
 | **Ctrl+Page Down** | Unigram | Toggle microphone |
-| **ALT+Shift+C** | UnigramPlus | الاتصال إذا كانت جهة اتصال، أو الدخول إلى الدردشة الصوتية إذا كانت مجموعة |
-| **ALT+Shift+V** | UnigramPlus | الضغط على زر مكالمة مرئية |
-| **ALT+Y** | UnigramPlus | قبول المكالمة |
-| **ALT+N** | UnigramPlus | اضغط على زر "رفض المكالمة" إذا كانت هناك مكالمة واردة أو زر "إنهاء المكالمة" إذا كانت هناك مكالمة جارية أو اترك الدردشة الصوتية إذا كانت نشطة. |
-| **ALT+A** | UnigramPlus | الضغط على زر "كتم / إلغاء كتم المايكروفون" |
-| **ALT+V** | UnigramPlus | اضغط على زر "تفعيل / تعطيل الكاميرا" |
+| **ALT+Shift+C** | Unigram Ultra | الاتصال إذا كانت جهة اتصال، أو الدخول إلى الدردشة الصوتية إذا كانت مجموعة |
+| **ALT+Shift+V** | Unigram Ultra | الضغط على زر مكالمة مرئية |
+| **ALT+Y** | Unigram Ultra | قبول المكالمة |
+| **ALT+N** | Unigram Ultra | اضغط على زر "رفض المكالمة" إذا كانت هناك مكالمة واردة أو زر "إنهاء المكالمة" إذا كانت هناك مكالمة جارية أو اترك الدردشة الصوتية إذا كانت نشطة. |
+| **ALT+A** | Unigram Ultra | الضغط على زر "كتم / إلغاء كتم المايكروفون" |
+| **ALT+V** | Unigram Ultra | اضغط على زر "تفعيل / تعطيل الكاميرا" |
 
 ### اختصارات أخرى
 
@@ -196,20 +196,30 @@
 | **Ctrl+L** | Unigram (غير موثق) | قفل Unigram |
 | **Ctrl+M** | Unigram (غير موثق) | تصغير Unigram |
 | **Ctrl+J** | Unigram (غير موثق) | فتح التنزيلات |
-| **ALT+T** | UnigramPlus | الإعلان عن اسم وحالة الدردشة المفتوحة حاليًّا |
-| **NVDA+Alt+V** | UnigramPlus | فتح معلومات إصدار Unigram وUnigramPlus في نافذة للقراءة فقط |
-| **ALT+M** | UnigramPlus | فتح قائمة التنقل |
-| **ALT+O** | UnigramPlus | الضغط على زر "مزيد من الخيارات" في دردشة مفتوحة أو دردشة صوتية أو نافذة مكالمة |
-| **ALT+Shift+M** | UnigramPlus | فتح إعدادات Unigram |
-| **ALT+Shift+P** | UnigramPlus | فتح ملف تعريف الدردشة الحالية |
-| **ALT+L** | UnigramPlus | تمكين القراءة التلقائية للرسائل الجديدة في الدردشة الحالية |
-| **ALT+H** | UnigramPlus | عرض قائمة بجميع اختصارات UnigramPlus |
-| **ALT+U** | UnigramPlus | تبديل إعلانات شريط التقدم |
-| **ALT+Shift+L** | UnigramPlus | نَسْخُ بيانات إجراء البث إلى الحافظة |
-| **NVDA+ALT+U** | UnigramPlus | فتح نافذة إعدادات UnigramPlus |
+| **ALT+T** | Unigram Ultra | الإعلان عن اسم وحالة الدردشة المفتوحة حاليًّا |
+| **NVDA+Alt+V** | Unigram Ultra | فتح معلومات إصدار Unigram وUnigram Ultra في نافذة للقراءة فقط |
+| **ALT+M** | Unigram Ultra | فتح قائمة التنقل |
+| **ALT+O** | Unigram Ultra | الضغط على زر "مزيد من الخيارات" في دردشة مفتوحة أو دردشة صوتية أو نافذة مكالمة |
+| **ALT+Shift+M** | Unigram Ultra | فتح إعدادات Unigram |
+| **ALT+Shift+P** | Unigram Ultra | فتح ملف تعريف الدردشة الحالية |
+| **ALT+L** | Unigram Ultra | تمكين القراءة التلقائية للرسائل الجديدة في الدردشة الحالية |
+| **ALT+H** | Unigram Ultra | عرض قائمة بجميع اختصارات Unigram Ultra |
+| **ALT+U** | Unigram Ultra | تبديل إعلانات شريط التقدم |
+| **ALT+Shift+L** | Unigram Ultra | نَسْخُ بيانات إجراء البث إلى الحافظة |
+| **NVDA+ALT+U** | Unigram Ultra | فتح نافذة إعدادات Unigram Ultra |
 <!-- shortcut-table-end -->
 
 ## قائمة التغييرات:
+
+### Version 1.0.0
+
+* Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.
+* Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.
+* Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.
+* Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.
+* Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.
+* Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.
+* Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1.
 
 ### الإصدار 6.0.1beta1
 

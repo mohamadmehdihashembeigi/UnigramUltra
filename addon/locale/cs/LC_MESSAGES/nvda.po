@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 6.0.1beta1\n"
+"Project-Id-Version: Unigram Ultra 1.0.0\n"
 "POT-Creation-Date: 2022-06-30 15:13+0300\n"
 "PO-Revision-Date: 2022-06-30 15:13+0300\n"
 "Last-Translator: Petr Řehák\n"
@@ -14,7 +14,7 @@ msgstr ""
 "X-Generator: Poedit 3.1\n"
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SearchPath-0: appModules\n"
-"X-Poedit-SearchPath-1: GlobalPlugins\n"
+"X-Poedit-SearchPath-1: GlobalPlugins/UnigramUltra\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 
 msgid ""
@@ -164,16 +164,16 @@ msgstr "Žádné aktualizace nejsou k dispozici"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:77
 #: GlobalPlugins/UnigramPlus/__init__.py:103
-msgid "UnigramPlus update"
-msgstr "Aktualizace doplňku UnigramPlus"
+msgid "Unigram Ultra update"
+msgstr "Aktualizace doplňku Unigram Ultra"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:104
 msgid ""
-"A new version of the add-on is available. Do you want to update UnigramPlus "
-"to version %version?"
+"A new version of the add-on is available. Do you want to update Unigram "
+"Ultra to version %version?"
 msgstr ""
 "K dispozici je nová verze doplňku. Přejete si provést aktualizaci doplňku "
-"UnigramPlus na verzi %version?"
+"Unigram Ultra na verzi %version?"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:114
 msgid "Yes, update"
@@ -196,8 +196,8 @@ msgid "No update information"
 msgstr "Žádné informace o aktualizaci"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:179
-msgid "Open UnigramPlus settings window"
-msgstr "Otevřít okno nastavení UnigramPlus"
+msgid "Open Unigram Ultra settings window"
+msgstr "Otevřít okno nastavení Unigram Ultra"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:187
 msgid "Before chat name"
@@ -346,8 +346,8 @@ msgstr ""
 "zpráv nebo funkce změny rychlosti přehrávání hlasových zpráv"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:261
-msgid "Check for UnigramPlus updates on NVDA startup"
-msgstr "Kontrolovat aktualizace doplňku UnigramPlus při spouštění NVDA"
+msgid "Check for Unigram Ultra updates on NVDA startup"
+msgstr "Kontrolovat aktualizace doplňku Unigram Ultra při spouštění NVDA"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:266
 msgid "Check for &updates"
@@ -797,26 +797,36 @@ msgstr "%d procent"
 msgid "File transfer progress announcement interval (percent):"
 msgstr "Interval oznamování průběhu přenosu souborů (v procentech):"
 
-#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field. %s is the open chat's
+#. name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1057
 #, python-format
 msgid "Message to %s"
 msgstr "Zpráva pro %s"
 
-#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field while replying to a
+#. message. %s is the open chat's name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1053
 #, python-format
 msgid "Reply to %s"
 msgstr "Odpověď pro %s"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:395
-msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
-msgstr "V poli pro úpravu zprávy oznamovat chat nebo téma, kam bude zpráva odeslána. Po zrušení zaškrtnutí se použije chování verze 5.4 a pole se oznamuje bez této informace"
+msgid ""
+"Announce the chat or topic a message will be sent to in the message edit "
+"field. When unchecked, version 5.4 behavior is used and the field is "
+"announced without it"
+msgstr ""
+"V poli pro úpravu zprávy oznamovat chat nebo téma, kam bude zpráva odeslána."
+" Po zrušení zaškrtnutí se použije chování verze 5.4 a pole se oznamuje bez "
+"této informace"
 
 msgid "Announce on chat list:"
 msgstr "Oznamovat v seznamu chatů:"
 
-msgid "Announce the roles such as \"Administrator\" and \"Owner\" on messages in communities"
+msgid ""
+"Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
+"communities"
 msgstr "Oznamovat role jako \"Správce\" a \"Vlastník\" u zpráv v komunitách"
 
 msgid "Announcement of message time and reactions is disabled."
@@ -855,8 +865,13 @@ msgstr "Připnutý chat"
 msgid "Premium account"
 msgstr "Účet Premium"
 
-msgid "Press \"Decline call\" button if there is an incoming call, \"End call\" button if a call is in progress or leave voice chat if it is active."
-msgstr "Stisknout tlačítko \"Odmítnout hovor\" při příchozím hovoru, tlačítko \"Ukončit hovor\" při probíhajícím hlasovém hovoru nebo pro opuštění aktivního videohovoru."
+msgid ""
+"Press \"Decline call\" button if there is an incoming call, \"End call\" "
+"button if a call is in progress or leave voice chat if it is active."
+msgstr ""
+"Stisknout tlačítko \"Odmítnout hovor\" při příchozím hovoru, tlačítko "
+"\"Ukončit hovor\" při probíhajícím hlasovém hovoru nebo pro opuštění "
+"aktivního videohovoru."
 
 msgid "Repeat"
 msgstr "Opakovat"
@@ -873,11 +888,17 @@ msgstr "Ověřený účet"
 msgid "online"
 msgstr "online"
 
-msgid "The new version of UnigramPlus is not compatible with this version of NVDA. Please update NVDA first."
-msgstr "Nová verze doplňku UnigramPlus není kompatibilní s touto verzí NVDA. Nejprve prosím aktualizujte NVDA."
+msgid ""
+"The new version of Unigram Ultra is not compatible with this version of "
+"NVDA. Please update NVDA first."
+msgstr ""
+"Nová verze doplňku Unigram Ultra není kompatibilní s touto verzí NVDA. "
+"Nejprve prosím aktualizujte NVDA."
 
 msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
-msgstr "Stisknout tlačítko \"Další možnosti\" v otevřeném chatu, hlasovém chatu nebo okně hovoru"
+msgstr ""
+"Stisknout tlačítko \"Další možnosti\" v otevřeném chatu, hlasovém chatu nebo"
+" okně hovoru"
 
 msgid "Set voice message recording notification method as:"
 msgstr "Nastavit způsob upozornění při nahrávání hlasové zprávy:"
@@ -885,8 +906,13 @@ msgstr "Nastavit způsob upozornění při nahrávání hlasové zprávy:"
 msgid "Go to the end"
 msgstr "Přejít na konec"
 
-msgid "Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information."
-msgstr "Oznámí čas odeslání nebo přijetí zprávy a seznam reakcí. Dvojité stisknutí přepne režim oznamování těchto informací."
+msgid ""
+"Announces the time a message was sent or received, as well as a list of "
+"reactions. Double-clicking toggles the announcement mode for this "
+"information."
+msgstr ""
+"Oznámí čas odeslání nebo přijetí zprávy a seznam reakcí. Dvojité stisknutí "
+"přepne režim oznamování těchto informací."
 
 msgid "Move focus to the list of messages"
 msgstr "Přesunout fokus na seznam zpráv"
@@ -911,23 +937,6 @@ msgstr ""
 "- V Telegram Desktop se použije doplněk Telegram Desktop, pokud je nainstalován; jinak Alt+1, Alt+2 a Alt+D přesunou na chaty, zprávy a pole zprávy.\n"
 "- Počet nepřečtených ve složce chatů se oznamuje vždy a tlačítka hovoru oznamují svůj vlastní stav, takže dvě nastavení pro ně zmizela. Alt+2 už nejprve nestiskne tlačítko Unigramu Přejít dolů a v Unigramu 13.0 až 13.2 mezerník již nepřehrává hlasové zprávy, které Unigram 13.3 přehrává sám.\n"
 "- Aktualizovány překlady."
-
-#~ msgid "Selected"
-#~ msgstr "Vybráno"
-
-#~ msgid "Announce all progress bars except voice message playback progress bar"
-#~ msgstr ""
-#~ "Oznamovat všechny indikátory průběhu kromě indikátoru průběhu přehrávané "
-#~ "hlasové zprávy"
-
-#~ msgid "Copy the message if it contains text"
-#~ msgstr "Zkopírovat zprávu, obsahuje-li text"
-
-#~ msgid "Contains reaction"
-#~ msgstr "Obsahuje reakci"
-
-#~ msgid "The broadcast window is not found"
-#~ msgstr "Okno vysílání nelze najít"
 
 #: addon\appModules\unigram.py:1767
 msgid "Recording a voice message, elapsed time"
@@ -957,9 +966,14 @@ msgstr "Nahrávání hlasové zprávy"
 msgid "Recording a video message"
 msgstr "Nahrávání video zprávy"
 
-msgid "When recording a voice or video message, NVDA now announces \"Recording a voice message\" or \"Recording a video message\" along with the elapsed time, instead of \"Tn voice message\"."
-msgstr "Při nahrávání hlasové nebo video zprávy nyní NVDA oznámí \"Nahrávání hlasové zprávy\" nebo \"Nahrávání video zprávy\" spolu s uplynulým časem namísto \"Tn voice message\"."
-
+msgid ""
+"When recording a voice or video message, NVDA now announces \"Recording a "
+"voice message\" or \"Recording a video message\" along with the elapsed "
+"time, instead of \"Tn voice message\"."
+msgstr ""
+"Při nahrávání hlasové nebo video zprávy nyní NVDA oznámí \"Nahrávání hlasové"
+" zprávy\" nebo \"Nahrávání video zprávy\" spolu s uplynulým časem namísto "
+"\"Tn voice message\"."
 
 msgid "Microphone on"
 msgstr "Mikrofon zapnut"
@@ -973,23 +987,45 @@ msgstr "Tlačítko mikrofonu nenalezeno"
 msgid "Camera button not found"
 msgstr "Tlačítko kamery nenalezeno"
 
-msgid "This release restores compatibility with Unigram 12.7, where several shortcuts and announcements had stopped working."
-msgstr "Tato verze obnovuje kompatibilitu s Unigramem 12.7, kde přestalo fungovat několik klávesových zkratek a oznámení."
+msgid ""
+"This release restores compatibility with Unigram 12.7, where several "
+"shortcuts and announcements had stopped working."
+msgstr ""
+"Tato verze obnovuje kompatibilitu s Unigramem 12.7, kde přestalo fungovat "
+"několik klávesových zkratek a oznámení."
 
-msgid "Poll messages again announce the question and answer options, and the forum topic list again announces the message preview."
-msgstr "Zprávy s anketou opět oznamují otázku a možnosti odpovědi a seznam témat fóra opět oznamuje náhled zprávy."
+msgid ""
+"Poll messages again announce the question and answer options, and the forum "
+"topic list again announces the message preview."
+msgstr ""
+"Zprávy s anketou opět oznamují otázku a možnosti odpovědi a seznam témat "
+"fóra opět oznamuje náhled zprávy."
 
-msgid "During a one-to-one call, the mute microphone (ALT+A), enable or disable camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again moves to the latest message."
-msgstr "Během individuálního hovoru opět fungují zkratky pro ztlumení mikrofonu (ALT+A), zapnutí nebo vypnutí kamery (ALT+V) a ukončení hovoru (ALT+N) a ALT+End se opět přesune na nejnovější zprávu."
+msgid ""
+"During a one-to-one call, the mute microphone (ALT+A), enable or disable "
+"camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again "
+"moves to the latest message."
+msgstr ""
+"Během individuálního hovoru opět fungují zkratky pro ztlumení mikrofonu "
+"(ALT+A), zapnutí nebo vypnutí kamery (ALT+V) a ukončení hovoru (ALT+N) a "
+"ALT+End se opět přesune na nejnovější zprávu."
 
 msgid "Rich message"
 msgstr "Formátovaná zpráva"
 
-msgid "Added support for rich messages. Rich messages are now announced when focused and can be opened with Alt+C in a browseable window."
-msgstr "Byla přidána podpora formátovaných zpráv. Tyto zprávy jsou nyní při zaměření oznámeny a lze je otevřít pomocí Alt+C v okně pro procházení."
+msgid ""
+"Added support for rich messages. Rich messages are now announced when "
+"focused and can be opened with Alt+C in a browseable window."
+msgstr ""
+"Byla přidána podpora formátovaných zpráv. Tyto zprávy jsou nyní při zaměření"
+" oznámeny a lze je otevřít pomocí Alt+C v okně pro procházení."
 
-msgid "Links and mixed content in rich messages are preserved, and links can be activated from the browseable window."
-msgstr "Odkazy a smíšený obsah ve formátovaných zprávách jsou zachovány a odkazy lze aktivovat z okna pro procházení."
+msgid ""
+"Links and mixed content in rich messages are preserved, and links can be "
+"activated from the browseable window."
+msgstr ""
+"Odkazy a smíšený obsah ve formátovaných zprávách jsou zachovány a odkazy lze"
+" aktivovat z okna pro procházení."
 
 msgid "Automatically move focus to the chat list when Unigram starts"
 msgstr "Automaticky přesunout fokus do seznamu chatů při spuštění Unigramu"
@@ -1009,20 +1045,33 @@ msgstr "Přejít na další nebo předchozí chat s nepřečtenými zmínkami"
 msgid "No more chats with unread mentions in this direction"
 msgstr "V tomto směru již nejsou žádné chaty s nepřečtenými zmínkami"
 
-msgid "- Fixed file-transfer progress tracking so it stops at 100% and no longer creates a new thread on every polling cycle."
-msgstr "- Opraveno sledování průběhu přenosu souborů, aby se zastavilo na 100 % a při každém cyklu kontroly již nevytvářelo nové vlákno."
+msgid ""
+"- Fixed file-transfer progress tracking so it stops at 100% and no longer "
+"creates a new thread on every polling cycle."
+msgstr ""
+"- Opraveno sledování průběhu přenosu souborů, aby se zastavilo na 100 % a "
+"při každém cyklu kontroly již nevytvářelo nové vlákno."
 
 msgid "- When Unigram opens, focus now moves automatically to the chat list."
 msgstr "- Po otevření Unigramu se fokus automaticky přesune do seznamu chatů."
 
 msgid "- Added Ctrl+Alt+Up/Down to move through chats with unread mentions."
-msgstr "- Přidáno Ctrl+Alt+Up/Down pro pohyb mezi chaty s nepřečtenými zmínkami."
+msgstr ""
+"- Přidáno Ctrl+Alt+Up/Down pro pohyb mezi chaty s nepřečtenými zmínkami."
 
-msgid "Fixed automatic updates: releases are now retrieved securely from GitHub and the downloaded add-on is validated before installation."
-msgstr "Automatické aktualizace byly opraveny: vydání jsou nyní bezpečně získávána z GitHubu a stažený doplněk je před instalací ověřen."
+msgid ""
+"Fixed automatic updates: releases are now retrieved securely from GitHub and"
+" the downloaded add-on is validated before installation."
+msgstr ""
+"Automatické aktualizace byly opraveny: vydání jsou nyní bezpečně získávána z"
+" GitHubu a stažený doplněk je před instalací ověřen."
 
-msgid "Toggle whether message headers are announced before or after the message content"
-msgstr "Přepnout, zda se mají záhlaví zpráv oznamovat před obsahem zprávy, nebo po něm"
+msgid ""
+"Toggle whether message headers are announced before or after the message "
+"content"
+msgstr ""
+"Přepnout, zda se mají záhlaví zpráv oznamovat před obsahem zprávy, nebo po "
+"něm"
 
 msgid "Message headers will be announced after the message content"
 msgstr "Záhlaví zpráv budou oznamována po obsahu zprávy"
@@ -1057,11 +1106,17 @@ msgstr ""
 "- Režim webového zobrazení a jeho nastavení byly odstraněny; Alt+C nyní vždy otevře text zprávy v původním vyskakovacím okně wx.\n"
 "- Aktualizovány všechny překlady a příručky pro verzi 5.6.5."
 
-msgid "Open Unigram and UnigramPlus version information in a read-only window"
-msgstr "Otevřít informace o verzích Unigramu a UnigramPlus v okně jen pro čtení"
+msgid ""
+"Open Unigram and Unigram Ultra version information in a read-only window"
+msgstr ""
+"Otevřít informace o verzích Unigramu a Unigram Ultra v okně jen pro čtení"
 
-msgid "Unigram version: {unigramVersion}.\nUnigramPlus version: {addonVersion}."
-msgstr "Verze aplikace Unigram: {unigramVersion}.\nVerze doplňku UnigramPlus: {addonVersion}."
+msgid ""
+"Unigram version: {unigramVersion}.\n"
+"Unigram Ultra version: {addonVersion}."
+msgstr ""
+"Verze aplikace Unigram: {unigramVersion}.\n"
+"Verze doplňku Unigram Ultra: {addonVersion}."
 
 msgid ""
 "- Added NVDA+Shift+V to announce the installed Unigram and UnigramPlus versions.\n"
@@ -1081,11 +1136,79 @@ msgstr ""
 "- Přidáno nastavení chování Alt+[, které oznamuje záhlaví zpráv po jejich obsahu; ve výchozím nastavení je vypnuté.\n"
 "- Přidáno volitelné zvukové upozornění při dosažení konce chatu."
 
-msgid "- Restored folder-switch announcements with a nonzero unread count while retaining the file-transfer progress tracker safeguards."
-msgstr "Obnoveno oznamování přepínání složek s nenulovým počtem nepřečtených zpráv při zachování ochranných opatření sledování průběhu přenosu souborů."
+msgid ""
+"- Restored folder-switch announcements with a nonzero unread count while "
+"retaining the file-transfer progress tracker safeguards."
+msgstr ""
+"Obnoveno oznamování přepínání složek s nenulovým počtem nepřečtených zpráv "
+"při zachování ochranných opatření sledování průběhu přenosu souborů."
 
-msgid "- Updated the shortcut lists from the current Unigram source and identified built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
-msgstr "Aktualizovány seznamy klávesových zkratek podle aktuálního zdrojového kódu Unigramu a označeny vestavěné zkratky, které dosud nejsou uvedeny v oficiálním souboru Shortcuts.md Unigramu."
+msgid ""
+"- Updated the shortcut lists from the current Unigram source and identified "
+"built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
+msgstr ""
+"Aktualizovány seznamy klávesových zkratek podle aktuálního zdrojového kódu "
+"Unigramu a označeny vestavěné zkratky, které dosud nejsou uvedeny v "
+"oficiálním souboru Shortcuts.md Unigramu."
+
+msgid "Unigram Ultra"
+msgstr "Unigram Ultra"
+
+msgid "Unable to open Unigram Ultra sounds folder"
+msgstr "Unable to open Unigram Ultra sounds folder"
+
+msgid "Open Unigram Ultra sounds folder"
+msgstr "Open Unigram Ultra sounds folder"
+
+msgid "Show a list of all Unigram Ultra shortcuts"
+msgstr "Show a list of all Unigram Ultra shortcuts"
+
+msgid ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+msgstr ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+
+msgid ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
+msgstr ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
+
+#~ msgid "Selected"
+#~ msgstr "Vybráno"
+
+#~ msgid "Announce all progress bars except voice message playback progress bar"
+#~ msgstr ""
+#~ "Oznamovat všechny indikátory průběhu kromě indikátoru průběhu přehrávané "
+#~ "hlasové zprávy"
+
+#~ msgid "Copy the message if it contains text"
+#~ msgstr "Zkopírovat zprávu, obsahuje-li text"
+
+#~ msgid "Contains reaction"
+#~ msgstr "Obsahuje reakci"
+
+#~ msgid "The broadcast window is not found"
+#~ msgstr "Okno vysílání nelze najít"
 
 #~ msgid ""
 #~ "- Ctrl+Shift+R is a new shortcut that moves the focus to the record button and switches it between voice and video messages.\n"

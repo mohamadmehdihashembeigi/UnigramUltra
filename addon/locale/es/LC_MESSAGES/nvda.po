@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 6.0.1beta1\n"
+"Project-Id-Version: Unigram Ultra 1.0.0\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2023-12-14 22:48+0200\n"
 "PO-Revision-Date: 2023-12-15 03:31-0500\n"
@@ -80,7 +80,8 @@ msgstr ""
 "- Actualizada la traducción al vietnamita."
 
 msgid "- NVDA+Alt+V displays the UnigramPlus version on a new line."
-msgstr "- NVDA+Alt+V ahora muestra la versión de UnigramPlus en una nueva línea."
+msgstr ""
+"- NVDA+Alt+V ahora muestra la versión de UnigramPlus en una nueva línea."
 
 #: addon\appModules\cnf.py:12
 msgid "Arabic"
@@ -683,8 +684,8 @@ msgid "Automatic reading of new messages is disabled"
 msgstr "Lectura automática de nuevos mensajes desactivada"
 
 #: addon\appModules\unigram.py:1425
-msgid "Show a list of all UnigramPlus shortcuts"
-msgstr "Mostrar una lista de todos los atajos de UnigramPlus"
+msgid "Show a list of all Unigram Ultra shortcuts"
+msgstr "Mostrar una lista de todos los atajos de Unigram Ultra"
 
 #: addon\appModules\unigram.py:1439
 msgid "List of shortcuts"
@@ -720,16 +721,16 @@ msgstr "No hay actualizaciones disponible"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:29
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:54
-msgid "UnigramPlus update"
-msgstr "Actualización de UnigramPlus"
+msgid "Unigram Ultra update"
+msgstr "Actualización de Unigram Ultra"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:55
 msgid ""
-"A new version of the add-on is available. Do you want to update UnigramPlus "
-"to version %version?"
+"A new version of the add-on is available. Do you want to update Unigram "
+"Ultra to version %version?"
 msgstr ""
 "Hay una nueva versión del complemento disponible. ¿Quieres actualizar "
-"UnigramPlus a la versión %version?"
+"Unigram Ultra a la versión %version?"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:65
 msgid "Yes, update"
@@ -752,8 +753,8 @@ msgid "No update information"
 msgstr "No hay información de actualización"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:133
-msgid "Open UnigramPlus settings window"
-msgstr "Abrir la ventana de configuración de UnigramPlus"
+msgid "Open Unigram Ultra settings window"
+msgstr "Abrir la ventana de configuración de Unigram Ultra"
 
 #. Call answer
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:138
@@ -950,8 +951,8 @@ msgstr ""
 
 #. Checking for Updates on NVDA Startup
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:252
-msgid "Check for UnigramPlus updates on NVDA startup"
-msgstr "Comprobar actualizaciones de UnigramPlus al iniciar NVDA"
+msgid "Check for Unigram Ultra updates on NVDA startup"
+msgstr "Comprobar actualizaciones de Unigram Ultra al iniciar NVDA"
 
 #. Button to check for updates
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:255
@@ -963,8 +964,8 @@ msgstr "Comprobar &Actualizaciones"
 #. to be shown on installation and add-on information found in Add-ons
 #. Manager.
 #: buildVars.py:23
-msgid "UnigramPlus"
-msgstr "UnigramPlus"
+msgid "Unigram Ultra"
+msgstr "Unigram Ultra"
 
 #. Add-on description
 #. Translators: Long description to be shown for this add-on on add-on
@@ -1002,7 +1003,8 @@ msgstr "%d por ciento"
 
 #: addon/GlobalPlugins/UnigramPlus/__init__.py:250
 msgid "File transfer progress announcement interval (percent):"
-msgstr "Intervalo de anuncio del progreso de transferencia de archivos (porcentaje):"
+msgstr ""
+"Intervalo de anuncio del progreso de transferencia de archivos (porcentaje):"
 
 #: addon\appModules\unigram.py:1767
 msgid "Recording a voice message, elapsed time"
@@ -1032,9 +1034,14 @@ msgstr "Grabando un mensaje de voz"
 msgid "Recording a video message"
 msgstr "Grabando un mensaje de video"
 
-msgid "When recording a voice or video message, NVDA now announces \"Recording a voice message\" or \"Recording a video message\" along with the elapsed time, instead of \"Tn voice message\"."
-msgstr "Al grabar un mensaje de voz o de video, NVDA ahora anuncia \"Grabando un mensaje de voz\" o \"Grabando un mensaje de video\" junto con el tiempo transcurrido, en lugar de \"Tn voice message\"."
-
+msgid ""
+"When recording a voice or video message, NVDA now announces \"Recording a "
+"voice message\" or \"Recording a video message\" along with the elapsed "
+"time, instead of \"Tn voice message\"."
+msgstr ""
+"Al grabar un mensaje de voz o de video, NVDA ahora anuncia \"Grabando un "
+"mensaje de voz\" o \"Grabando un mensaje de video\" junto con el tiempo "
+"transcurrido, en lugar de \"Tn voice message\"."
 
 msgid "Microphone on"
 msgstr "Micrófono activado"
@@ -1048,23 +1055,46 @@ msgstr "No se encontró el botón de micrófono"
 msgid "Camera button not found"
 msgstr "No se encontró el botón de cámara"
 
-msgid "This release restores compatibility with Unigram 12.7, where several shortcuts and announcements had stopped working."
-msgstr "Esta versión restaura la compatibilidad con Unigram 12.7, donde varios atajos y anuncios habían dejado de funcionar."
+msgid ""
+"This release restores compatibility with Unigram 12.7, where several "
+"shortcuts and announcements had stopped working."
+msgstr ""
+"Esta versión restaura la compatibilidad con Unigram 12.7, donde varios "
+"atajos y anuncios habían dejado de funcionar."
 
-msgid "Poll messages again announce the question and answer options, and the forum topic list again announces the message preview."
-msgstr "Los mensajes de encuesta vuelven a anunciar la pregunta y las opciones de respuesta, y la lista de temas del foro vuelve a anunciar la vista previa del mensaje."
+msgid ""
+"Poll messages again announce the question and answer options, and the forum "
+"topic list again announces the message preview."
+msgstr ""
+"Los mensajes de encuesta vuelven a anunciar la pregunta y las opciones de "
+"respuesta, y la lista de temas del foro vuelve a anunciar la vista previa "
+"del mensaje."
 
-msgid "During a one-to-one call, the mute microphone (ALT+A), enable or disable camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again moves to the latest message."
-msgstr "Durante una llamada individual, los atajos para silenciar el micrófono (ALT+A), activar o desactivar la cámara (ALT+V) y finalizar la llamada (ALT+N) vuelven a funcionar, y ALT+End vuelve al mensaje más reciente."
+msgid ""
+"During a one-to-one call, the mute microphone (ALT+A), enable or disable "
+"camera (ALT+V) and end call (ALT+N) shortcuts work again, and ALT+End again "
+"moves to the latest message."
+msgstr ""
+"Durante una llamada individual, los atajos para silenciar el micrófono "
+"(ALT+A), activar o desactivar la cámara (ALT+V) y finalizar la llamada "
+"(ALT+N) vuelven a funcionar, y ALT+End vuelve al mensaje más reciente."
 
 msgid "Rich message"
 msgstr "Mensaje enriquecido"
 
-msgid "Added support for rich messages. Rich messages are now announced when focused and can be opened with Alt+C in a browseable window."
-msgstr "Se añadió compatibilidad con mensajes enriquecidos. Ahora se anuncian al recibir el foco y pueden abrirse con Alt+C en una ventana navegable."
+msgid ""
+"Added support for rich messages. Rich messages are now announced when "
+"focused and can be opened with Alt+C in a browseable window."
+msgstr ""
+"Se añadió compatibilidad con mensajes enriquecidos. Ahora se anuncian al "
+"recibir el foco y pueden abrirse con Alt+C en una ventana navegable."
 
-msgid "Links and mixed content in rich messages are preserved, and links can be activated from the browseable window."
-msgstr "Se conservan los enlaces y el contenido mixto de los mensajes enriquecidos, y los enlaces pueden activarse desde la ventana navegable."
+msgid ""
+"Links and mixed content in rich messages are preserved, and links can be "
+"activated from the browseable window."
+msgstr ""
+"Se conservan los enlaces y el contenido mixto de los mensajes enriquecidos, "
+"y los enlaces pueden activarse desde la ventana navegable."
 
 msgid "Automatically move focus to the chat list when Unigram starts"
 msgstr "Mover automáticamente el foco a la lista de chats al iniciar Unigram"
@@ -1084,26 +1114,47 @@ msgstr "Ir al chat siguiente o anterior con menciones sin leer"
 msgid "No more chats with unread mentions in this direction"
 msgstr "No hay más chats con menciones sin leer en esta dirección"
 
-msgid "- Fixed file-transfer progress tracking so it stops at 100% and no longer creates a new thread on every polling cycle."
-msgstr "- Se corrigió el seguimiento del progreso de transferencia de archivos para que se detenga al 100% y deje de crear un hilo nuevo en cada ciclo de sondeo."
+msgid ""
+"- Fixed file-transfer progress tracking so it stops at 100% and no longer "
+"creates a new thread on every polling cycle."
+msgstr ""
+"- Se corrigió el seguimiento del progreso de transferencia de archivos para "
+"que se detenga al 100% y deje de crear un hilo nuevo en cada ciclo de "
+"sondeo."
 
 msgid "- When Unigram opens, focus now moves automatically to the chat list."
-msgstr "- Al abrir Unigram, el foco ahora se mueve automáticamente a la lista de chats."
+msgstr ""
+"- Al abrir Unigram, el foco ahora se mueve automáticamente a la lista de "
+"chats."
 
 msgid "- Added Ctrl+Alt+Up/Down to move through chats with unread mentions."
-msgstr "- Se añadió Ctrl+Alt+Up/Down para recorrer los chats con menciones sin leer."
+msgstr ""
+"- Se añadió Ctrl+Alt+Up/Down para recorrer los chats con menciones sin leer."
 
-msgid "Fixed automatic updates: releases are now retrieved securely from GitHub and the downloaded add-on is validated before installation."
-msgstr "Se corrigieron las actualizaciones automáticas: ahora las versiones se obtienen de forma segura desde GitHub y el complemento descargado se valida antes de instalarlo."
+msgid ""
+"Fixed automatic updates: releases are now retrieved securely from GitHub and"
+" the downloaded add-on is validated before installation."
+msgstr ""
+"Se corrigieron las actualizaciones automáticas: ahora las versiones se "
+"obtienen de forma segura desde GitHub y el complemento descargado se valida "
+"antes de instalarlo."
 
-msgid "Toggle whether message headers are announced before or after the message content"
-msgstr "Alternar si los encabezados de los mensajes se anuncian antes o después del contenido del mensaje"
+msgid ""
+"Toggle whether message headers are announced before or after the message "
+"content"
+msgstr ""
+"Alternar si los encabezados de los mensajes se anuncian antes o después del "
+"contenido del mensaje"
 
 msgid "Message headers will be announced after the message content"
-msgstr "Los encabezados de los mensajes se anunciarán después del contenido del mensaje"
+msgstr ""
+"Los encabezados de los mensajes se anunciarán después del contenido del "
+"mensaje"
 
 msgid "Message headers will be announced before the message content"
-msgstr "Los encabezados de los mensajes se anunciarán antes del contenido del mensaje"
+msgstr ""
+"Los encabezados de los mensajes se anunciarán antes del contenido del "
+"mensaje"
 
 msgid "No search results"
 msgstr "No hay resultados de búsqueda"
@@ -1118,7 +1169,8 @@ msgstr ""
 "- Se añadió Alt+[ para anunciar los encabezados de los mensajes después del contenido, de modo que los nombres de archivo puedan anunciarse antes que los nombres de los remitentes en las secciones multimedia del perfil."
 
 msgid "Announce message headers after the message content"
-msgstr "Anunciar los encabezados de los mensajes después del contenido del mensaje"
+msgstr ""
+"Anunciar los encabezados de los mensajes después del contenido del mensaje"
 
 msgid "Play a sound when reaching the end of a chat"
 msgstr "Reproducir un sonido al llegar al final de un chat"
@@ -1132,11 +1184,18 @@ msgstr ""
 "- Se eliminó el modo de vista web y su opción; Alt+C ahora siempre abre el texto del mensaje en la ventana emergente wx original.\n"
 "- Se actualizaron todas las traducciones y los manuales para la versión 5.6.5."
 
-msgid "Open Unigram and UnigramPlus version information in a read-only window"
-msgstr "Abrir la información de versión de Unigram y UnigramPlus en una ventana de solo lectura"
+msgid ""
+"Open Unigram and Unigram Ultra version information in a read-only window"
+msgstr ""
+"Abrir la información de versión de Unigram y Unigram Ultra en una ventana de"
+" solo lectura"
 
-msgid "Unigram version: {unigramVersion}.\nUnigramPlus version: {addonVersion}."
-msgstr "Versión de Unigram: {unigramVersion}.\nVersión de UnigramPlus: {addonVersion}."
+msgid ""
+"Unigram version: {unigramVersion}.\n"
+"Unigram Ultra version: {addonVersion}."
+msgstr ""
+"Versión de Unigram: {unigramVersion}.\n"
+"Versión de Unigram Ultra: {addonVersion}."
 
 msgid ""
 "- Added NVDA+Shift+V to announce the installed Unigram and UnigramPlus versions.\n"
@@ -1156,36 +1215,59 @@ msgstr ""
 "- Se añadió un ajuste para el comportamiento de Alt+[ que anuncia los encabezados de los mensajes después de su contenido; está desactivado de forma predeterminada.\n"
 "- Se añadió una notificación sonora opcional al llegar al final de un chat."
 
-msgid "- Restored folder-switch announcements with a nonzero unread count while retaining the file-transfer progress tracker safeguards."
-msgstr "Se restauraron los anuncios al cambiar de carpeta con un recuento de mensajes sin leer distinto de cero, conservando las salvaguardas del seguimiento del progreso de transferencia de archivos."
+msgid ""
+"- Restored folder-switch announcements with a nonzero unread count while "
+"retaining the file-transfer progress tracker safeguards."
+msgstr ""
+"Se restauraron los anuncios al cambiar de carpeta con un recuento de "
+"mensajes sin leer distinto de cero, conservando las salvaguardas del "
+"seguimiento del progreso de transferencia de archivos."
 
-msgid "- Updated the shortcut lists from the current Unigram source and identified built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
-msgstr "Se actualizaron las listas de atajos a partir del código fuente actual de Unigram y se identificaron los atajos integrados que aún no aparecen en el archivo Shortcuts.md oficial de Unigram."
+msgid ""
+"- Updated the shortcut lists from the current Unigram source and identified "
+"built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
+msgstr ""
+"Se actualizaron las listas de atajos a partir del código fuente actual de "
+"Unigram y se identificaron los atajos integrados que aún no aparecen en el "
+"archivo Shortcuts.md oficial de Unigram."
 
-#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field. %s is the open chat's
+#. name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1057
 #, python-format
 msgid "Message to %s"
 msgstr "Mensaje para %s"
 
-#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#. Translators: the name of the message edit field while replying to a
+#. message. %s is the open chat's name, or the topic's name in a forum topic.
 #: addon\appModules\unigram.py:1053
 #, python-format
 msgid "Reply to %s"
 msgstr "Responder a %s"
 
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:395
-msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
-msgstr "Anunciar en el campo de edición de mensajes el chat o el tema al que se enviará el mensaje. Si se desmarca, se usa el comportamiento de la versión 5.4 y el campo se anuncia sin esa información"
+msgid ""
+"Announce the chat or topic a message will be sent to in the message edit "
+"field. When unchecked, version 5.4 behavior is used and the field is "
+"announced without it"
+msgstr ""
+"Anunciar en el campo de edición de mensajes el chat o el tema al que se "
+"enviará el mensaje. Si se desmarca, se usa el comportamiento de la versión "
+"5.4 y el campo se anuncia sin esa información"
 
 msgid "Announce on chat list:"
 msgstr "Anunciar en la lista de chats:"
 
-msgid "Announce the roles such as \"Administrator\" and \"Owner\" on messages in communities"
-msgstr "Anunciar las frases \"administrador\" y \"propietario\" en los mensajes de comunidades"
+msgid ""
+"Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
+"communities"
+msgstr ""
+"Anunciar las frases \"administrador\" y \"propietario\" en los mensajes de "
+"comunidades"
 
 msgid "Announcement of message time and reactions is disabled."
-msgstr "El anuncio de la hora del mensaje y de las reacciones está desactivado."
+msgstr ""
+"El anuncio de la hora del mensaje y de las reacciones está desactivado."
 
 msgid "Announcement of message time and reactions is enabled."
 msgstr "El anuncio de la hora del mensaje y de las reacciones está activado."
@@ -1220,8 +1302,13 @@ msgstr "Chat fijado"
 msgid "Premium account"
 msgstr "Cuenta Premium"
 
-msgid "Press \"Decline call\" button if there is an incoming call, \"End call\" button if a call is in progress or leave voice chat if it is active."
-msgstr "Presionar el botón \"rechazar llamada\" si hay una llamada entrante, el botón \"finalizar llamada\" si hay una llamada en curso o salir del chat de voz si éste se encuentra activo."
+msgid ""
+"Press \"Decline call\" button if there is an incoming call, \"End call\" "
+"button if a call is in progress or leave voice chat if it is active."
+msgstr ""
+"Presionar el botón \"rechazar llamada\" si hay una llamada entrante, el "
+"botón \"finalizar llamada\" si hay una llamada en curso o salir del chat de "
+"voz si éste se encuentra activo."
 
 msgid "Repeat"
 msgstr "Repetir"
@@ -1238,14 +1325,22 @@ msgstr "Cuenta verificada"
 msgid "online"
 msgstr "en línea"
 
-msgid "The new version of UnigramPlus is not compatible with this version of NVDA. Please update NVDA first."
-msgstr "La nueva versión de UnigramPlus no es compatible con esta versión de NVDA. Actualiza NVDA primero."
+msgid ""
+"The new version of Unigram Ultra is not compatible with this version of "
+"NVDA. Please update NVDA first."
+msgstr ""
+"La nueva versión de Unigram Ultra no es compatible con esta versión de NVDA."
+" Actualiza NVDA primero."
 
 msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
-msgstr "Presiona el botón \"Más opciones\" en un chat abierto, un chat de voz o una ventana de llamada"
+msgstr ""
+"Presiona el botón \"Más opciones\" en un chat abierto, un chat de voz o una "
+"ventana de llamada"
 
 msgid "Set voice message recording notification method as:"
-msgstr "Establecer el método de notificación de la grabación de mensajes de voz como:"
+msgstr ""
+"Establecer el método de notificación de la grabación de mensajes de voz "
+"como:"
 
 msgid "Copy messages with formatting preserved"
 msgstr "Copiar mensajes conservando el formato"
@@ -1253,8 +1348,14 @@ msgstr "Copiar mensajes conservando el formato"
 msgid "Message copied"
 msgstr "Mensaje copiado"
 
-msgid "Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information."
-msgstr "Anuncia la hora en que se envió o recibió un mensaje, así como la lista de reacciones. Al pulsarlo dos veces se activa o desactiva el anuncio de esta información."
+msgid ""
+"Announces the time a message was sent or received, as well as a list of "
+"reactions. Double-clicking toggles the announcement mode for this "
+"information."
+msgstr ""
+"Anuncia la hora en que se envió o recibió un mensaje, así como la lista de "
+"reacciones. Al pulsarlo dos veces se activa o desactiva el anuncio de esta "
+"información."
 
 msgid "Move focus to the list of messages"
 msgstr "Mueve el foco a la lista de mensajes"
@@ -1279,6 +1380,42 @@ msgstr ""
 "- En Telegram Desktop se usa el complemento Telegram Desktop cuando está instalado; si no, Alt+1, Alt+2 y Alt+D llevan a los chats, a los mensajes y al campo del mensaje.\n"
 "- El número de no leídos de una carpeta de chats se anuncia siempre y los botones de llamada anuncian su propio estado, por lo que desaparecen los dos ajustes que había para ellos. Alt+2 ya no pulsa primero el botón Ir al final de Unigram, y en Unigram 13.0 a 13.2 Espacio ya no reproduce los mensajes de voz, que Unigram 13.3 reproduce por sí mismo.\n"
 "- Traducciones actualizadas."
+
+msgid "Unable to open Unigram Ultra sounds folder"
+msgstr "Unable to open Unigram Ultra sounds folder"
+
+msgid "Open Unigram Ultra sounds folder"
+msgstr "Open Unigram Ultra sounds folder"
+
+msgid ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+msgstr ""
+"Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), "
+"providing fast navigation shortcuts, reliable voice/media controls, improved"
+" Persian and multilingual support, and fixes for Unigram 13.x. Maintained by"
+" Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by "
+"Kostya Gladkiy and contributors."
+
+msgid ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
+msgstr ""
+"- Initial release of Unigram Ultra 1.0.0 by Mohamad Mehdi Hashembeigi (@avanet_team), built on UnigramPlus 6.0.0 and community improvements under GPL 2.\n"
+"- Fixed crashes when reviewing recent messages (NVDA+Ctrl+1..0), receiving live-chat updates, or encountering incomplete UIA elements without a message overlay.\n"
+"- Restored Space key media playback and downloads (including voice messages, albums, and file transfers) in Unigram 13.0–13.2 while preserving native Space handling in Unigram 13.3+.\n"
+"- Added Unigram 13.3+ CallTitleBarIndicator support for Shift+Alt+C and Alt+T alongside legacy call headers.\n"
+"- Completed Persian (fa) support for typing indicators, admin/owner role labels, More Options button detection, and polished documentation.\n"
+"- Automatically replaces conflicting UnigramPlus installations on install and migrates existing UnigramPlus.ini preferences to UnigramUltra.ini.\n"
+"- Fixed duplicate settings panel registration on add-on reload, cleaned up duplicate rewind gesture entries, and verified full compatibility with NVDA 2026.3.1."
 
 #~ msgid ""
 #~ "- Ctrl+Shift+R is a new shortcut that moves the focus to the record button and switches it between voice and video messages.\n"

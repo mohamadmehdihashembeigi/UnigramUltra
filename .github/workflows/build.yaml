@@ -1,9 +1,9 @@
 name: "build Add-on"
 on:
   push:
-    branches: [main, master, '6.0.1']
+    branches: [main, master]
   pull_request:
-    branches: [main, master, '6.0.1']
+    branches: [main, master]
   release:
     types: [published]
   workflow_dispatch:
@@ -18,9 +18,12 @@ jobs:
           enable-cache: true
       - name: Install dependencies
         run: |
-          sudo apt-get update  -y
+          sudo apt-get update -y
           sudo apt-get install -y gettext
           uv sync
+      - name: Run tests
+        run: |
+          uv run --with pytest pytest -q
       - name: building addon
         run: |
           uv run scons

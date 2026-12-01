@@ -15,7 +15,7 @@ UNIGRAM = ROOT / "addon" / "appModules" / "unigram.py"
 CNF = ROOT / "addon" / "appModules" / "cnf.py"
 DATA = ROOT / "addon" / "appModules" / "data.py"
 TELEGRAM = ROOT / "addon" / "appModules" / "telegram.py"
-GLOBAL_PLUGIN = ROOT / "addon" / "GlobalPlugins" / "UnigramPlus" / "__init__.py"
+GLOBAL_PLUGIN = ROOT / "addon" / "GlobalPlugins" / "UnigramUltra" / "__init__.py"
 
 
 def _module(path):
@@ -170,7 +170,7 @@ def test_a_beta_comes_between_the_releases_around_it():
 
 def test_this_fork_updates_from_its_own_releases():
 	source = GLOBAL_PLUGIN.read_text(encoding="utf-8-sig")
-	assert 'UPDATE_REPO = "keyang556/UnigramPlus"' in source
+	assert 'UPDATE_REPO = "mohamadmehdihashembeigi/UnigramUltra"' in source
 	# NVDA before 2023.1 has no utils.security (5.8.1).
 	assert "from utils.security import" not in source
 	assert 'getattr(gui.mainFrame, "popupSettingsDialog", None) or gui.mainFrame._popupSettingsDialog' in source
@@ -265,7 +265,7 @@ def test_cancel_undoes_the_chat_list_announcement_choices():
 	"""6.0.0 saved each check right away, so Cancel kept it; now OK saves them with the rest."""
 	panel = next(
 		node for node in _module(GLOBAL_PLUGIN).body
-		if isinstance(node, ast.ClassDef) and node.name == "UnigramPlusSettings"
+		if isinstance(node, ast.ClassDef) and node.name == "UnigramUltraSettings"
 	)
 	methods = {node.name: ast.unparse(node) for node in panel.body if isinstance(node, ast.FunctionDef)}
 	assert "conf.set" not in methods["onChatListAnnouncementsChange"]

@@ -17,7 +17,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).parents[1]
 SOURCE_PATH = ROOT / "addon" / "appModules" / "unigram.py"
 CONFIG = ROOT / "addon" / "appModules" / "cnf.py"
-SETTINGS_PANEL = ROOT / "addon" / "GlobalPlugins" / "UnigramPlus" / "__init__.py"
+SETTINGS_PANEL = ROOT / "addon" / "GlobalPlugins" / "UnigramUltra" / "__init__.py"
 LOCK = ""
 
 

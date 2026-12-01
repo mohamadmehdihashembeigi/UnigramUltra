@@ -193,7 +193,7 @@ def test_header_toggle_binds_latin_and_russian_keyboard_layouts():
 def test_header_order_setting_is_exposed_and_defaults_to_headers_first():
 	config_source = (ROOT / "addon" / "appModules" / "cnf.py").read_text(encoding="utf-8")
 	settings_source = (
-		ROOT / "addon" / "GlobalPlugins" / "UnigramPlus" / "__init__.py"
+		ROOT / "addon" / "GlobalPlugins" / "UnigramUltra" / "__init__.py"
 	).read_text(encoding="utf-8-sig")
 
 	assert '"messageHeaderAtTheEnd = boolean(default=False)"' in config_source

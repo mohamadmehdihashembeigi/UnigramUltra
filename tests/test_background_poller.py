@@ -41,7 +41,7 @@ def test_poller_repeats_a_job_without_a_thread_per_sample():
 
 	assert done.wait(5)
 	assert len(fired) == 3
-	workers = [thread for thread in threading.enumerate() if thread.name == "UnigramPlusPoller"]
+	workers = [thread for thread in threading.enumerate() if thread.name == "UnigramUltraPoller"]
 	assert len(workers) <= 1
 
 

@@ -2767,7 +2767,7 @@ class AppModule(appModuleHandler.AppModule):
         """Return True when the window currently shows an open chat or subpage in narrow single-column view."""
         try:
             items = self.getElements() if elements is None else elements
-            return any(getattr(item, "UIAAutomationId", "") in ("Messages", "Profile", "Back") for item in items)
+            return any(getattr(item, "UIAAutomationId", "") in ("Messages", "Profile", "Back", "BackButton") for item in items)
         except Exception:
             return False
 
@@ -3443,7 +3443,7 @@ class AppModule(appModuleHandler.AppModule):
         if targetButton:
             targetButton.doAction()
             return
-        if any(getattr(item, "UIAAutomationId", "") in ("Messages", "Profile", "Back") for item in elements):
+        if any(getattr(item, "UIAAutomationId", "") in ("Messages", "Profile", "Back", "BackButton") for item in elements):
             # Narrow single-column window: exit the open chat so the navigation menu button is visible
             send_key_without_held_modifiers("escape", press_back=False)
             core.callLater(150, self._retry_show_menu, 2)

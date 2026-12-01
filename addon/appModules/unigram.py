@@ -95,7 +95,27 @@ _WINDOW_SURFACE_AUTOMATION_IDS = _MAIN_WINDOW_AUTOMATION_IDS | _CALL_WINDOW_AUTO
 # the same way, "1:23 / 3:45". The group is the total, which Unigram's own name
 # for the message gives too.
 _TRANSFER_PROGRESS_RE = re.compile(r"(?<![\d.])\d+(?:\.\d+)?\s*/\s*(\d+(?:\.\d+)?\s*[KMG]?B)(?![A-Za-z])")
+_LOCALIZED_TRANSFER_PROGRESS_RE = re.compile(
+    r"(?<![\d.])\d+(?:[.,]\d+)?\s*(?:[KMG]?B|بایت|کیلوبایت|مگابایت|گیگابایت)?\s*(?:/|\bof\b|از)\s*"
+    r"(\d+(?:[.,]\d+)?\s*(?:[KMG]?B|بایت|کیلوبایت|مگابایت|گیگابایت))",
+    re.IGNORECASE,
+)
 _PLAYBACK_POSITION_RE = re.compile(r"(?<![\d:])\d+(?::\d\d){1,2}\s*/\s*(\d+(?::\d\d){1,2})(?![\d:])")
+_BIDI_AND_DIGIT_TABLE = str.maketrans(
+    "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩",
+    "01234567890123456789",
+)
+_BIDI_SPACES = ("\u200e", "\u200f", "\u202a", "\u202b", "\u202c", "\u2066", "\u2067", "\u2068", "\u2069", "\u200b", "\xa0")
+
+
+def _clean_bidi_and_digits(text):
+    if not text:
+        return ""
+    cleaned = str(text)
+    for ch in _BIDI_SPACES:
+        if ch in cleaned:
+            cleaned = cleaned.replace(ch, " ")
+    return cleaned.translate(_BIDI_AND_DIGIT_TABLE).strip()
 # Since Unigram 13.0 a file, song, photo, video or GIF message's content is
 # itself a FileButton named "Button". A song can hold a "Download" FileButton
 # and a video an "Overlay" one, which carry the download while the content
@@ -622,14 +642,28 @@ def _subtitle_progress(text):
 
     Returns the progress as Unigram shows it and its total, or None. Runs of
     spaces are collapsed, since Unigram pads the done part of a KB transfer.
+    Supports both invariant English units and localized Persian digits/units.
     """
     if not text:
         return None
     text = str(text)
     match = _TRANSFER_PROGRESS_RE.search(text) or _PLAYBACK_POSITION_RE.search(text)
-    if not match:
+    if match:
+        return " ".join(match.group(0).split()), " ".join(match.group(1).split())
+    cleaned = text
+    for ch in ("\u200e", "\u200f", "\u202a", "\u202b", "\u202c", "\u2066", "\u2067", "\u2068", "\u2069", "\u200b", "\xa0"):
+        if ch in cleaned:
+            cleaned = cleaned.replace(ch, " ")
+    cleaned = cleaned.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")).strip()
+    local_match = re.search(
+        r"(?<![\d.])\d+(?:[.,]\d+)?\s*(?:[KMG]?B|بایت|کیلوبایت|مگابایت|گیگابایت)?\s*(?:/|\bof\b|از)\s*"
+        r"(\d+(?:[.,]\d+)?\s*(?:[KMG]?B|بایت|کیلوبایت|مگابایت|گیگابایت))",
+        cleaned,
+        re.IGNORECASE,
+    )
+    if not local_match:
         return None
-    return " ".join(match.group(0).split()), " ".join(match.group(1).split())
+    return " ".join(local_match.group(0).split()), " ".join(local_match.group(1).split())
 
 def _transfer_percentage(button):
     """Return how far a FileButton's transfer is, or None when none is running.
@@ -855,7 +889,7 @@ class File_transfer_progress_tracking:
     @classmethod
     def _parse_percentage(cls, val):
         if val is None: return None
-        text = str(val).strip().replace("\0", "")
+        text = str(val).strip().replace("\0", "").translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789"))
         if not text: return None
         match = re.search(r"[-+]?\d+(?:[\.,]\d+)?", text)
         if not match: return None
@@ -1105,6 +1139,158 @@ class File_transfer_progress_button:
         if File_transfer_progress_tracking.handle_progress(self, speak_first=True):
             return
         return super().event_valueChange()
+
+
+class MediaActionButton:
+    """Refines media button names (Download vs Play) and transfer values on Unigram 13.x."""
+
+    _SIZE_UNITS = ("b", "kb", "mb", "gb", "بایت", "کیلوبایت", "مگابایت", "گیگابایت")
+    _PROGRESS_SEPARATORS = ("/", " of ", " از ")
+
+    @classmethod
+    def _parse_size_bytes(cls, text):
+        try:
+            cleaned = _clean_bidi_and_digits(text).lower()
+            match = re.search(r"([\d.,]+)\s*([a-z]+|مگابایت|کیلوبایت|گیگابایت|بایت)?", cleaned)
+            if not match:
+                return None
+            val = float(match.group(1).replace(",", "."))
+            unit = match.group(2) or "b"
+            if unit in ("kb", "کیلوبایت"):
+                return val * 1024
+            if unit in ("mb", "مگابایت"):
+                return val * 1024 * 1024
+            if unit in ("gb", "گیگابایت"):
+                return val * 1024 * 1024 * 1024
+            return val
+        except Exception:
+            return None
+
+    def _find_subtitle_text(self):
+        def _is_progress_text(text):
+            if not text or len(text) > 60:
+                return False
+            has_sep = any(sep in text for sep in self._PROGRESS_SEPARATORS)
+            low = text.lower()
+            has_unit = any(unit in low for unit in self._SIZE_UNITS)
+            return has_sep and has_unit
+
+        def _inspect_node(node):
+            if not node:
+                return None
+            name = getattr(node, "name", "") or ""
+            auto_id = getattr(node, "UIAAutomationId", "") or ""
+            if (auto_id == "Subtitle" and name) or _is_progress_text(name):
+                return name
+            return None
+
+        def _walk_shallow(root):
+            if not root:
+                return None
+            found = _inspect_node(root)
+            if found:
+                return found
+            child = getattr(root, "firstChild", None)
+            while child:
+                found = _inspect_node(child)
+                if found:
+                    return found
+                sub = getattr(child, "firstChild", None)
+                while sub:
+                    found = _inspect_node(sub)
+                    if found:
+                        return found
+                    sub = getattr(sub, "next", None)
+                child = getattr(child, "next", None)
+            return None
+
+        try:
+            for candidate in (self, getattr(self, "next", None), getattr(self, "previous", None), getattr(self, "parent", None)):
+                found = _walk_shallow(candidate)
+                if found:
+                    return found
+        except Exception:
+            pass
+        return None
+
+    def _calc_real_percent(self, sub_text):
+        if not sub_text:
+            return None
+        cleaned = _clean_bidi_and_digits(sub_text)
+        for sep in self._PROGRESS_SEPARATORS:
+            if sep in cleaned:
+                parts = cleaned.split(sep)
+                if len(parts) >= 2:
+                    cur_str = parts[0].strip()
+                    tot_str = parts[1].strip()
+                    if not re.search(r"[a-zA-Z\u0600-\u06FF]", cur_str):
+                        unit_m = re.search(r"([a-zA-Z]+|مگابایت|کیلوبایت|گیگابایت|بایت)", tot_str)
+                        if unit_m:
+                            cur_str += " " + unit_m.group(1)
+                    b_cur = self._parse_size_bytes(cur_str)
+                    b_tot = self._parse_size_bytes(tot_str)
+                    if b_cur is not None and b_tot is not None and b_tot > 0:
+                        return max(0, min(100, int((b_cur / b_tot) * 100)))
+        return None
+
+    def _get_value(self):
+        name = (getattr(self, "name", "") or "").lower()
+        if any(w in name for w in ("play", "pause", "پخش", "توقف")):
+            return None
+        is_transfer = any(w in name for w in ("cancel", "لغو"))
+        if ("download" in name or "دانلود" in name) and not is_transfer:
+            return None
+        try:
+            val = super()._get_value()
+        except Exception:
+            val = getattr(self, "UIAValue", None)
+        if not is_transfer and val in ("0%", "100%"):
+            return None
+        if is_transfer and val in (None, "", "0%", "5%"):
+            try:
+                sub_text = self._find_subtitle_text()
+                real_p = self._calc_real_percent(sub_text)
+                if real_p is not None and real_p < 5:
+                    return f"{real_p}%"
+                if real_p is None and val in (None, "", "0%"):
+                    return "0%"
+            except Exception:
+                pass
+        return val
+
+    value = property(_get_value)
+
+    def _get_name(self):
+        if hasattr(self, "_override_name"):
+            return self._override_name
+        orig = super()._get_name()
+        if not orig:
+            return orig
+        if orig in ("Play", "پخش"):
+            child = getattr(self, "firstChild", None)
+            child_name = getattr(child, "name", "") if child else ""
+            if child_name == "\uea17":
+                return orig
+            if child_name == "\uea5c":
+                return "Download" if orig == "Play" else "دانلود"
+            parent = getattr(self, "parent", None)
+            if parent:
+                sibling = getattr(parent, "firstChild", None)
+                while sibling:
+                    if getattr(sibling, "UIAAutomationId", "") == "Subtitle" and getattr(sibling, "name", ""):
+                        sub_clean = sibling.name
+                        has_unit = any(unit in sub_clean.lower() for unit in self._SIZE_UNITS)
+                        has_prog = any(sep in sub_clean for sep in self._PROGRESS_SEPARATORS)
+                        if has_unit and not has_prog:
+                            return "Download" if orig == "Play" else "دانلود"
+                        break
+                    sibling = getattr(sibling, "next", None)
+        return orig
+
+    def _set_name(self, val):
+        self._override_name = val
+
+    name = property(_get_name, _set_name)
 
 
 class Audio_and_video_button:
@@ -1784,6 +1970,7 @@ class AppModule(appModuleHandler.AppModule):
     profile_panel_element = False
     isDelete = False
     isOpenProfile = False
+    is_profile_open = False
     isSkipName = 0
     isRecord = False
     execute_context_menu_option = False
@@ -2576,6 +2763,51 @@ class AppModule(appModuleHandler.AppModule):
         # bez dodatnog vraćanja fokusa ili pokretanja timera
         gesture.send()
 
+    def _has_open_chat_view(self, elements=None):
+        """Return True when the window currently shows an open chat or subpage in narrow single-column view."""
+        try:
+            items = self.getElements() if elements is None else elements
+            return any(getattr(item, "UIAAutomationId", "") in ("Messages", "Profile", "Back") for item in items)
+        except Exception:
+            return False
+
+    def _focus_chat_list_once(self):
+        obj = api.getFocusObject()
+        lastFocusChatElement = self.saved_items.get("last focused chat")
+        if lastFocusChatElement and lastFocusChatElement.location and lastFocusChatElement.location.width:
+            if obj == lastFocusChatElement: message(obj.name)
+            else: lastFocusChatElement.setFocus()
+            return True
+        try: targetList = self.getChatsListElement()
+        except Exception: targetList = None
+        if not targetList:
+            settings_list = self.get_settings_list()
+            if settings_list:
+                settings_list.setFocus()
+                return True
+            return None
+        if targetList.firstChild:
+            targetList = targetList.firstChild
+            if targetList.role == Role.BUTTON and targetList.next: targetList = targetList.next
+            if targetList.role and targetList.role == Role.LISTITEM:
+                targetList.setFocus()
+                return True
+        return False
+
+    def _retry_focus_chat_list(self, retries=2):
+        result = self._focus_chat_list_once()
+        if result is True:
+            return
+        if result is False:
+            # TRANSLATORS: Message spoken when chat list is empty
+            message(_("Chat list is empty"))
+            return
+        if retries > 0:
+            core.callLater(150, self._retry_focus_chat_list, retries - 1)
+        else:
+            # TRANSLATORS: Message spoken when chat list is not found
+            message(_("Chat list not found"))
+
     @script(
         # TRANSLATORS: Input help message for moving focus to chat list
         description=_("Move focus to chat list"),
@@ -2597,6 +2829,11 @@ class AppModule(appModuleHandler.AppModule):
                 settings_list.setFocus()
                 return True
             if not arg:
+                if self._has_open_chat_view():
+                    # Narrow single-column window: exit the open chat back to the chat list first
+                    send_key_without_held_modifiers("escape", press_back=False)
+                    core.callLater(150, self._retry_focus_chat_list, 2)
+                    return
                 # TRANSLATORS: Message spoken when chat list is not found
                 message(_("Chat list not found"))
             return
@@ -2656,34 +2893,48 @@ class AppModule(appModuleHandler.AppModule):
             return True
         return self.script_toLastMessage(gesture)
 
+    def _focus_tabs_folder_once(self):
+        obj = self.saved_items.get("tabs folder")
+        folders = getattr(self, "tabs_folder_element", None)
+        if folders and _is_on_screen(obj):
+            el = next((item for item in folders.children if State.SELECTED in item.states), None)
+            if el:
+                el.setFocus()
+                return True
+        chat_list = self.getChatsListElement()
+        obj = _relative(chat_list, "previous") if chat_list else None
+        if obj:
+            self.saved_items.save("tabs folder", obj)
+            el = next((item for item in obj.children if State.SELECTED in item.states), None)
+            if el:
+                el.setFocus()
+                return True
+        return False
+
+    def _retry_focus_tabs_folder(self, retries=2):
+        if self._focus_tabs_folder_once():
+            return
+        if retries > 0:
+            core.callLater(150, self._retry_focus_tabs_folder, retries - 1)
+        else:
+            # TRANSLATORS: Message spoken when chat folder list is not found
+            message(_("Chat folder list not found"))
+
     @script(
         # TRANSLATORS: Input help message for moving focus to chat folders list
         description=_("Move focus to list of chat folders"),
         gesture="kb:ALT+4"
     )
     def script_to_tabs_folder(self, gesture):
-        obj = self.saved_items.get("tabs folder")
-        # tabs_folder_element is set only once NVDA has created a folder tab
-        folders = getattr(self, "tabs_folder_element", None)
-        if folders and _is_on_screen(obj):
-            el = next((item for item in folders.children if State.SELECTED in item.states), None)
-            if el: el.setFocus()
-            else: 
-                # TRANSLATORS: Message spoken when chat folder list is not found
-                message(_("Chat folder list not found"))
-        else:
-            list = self.getChatsListElement()
-            obj = _relative(list, "previous") if list else None
-            if obj:
-                self.saved_items.save("tabs folder", obj)
-                el = next((item for item in obj.children if State.SELECTED in item.states), None)
-                if el: el.setFocus()
-                else: 
-                    # TRANSLATORS: Message spoken when chat folder list is not found
-                    message(_("Chat folder list not found"))
-            else: 
-                # TRANSLATORS: Message spoken when chat folder list is not found
-                message(_("Chat folder list not found"))
+        if self._focus_tabs_folder_once():
+            return
+        if self._has_open_chat_view():
+            # Narrow single-column window: exit the open chat so the chat folders become visible
+            send_key_without_held_modifiers("escape", press_back=False)
+            core.callLater(150, self._retry_focus_tabs_folder, 2)
+            return
+        # TRANSLATORS: Message spoken when chat folder list is not found
+        message(_("Chat folder list not found"))
 
 
     @staticmethod
@@ -3159,6 +3410,23 @@ class AppModule(appModuleHandler.AppModule):
             # TRANSLATORS: Message spoken when button is not found
             message(_("Button not found"))
 
+    def _retry_show_menu(self, retries=2):
+        try:
+            targetButton = next(
+                (item for item in self.getElements() if item.UIAAutomationId == "Photo" and item.role in (Role.BUTTON, Role.TOGGLEBUTTON)),
+                False,
+            )
+        except Exception:
+            targetButton = False
+        if targetButton:
+            targetButton.doAction()
+            return
+        if retries > 0:
+            core.callLater(150, self._retry_show_menu, retries - 1)
+        else:
+            # TRANSLATORS: Message spoken when navigation menu is not available
+            message(_("Navigation menu not available"))
+
     @script(
         # TRANSLATORS: Input help message for opening navigation menu
         description=_("Open navigation menu"),
@@ -3166,13 +3434,22 @@ class AppModule(appModuleHandler.AppModule):
     )
     def script_showMenu(self, gesture):
         try:
+            elements = list(self.getElements())
             # Since Unigram 13.1 the menu button is a plain button that opens a menu, before it was a toggle button
-            targetButton = next((item for item in self.getElements() if item.UIAAutomationId == "Photo" and item.role in (Role.BUTTON, Role.TOGGLEBUTTON)), False)
-        except: targetButton = False
-        if targetButton: targetButton.doAction()
-        else: 
-            # TRANSLATORS: Message spoken when navigation menu is not available
-            message(_("Navigation menu not available"))
+            targetButton = next((item for item in elements if item.UIAAutomationId == "Photo" and item.role in (Role.BUTTON, Role.TOGGLEBUTTON)), False)
+        except Exception:
+            elements = []
+            targetButton = False
+        if targetButton:
+            targetButton.doAction()
+            return
+        if any(getattr(item, "UIAAutomationId", "") in ("Messages", "Profile", "Back") for item in elements):
+            # Narrow single-column window: exit the open chat so the navigation menu button is visible
+            send_key_without_held_modifiers("escape", press_back=False)
+            core.callLater(150, self._retry_show_menu, 2)
+            return
+        # TRANSLATORS: Message spoken when navigation menu is not available
+        message(_("Navigation menu not available"))
 
     # Open Unigram settings
     @script(description=_("Open Unigram settings"), gesture="kb:shift+alt+M")
@@ -3229,7 +3506,10 @@ class AppModule(appModuleHandler.AppModule):
                 self.saved_items.save("profile name", profile)
         if _is_on_screen(profile):
             self.isOpenProfile = api.getFocusObject()
+            self.is_profile_open = True
             profile.doAction()
+            # TRANSLATORS: Message spoken when the current chat profile is opened
+            message(_("Profile opened"))
         else:
             # TRANSLATORS: Message spoken when no open chat is found
             message(_("No open chat"))
@@ -3672,6 +3952,26 @@ class AppModule(appModuleHandler.AppModule):
         if file_buttons:
             progress, total, obj.transfer_button = _file_button_progress(file_buttons)
             if not transfer and progress: transfer = (progress, total)
+        if transfer and transfer[1] is None and obj.transfer_button is not None:
+            # Video or file with percentage progress but no Subtitle text: compute "X / Y unit"
+            # from the total size in the message name (supports English and Persian digits/units).
+            size_limit = obj.index_last_part_in_message if obj.index_last_part_in_message else len(obj.name)
+            m_size = re.search(
+                r"([0-9۰-۹٠-٩.,]+)\s*(GB|MB|KB|B|گیگابایت|مگابایت|کیلوبایت|بایت)(?![A-Za-z])",
+                obj.name[:size_limit],
+                re.IGNORECASE,
+            )
+            m_pct = re.search(r"\d+", str(transfer[0]).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")))
+            if m_size and m_pct:
+                try:
+                    tot_num = float(m_size.group(1).translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")).replace(",", "."))
+                    pct_val = int(m_pct.group(0))
+                    if tot_num > 0 and 0 < pct_val < 100:
+                        dl_val = (pct_val / 100.0) * tot_num
+                        dl_disp = f"{dl_val:.1f}".rstrip("0").rstrip(".") or "0"
+                        transfer = (f"{dl_disp} / {m_size.group(0)}", m_size.group(0))
+                except (ValueError, TypeError):
+                    pass
         if transfer and transfer[0] not in (obj.name or ""):
             # The progress says the total, so Unigram's own copy goes. Done before anything
             # else changes the name, while the index of the time it was sent still marks
@@ -4048,6 +4348,7 @@ class AppModule(appModuleHandler.AppModule):
             parent_id = getattr(getattr(obj, "parent", None), "UIAAutomationId", "")
             obj_name = obj.name or ""
             if self.is_message_object(obj):
+                speech.cancelSpeech()
                 self.saved_items.save("last focus object", obj)
                 obj.name = self.action_message_focus(obj)
                 # A transfer still running in this message is announced while the focus stays (5.8.7)
@@ -4055,6 +4356,7 @@ class AppModule(appModuleHandler.AppModule):
                 if transfer_button is not None:
                     File_transfer_progress_tracking.watch(transfer_button, obj)
             elif parent_id == "ChatsList":
+                speech.cancelSpeech()
                 # Remove SELECTED and SELECTABLE states to prevent "selected" and "not selected" announcements
                 obj.states.discard(State.SELECTED)
                 obj.states.discard(State.SELECTABLE)
@@ -4064,6 +4366,7 @@ class AppModule(appModuleHandler.AppModule):
                     # TRANSLATORS: Label for selected message
                     obj.name = _("Selected")+". "+obj.name
             elif parent_id == "TopicList":
+                speech.cancelSpeech()
                 # Remove SELECTED and SELECTABLE states to prevent "selected" and "not selected" announcements
                 obj.states.discard(State.SELECTED)
                 obj.states.discard(State.SELECTABLE)
@@ -4371,7 +4674,15 @@ class AppModule(appModuleHandler.AppModule):
                 ) is not None
             ):
                 # A file's download or upload, announced as it progresses (5.5.3)
+                clsList.insert(0, MediaActionButton)
                 clsList.insert(0, File_transfer_progress_button)
+            elif (
+                isinstance(obj, UIA)
+                and obj.role in (Role.BUTTON, Role.LINK)
+                and _is_file_button(obj)
+                and _has_ancestor_with_automation_id(obj, "Messages") is True
+            ):
+                clsList.insert(0, MediaActionButton)
             elif conf.get("voicingPerformanceIndicators") in ("none", "upload_download") and obj.role == Role.PROGRESSBAR:
                 clsList.pop(0)
         except Exception as e: 
@@ -4685,7 +4996,19 @@ class AppModule(appModuleHandler.AppModule):
             # We're in comments, mark that they're being closed
             self.comments_closed = True
 
+        was_profile_open = getattr(self, "is_profile_open", False)
+        if not was_profile_open:
+            try:
+                was_profile_open = bool(self.get_profile_panel())
+            except Exception:
+                was_profile_open = False
+
         gesture.send()
+        if was_profile_open:
+            self.is_profile_open = False
+            self.profile_panel_element = False
+            # TRANSLATORS: Message spoken when an open chat profile is closed
+            message(_("Profile closed"))
         if self.is_exit_from_media:
             # Returning from the media viewer: Unigram does not put the focus back on the message
             self.is_exit_from_media = False
@@ -4698,8 +5021,6 @@ class AppModule(appModuleHandler.AppModule):
         "kb:space": "actionMediaInMessage",
         "kb:alt+downArrow": "navigateToNextChat",
         "kb:alt+upArrow": "navigateToPreviousChat",
-        "kb:alt+control+leftArrow": "rewindVoiceMessageBackAltControl",
-        "kb:alt+control+rightArrow": "rewindVoiceMessageForwardAltControl",
     }
 
     def startDeleteMessage(self, isCompleteDeletion = False, useNativeDelete = False):
@@ -4846,10 +5167,16 @@ class AppModule(appModuleHandler.AppModule):
             # TRANSLATORS: Message spoken when nothing is playing
             message(_("Nothing is playing right now"))
             return
-        # Move focus to slider; NVDA then announces the playback position
+        previous_focus = api.getFocusObject()
         slider.setFocus()
         # The user still holds Ctrl+Alt: without lifting them Unigram gets Ctrl+Alt+Arrow and ignores it
         send_key_without_held_modifiers("rightArrow" if direction == "rightArrow" else "leftArrow")
+        if previous_focus is not None and previous_focus != slider:
+            try:
+                previous_focus.setFocus()
+                speech.cancelSpeech()
+            except Exception:
+                pass
 
     @script(
         # TRANSLATORS: Input help message for fast forwarding voice messages

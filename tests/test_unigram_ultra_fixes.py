@@ -343,3 +343,207 @@ def test_duplicate_rewind_voice_message_scripts_are_removed():
 	assert "script_rewindVoiceMessageBack" in names
 	assert "script_rewindVoiceMessageForwardAltControl" not in names
 	assert "script_rewindVoiceMessageBackAltControl" not in names
+	gestures_node = next(
+		node.value for node in app_cls.body
+		if isinstance(node, ast.Assign)
+		and any(isinstance(t, ast.Name) and t.id == "__gestures" for t in node.targets)
+	)
+	gestures_map = ast.literal_eval(gestures_node)
+	assert "rewindVoiceMessageBackAltControl" not in gestures_map.values()
+	assert "rewindVoiceMessageForwardAltControl" not in gestures_map.values()
+
+
+def _load_media_action_button():
+	module = _parse(UNIGRAM_PATH)
+	nodes = [
+		node for node in module.body
+		if (isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") in ("_BIDI_AND_DIGIT_TABLE", "_BIDI_SPACES"))
+		or (isinstance(node, ast.FunctionDef) and node.name == "_clean_bidi_and_digits")
+		or (isinstance(node, ast.ClassDef) and node.name == "MediaActionButton")
+	]
+	ns = {"re": re}
+	exec(compile(ast.Module(body=nodes, type_ignores=[]), str(UNIGRAM_PATH), "exec"), ns)
+	return ns["MediaActionButton"]
+
+
+def test_media_action_button_fixes_play_vs_download_and_real_sub5_percent():
+	MediaActionButton = _load_media_action_button()
+
+	class BaseObj:
+		def __init__(self, name, value="", firstChild=None, parent=None, next_obj=None, prev_obj=None):
+			self._base_name = name
+			self._base_value = value
+			self.firstChild = firstChild
+			self.parent = parent
+			self.next = next_obj
+			self.previous = prev_obj
+
+		def _get_name(self):
+			return self._base_name
+
+		def _get_value(self):
+			return self._base_value
+
+	class FakeBtn(MediaActionButton, BaseObj):
+		pass
+
+	# Undownloaded audio labeled "Play" with download icon \uea5c -> becomes "Download"
+	undownloaded_en = FakeBtn("Play", "0%", firstChild=_make_node(name="\uea5c"))
+	assert undownloaded_en.name == "Download"
+	assert undownloaded_en.value is None
+
+	# Persian undownloaded audio -> "دانلود"
+	undownloaded_fa = FakeBtn("پخش", "0%", firstChild=_make_node(name="\uea5c"))
+	assert undownloaded_fa.name == "دانلود"
+	assert undownloaded_fa.value is None
+
+	# Downloaded audio with play icon \uea17 stays "Play" and suppresses noisy 100%
+	downloaded = FakeBtn("Play", "100%", firstChild=_make_node(name="\uea17"))
+	assert downloaded.name == "Play"
+	assert downloaded.value is None
+
+	# Active transfer clamped at 5% by Unigram calculates real 2% from Persian Subtitle
+	sub_fa = _make_node(aid="Subtitle", name="۲.۱ از ۱۰۰ مگابایت")
+	transfer_fa = FakeBtn("لغو دانلود", "5%", firstChild=sub_fa)
+	assert transfer_fa.value == "2%"
+
+	# Active transfer clamped at 5% calculates real 3% from English Subtitle
+	sub_en = _make_node(aid="Subtitle", name="3.2 / 100 MB")
+	transfer_en = FakeBtn("Cancel download", "5%", firstChild=sub_en)
+	assert transfer_en.value == "3%"
+
+
+def test_persian_subtitle_progress_and_video_size_computation():
+	module = _parse(UNIGRAM_PATH)
+	nodes = [
+		node for node in module.body
+		if (isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") in ("_TRANSFER_PROGRESS_RE", "_PLAYBACK_POSITION_RE"))
+		or (isinstance(node, ast.FunctionDef) and node.name == "_subtitle_progress")
+	]
+	ns = {"re": re}
+	exec(compile(ast.Module(body=nodes, type_ignores=[]), str(UNIGRAM_PATH), "exec"), ns)
+	assert ns["_subtitle_progress"]("۵.۰ از ۵۰.۰ مگابایت") == ("5.0 از 50.0 مگابایت", "50.0 مگابایت")
+
+	# Video message with 25% transfer button and no Subtitle computes "12.5 / 50.0 MB"
+	roles = SimpleNamespace(LINK="link", BUTTON="button", TOGGLEBUTTON="togglebutton", PROGRESSBAR="progressbar")
+	states = SimpleNamespace(SELECTED="selected")
+	btn = _make_node(aid="Button", role=roles.BUTTON, name="Cancel download", value="25%")
+	video_msg = _make_node(aid="Message_item", role="listitem", name="Video, 0:30, 50.0 MB, Received at 13:45", children=[btn])
+	video_msg.keywords = (". Seen", ". Not seen", ", Sent at ", ", Received at ")
+	video_msg.index_last_part_in_message = video_msg.name.find(", Received at ")
+	video_msg.sender_message = "received"
+	video_msg.end_text = video_msg.name[-200:]
+
+	ns2 = {
+		"Role": roles,
+		"State": states,
+		"re": re,
+		"_": lambda text: text,
+		"conf": SimpleNamespace(get=lambda key, default=None: True if key in ("announce_endthe_message", "notify administrators in messages") else False),
+		"_is_message_file_button": lambda obj: obj is btn,
+		"_subtitle_progress": lambda text: None,
+		"_file_button_progress": lambda buttons: ("25 percent", None, btn),
+		"_put_transfer_progress_first": lambda name, progress, sender: f"{progress}, {name}",
+		"extract_message_text": lambda obj: "",
+		"move_message_header_after_content": lambda name, anchor: name,
+	}
+	_load_top_functions(UNIGRAM_PATH, ["_relative", "_drop_transfer_total"], ns2)
+	_load_app_methods(["action_message_focus"], ns2)
+	app = SimpleNamespace(
+		saved_items=SimpleNamespace(get=lambda k: None),
+		_received_sender_name=lambda obj, p: None,
+	)
+	result = ns2["action_message_focus"](app, video_msg)
+	assert result == "12.5 / 50.0 MB, Video, 0:30, Received at 13:45"
+
+
+def test_adaptive_single_column_navigation_exits_open_chat_and_retries():
+	sent_keys = []
+	scheduled = []
+	spoken = []
+	roles = SimpleNamespace(BUTTON="button", TOGGLEBUTTON="togglebutton", LIST="list", LISTITEM="listitem")
+	ns = {
+		"Role": roles,
+		"State": SimpleNamespace(SELECTED="selected"),
+		"_": lambda text: text,
+		"message": spoken.append,
+		"api": SimpleNamespace(getFocusObject=lambda: None),
+		"send_key_without_held_modifiers": lambda key, press_back=True: sent_keys.append((key, press_back)),
+		"core": SimpleNamespace(callLater=lambda delay, fn, *args: scheduled.append((delay, fn, args))),
+	}
+	_load_app_methods(["_has_open_chat_view", "_focus_chat_list_once", "_retry_focus_chat_list", "script_toChatList", "_retry_show_menu", "script_showMenu"], ns)
+
+	open_chat = [_make_node(aid="Messages", role=roles.LIST)]
+	menu_btn = _make_node(aid="Photo", role=roles.BUTTON, name="Open menu")
+	state = {"elements": open_chat}
+	app = SimpleNamespace(
+		saved_items=SimpleNamespace(get=lambda k: None, save=lambda k, v: None),
+		getElements=lambda: state["elements"],
+		getChatsListElement=lambda: None,
+		get_settings_list=lambda: None,
+	)
+	app._has_open_chat_view = lambda elements=None: ns["_has_open_chat_view"](app, elements)
+	app._focus_chat_list_once = lambda: ns["_focus_chat_list_once"](app)
+	app._retry_focus_chat_list = lambda retries=2: ns["_retry_focus_chat_list"](app, retries)
+	app._retry_show_menu = lambda retries=2: ns["_retry_show_menu"](app, retries)
+
+	ns["script_showMenu"](app, None)
+	assert sent_keys == [("escape", False)]
+	assert len(scheduled) == 1
+	assert spoken == []
+
+	# After Escape returns to main page, retry opens the menu button cleanly
+	state["elements"] = [menu_btn]
+	_, fn, args = scheduled.pop()
+	fn(*args)
+	assert menu_btn.pressed == 1
+
+
+def test_profile_open_and_escape_announce_state_and_rewind_restores_focus():
+	spoken = []
+	sent_keys = []
+	cancelled = []
+	roles = SimpleNamespace(BUTTON="button", SLIDER="slider")
+	profile_btn = _make_node(aid="Profile", role=roles.BUTTON, name="Alice", width=200)
+	slider = _make_node(aid="Slider", role=roles.SLIDER, name="Seek", width=200)
+	msg_item = _make_node(aid="Message_item", role="listitem", name="Voice message", width=300)
+
+	ns = {
+		"Role": roles,
+		"_": lambda text: text,
+		"message": spoken.append,
+		"api": SimpleNamespace(getFocusObject=lambda: msg_item),
+		"speech": SimpleNamespace(cancelSpeech=lambda: cancelled.append(True)),
+		"_is_on_screen": lambda obj: bool(obj and getattr(obj, "location", None) and obj.location.width),
+		"send_key_without_held_modifiers": lambda key, press_back=True: sent_keys.append(key),
+	}
+	_load_app_methods(["script_openProfile", "script_action_escape_key", "rewind_voice_message_alt_control"], ns)
+
+	app = SimpleNamespace(
+		saved_items=SimpleNamespace(get=lambda k: profile_btn if k == "profile name" else None, save=lambda k, v: None),
+		isOpenProfile=False,
+		is_profile_open=False,
+		profile_panel_element=False,
+		is_exit_from_media=False,
+		comments_closed=False,
+		getElements=lambda: [profile_btn],
+		get_profile_panel=lambda: False,
+		get_playback_slider=lambda: slider,
+	)
+
+	ns["script_openProfile"](app, None)
+	assert app.is_profile_open is True
+	assert profile_btn.pressed == 1
+	assert spoken == ["Profile opened"]
+
+	esc_sent = []
+	ns["script_action_escape_key"](app, SimpleNamespace(send=lambda: esc_sent.append(True)))
+	assert esc_sent == [True]
+	assert app.is_profile_open is False
+	assert spoken == ["Profile opened", "Profile closed"]
+
+	ns["rewind_voice_message_alt_control"](app, "rightArrow")
+	assert slider.focused == 1
+	assert sent_keys == ["rightArrow"]
+	assert msg_item.focused == 1
+	assert cancelled == [True]

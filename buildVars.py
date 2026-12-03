@@ -19,7 +19,7 @@ addon_info = AddonInfo(
 		"""Enhanced NVDA accessibility add-on for Unigram (Telegram for Windows), providing fast navigation shortcuts, reliable voice/media controls, improved Persian and multilingual support, and fixes for Unigram 13.x. Maintained by Mohamad Mehdi Hashembeigi (@avanet_team), based on UnigramPlus (GPL 2) by Kostya Gladkiy and contributors.""",
 	),
 	# version
-	addon_version="1.0.0",
+	addon_version="1.0.1",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store.
 	# Note: Edit changelog.py instead of this.

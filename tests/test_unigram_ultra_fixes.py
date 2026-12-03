@@ -549,3 +549,106 @@ def test_profile_open_and_escape_announce_state_and_rewind_restores_focus():
 	assert sent_keys == ["rightArrow"]
 	assert msg_item.focused == 1
 	assert cancelled == [True]
+
+
+def test_all_script_decorators_bind_only_script_methods_and_alt_t_is_registered():
+	"""Prevent @script decorators from ever detaching onto helper or static methods."""
+	files = (
+		UNIGRAM_PATH,
+		GLOBAL_PLUGIN_PATH,
+		ROOT / "addon" / "appModules" / "telegramDesctop.py",
+	)
+	alt_t_found = False
+	for path in files:
+		module = _parse(path)
+		for cls_node in (node for node in module.body if isinstance(node, ast.ClassDef)):
+			for fn in (node for node in cls_node.body if isinstance(node, ast.FunctionDef)):
+				script_decorators = [
+					dec for dec in fn.decorator_list
+					if isinstance(dec, ast.Call)
+					and isinstance(dec.func, ast.Name)
+					and dec.func.id == "script"
+				]
+				if not script_decorators:
+					continue
+				assert fn.name.startswith("script_"), f"@script on non-script method {cls_node.name}.{fn.name} in {path.name}"
+				other_names = {
+					dec.id for dec in fn.decorator_list if isinstance(dec, ast.Name)
+				}
+				assert "staticmethod" not in other_names, f"@script stacked with @staticmethod on {fn.name}"
+				assert "classmethod" not in other_names, f"@script stacked with @classmethod on {fn.name}"
+				if path == UNIGRAM_PATH and cls_node.name == "AppModule" and fn.name == "script_read_prifile_name":
+					keywords = {kw.arg: kw.value for kw in script_decorators[0].keywords}
+					assert keywords["gesture"].value == "kb:ALT+T"
+					assert "description" in keywords
+					alt_t_found = True
+	assert alt_t_found
+
+
+def test_alt_t_announces_profile_status_from_children_and_uia_fallback():
+	roles = SimpleNamespace(BUTTON="button", LINK="link", STATICTEXT="staticText")
+	spoken = []
+	fallback_profile = _make_node(
+		aid="Profile",
+		role=roles.BUTTON,
+		name="Sara, last seen 5 minutes ago",
+		width=200,
+	)
+	ns = {
+		"Role": roles,
+		"_": lambda text: text,
+		"message": spoken.append,
+		"scriptHandler": SimpleNamespace(getLastScriptRepeatCount=lambda: 0),
+		"_is_on_screen": lambda obj: bool(obj and getattr(obj, "location", None) and obj.location.width),
+		"_get_ui_root": lambda: "root",
+		"find_descendant_by_automation_id": lambda root, aid: fallback_profile if (root == "root" and aid == "Profile") else None,
+	}
+	_load_top_functions(UNIGRAM_PATH, ["_relative"], ns)
+	_load_app_methods(["_is_active_call_header", "_active_call_header_text", "script_read_prifile_name"], ns)
+
+	# 1. Profile.name has only the title while Subtitle child holds last-seen status (plus a PUA badge glyph)
+	profile_partial = _make_node(
+		aid="Profile",
+		role=roles.BUTTON,
+		name="Ali",
+		width=200,
+		children=[
+			_make_node(aid="Title", name="Ali"),
+			_make_node(aid="Badge", name="\ue8d7"),
+			_make_node(aid="Subtitle", name="last seen recently"),
+		],
+	)
+	saved = {}
+	app = SimpleNamespace(
+		getElements=lambda: [profile_partial],
+		saved_items=SimpleNamespace(get=lambda k: saved.get(k), save=lambda k, v: saved.__setitem__(k, v)),
+		_is_active_call_header=ns["_is_active_call_header"],
+		_active_call_header_text=ns["_active_call_header_text"],
+	)
+	ns["script_read_prifile_name"](app, None)
+	assert spoken == ["Ali, last seen recently"]
+
+	# 2. Empty Profile.name falls back cleanly to Title + Subtitle children
+	spoken.clear()
+	saved.clear()
+	profile_empty_name = _make_node(
+		aid="Profile",
+		role=roles.BUTTON,
+		name="",
+		width=200,
+		children=[
+			_make_node(aid="Title", name="Ali"),
+			_make_node(aid="Subtitle", name="online"),
+		],
+	)
+	app.getElements = lambda: [profile_empty_name]
+	ns["script_read_prifile_name"](app, None)
+	assert spoken == ["Ali, online"]
+
+	# 3. Profile absent from getElements() falls back to UIA descendant search
+	spoken.clear()
+	saved.clear()
+	app.getElements = lambda: []
+	ns["script_read_prifile_name"](app, None)
+	assert spoken == ["Sara, last seen 5 minutes ago"]
+	assert saved["profile name"] is fallback_profile

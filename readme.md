@@ -192,7 +192,7 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 | **Ctrl+L** | Unigram (undocumented) | Lock Unigram |
 | **Ctrl+M** | Unigram (undocumented) | Minimize Unigram |
 | **Ctrl+J** | Unigram (undocumented) | Open downloads |
-| **ALT+T** | Unigram Ultra | Announce the name and status of an open chat |
+| **ALT+T** | Unigram Ultra | Announce the name and status (such as online or last seen) of an open chat; press twice to toggle chat activity tracking |
 | **NVDA+Alt+V** | Unigram Ultra | Open Unigram and Unigram Ultra version information in a read-only window |
 | **ALT+M** | Unigram Ultra | Open navigation menu |
 | **ALT+O** | Unigram Ultra | Press "More Options" button in an open chat, voice chat, or call window |
@@ -206,6 +206,13 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 <!-- shortcut-table-end -->
 
 ## List of changes:
+
+### Version 1.0.1
+
+* Fixed Alt+T failing to announce the open chat's name and status (online / last seen) and missing from NVDA Input Gestures due to a misplaced `@script` decorator.
+* Added fallback header text extraction and UIA lookup in Alt+T so chat name and status are announced reliably when `Profile.name` is incomplete or deeply nested in Unigram 13.x.
+* Restored focus to the last focused chat row in `ChatsList` when pressing Escape in an open chat causes Unigram to jump to the list header or first row (PR #1 by @serrebidev).
+* Clarified the Alt+T description in the shortcut help window (Alt+H) and Persian Input Gestures.
 
 ### Version 1.0.0
 

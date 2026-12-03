@@ -3014,11 +3014,6 @@ class AppModule(appModuleHandler.AppModule):
             # TRANSLATORS: Message spoken when there is no open profile
             message(_("There is no open profile"))
 
-    @script(
-        # TRANSLATORS: Input help message for announcing profile name and status
-        description=_("Announce the name and status of an open chat"),
-        gesture="kb:ALT+T"
-    )
     @staticmethod
     def _is_active_call_header(item):
         """Match legacy GroupCallActiveHeader (TitleInfo) and Unigram 13.3+ CallTitleBarIndicator (TitleLabel)."""
@@ -3058,6 +3053,11 @@ class AppModule(appModuleHandler.AppModule):
         except Exception:
             return ""
 
+    @script(
+        # TRANSLATORS: Input help message for announcing profile name and status
+        description=_("Announce the name and status of an open chat"),
+        gesture="kb:ALT+T"
+    )
     def script_read_prifile_name(self, gesture):
         if scriptHandler.getLastScriptRepeatCount() == 1:
             if Title_change_tracking.toggle(self.saved_items): 
@@ -3067,18 +3067,59 @@ class AppModule(appModuleHandler.AppModule):
                 # TRANSLATORS: Message spoken when chat activity tracking is disabled
                 message(_("Chat activity tracking is disabled"))
             return
+
+        def _header_text(profile):
+            base = (getattr(profile, "name", "") or "").strip()
+            parts = []
+            try:
+                children = getattr(profile, "children", None) or ()
+            except Exception:
+                children = ()
+            for child in children:
+                try:
+                    raw = getattr(child, "name", "") or ""
+                except Exception:
+                    raw = ""
+                text = "".join(ch for ch in str(raw) if not ("\ue000" <= ch <= "\uf8ff")).strip()
+                if text and text not in parts:
+                    parts.append(text)
+            if not base:
+                return ", ".join(parts)
+            missing = [part for part in parts if part not in base]
+            if missing:
+                return ", ".join([base, *missing])
+            return base
+
         isGroupCall = False
         title = False
         obj = self.saved_items.get("profile name")
         if _is_on_screen(obj):
-            title = obj
-            message(obj.name)
+            header_text = _header_text(obj)
+            if header_text:
+                title = obj
+                message(header_text)
         for item in self.getElements():
             if not title and item.role == Role.BUTTON and item.UIAAutomationId == "Profile":
-                message(item.name)
-                title = item
+                header_text = _header_text(item)
+                if header_text:
+                    message(header_text)
+                    title = item
             elif not isGroupCall and self._is_active_call_header(item):
                 isGroupCall = self._active_call_header_text(item)
+        if not title:
+            find_descendant = globals().get("find_descendant_by_automation_id")
+            get_ui_root = globals().get("_get_ui_root")
+            if find_descendant and get_ui_root:
+                candidate = find_descendant(get_ui_root(), "Profile")
+                if (
+                    candidate is not None
+                    and getattr(candidate, "role", None) == Role.BUTTON
+                    and _is_on_screen(candidate)
+                ):
+                    header_text = _header_text(candidate)
+                    if header_text:
+                        message(header_text)
+                        title = candidate
         if title:
             self.saved_items.save("profile name", title)
             if isGroupCall: message(isGroupCall)

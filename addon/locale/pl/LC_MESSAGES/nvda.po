@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Unigram Ultra 1.0.0\n"
+"Project-Id-Version: Unigram Ultra 1.0.1\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2026-11-08 13:57+0100\n"
 "PO-Revision-Date: 2026-11-08 14:14+0100\n"

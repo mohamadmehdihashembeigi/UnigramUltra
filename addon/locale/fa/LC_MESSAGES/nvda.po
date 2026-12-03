@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Unigram Ultra 1.0.0\n"
+"Project-Id-Version: Unigram Ultra 1.0.1\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2022-08-13 21:15+0300\n"
 "PO-Revision-Date: 2022-08-14 23:15+0430\n"
@@ -318,7 +318,7 @@ msgstr "پنجره ی پروفایل بازی وجود ندارد"
 #. Озвучує назву і статус профілю, в відкритому чаті
 #: addon\appModules\unigram.py:298
 msgid "Announce the name and status of an open chat"
-msgstr "نام و وضعیت گفتوگوی باز شده را بگو"
+msgstr "اعلام نام و وضعیت گفت‌وگوی باز (آنلاین یا آخرین بازدید)؛ دوبار فشردن برای پیگیری فعالیت"
 
 #. Перейти до мітки "непрочитані повідомлення"
 #: addon\appModules\unigram.py:317

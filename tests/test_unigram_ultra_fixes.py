@@ -513,10 +513,12 @@ def test_profile_open_and_escape_announce_state_and_rewind_restores_focus():
 		"_": lambda text: text,
 		"message": spoken.append,
 		"api": SimpleNamespace(getFocusObject=lambda: msg_item),
+		"UIA": type("UIA", (), {}),
 		"speech": SimpleNamespace(cancelSpeech=lambda: cancelled.append(True)),
 		"_is_on_screen": lambda obj: bool(obj and getattr(obj, "location", None) and obj.location.width),
 		"send_key_without_held_modifiers": lambda key, press_back=True: sent_keys.append(key),
 	}
+	_load_top_functions(UNIGRAM_PATH, ["_relative"], ns)
 	_load_app_methods(["script_openProfile", "script_action_escape_key", "rewind_voice_message_alt_control"], ns)
 
 	app = SimpleNamespace(

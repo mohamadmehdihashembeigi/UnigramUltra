@@ -97,6 +97,7 @@ def _focus_without_uia(obj, surface):
 	# handling all identify Unigram's controls by UIA automation id.
 	app = StrictApp(
 		isUnigramWindow=True,
+		_chat_list_return=None,
 		_restore_focus_after_record_button=lambda obj: False,
 		_remember_messages_button=lambda obj: False,
 		_classify_window_surface=lambda obj: surface,
@@ -134,7 +135,11 @@ def test_returning_to_the_main_window_without_uia_focus_restarts_paused_jobs():
 def test_uia_focus_still_reaches_unigramplus():
 	gain_focus = _load_app_method("event_gainFocus", _namespace())
 	seen = []
-	app = StrictApp(isUnigramWindow=True, _restore_focus_after_record_button=lambda obj: seen.append(obj) or True)
+	app = StrictApp(
+		isUnigramWindow=True,
+		_chat_list_return=None,
+		_restore_focus_after_record_button=lambda obj: seen.append(obj) or True,
+	)
 	focused = UIA()
 
 	gain_focus(app, focused, lambda: None)

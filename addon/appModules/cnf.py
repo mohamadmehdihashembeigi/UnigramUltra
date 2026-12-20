@@ -86,6 +86,8 @@ spec = (
     f"lang = string(default='{lang}')",
     "voiceTypeAfterChatName = string(default='beforeName')",
     "autoFocusChatList = boolean(default=True)",
+    # Skip Stories rows/links at the top of the chat list, as UnigramPlusRussianMod does.
+    "hideStories = boolean(default=True)",
     "unreadBeforeMessageContent = boolean(default=True)",
     "voiceFolderNames = boolean(default=True)",
     "voiceMessageRecordingIndicator = string(default='audio')",

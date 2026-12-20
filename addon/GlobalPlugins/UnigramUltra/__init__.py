@@ -342,6 +342,10 @@ class UnigramUltraSettings(SettingsPanel):
             wx.CheckBox(self, label=_("Automatically move focus to the chat list when Unigram starts"))
         )
         self.autoFocusChatList.SetValue(conf.get("autoFocusChatList"))
+        # TRANSLATORS: Checkbox to skip Stories in the chat list
+        self.hideStories = settingsSizerHelper.addItem(wx.CheckBox(
+            self, label=_("Hide Stories in the chat list")))
+        self.hideStories.SetValue(conf.get("hideStories"))
         # TRANSLATORS: Label for chat type announcement combo box in settings
         self.voiceTypeAfterChatName = settingsSizerHelper.addLabeledControl(_("Speak the type of chat in the chat list:"), wx.Choice, choices=[self.listVoiceTypeAfterChatName[item] for item in self.listVoiceTypeAfterChatName])
         self.voiceTypeAfterChatName.SetStringSelection(self.listVoiceTypeAfterChatName[conf.get("voiceTypeAfterChatName")])
@@ -550,6 +554,7 @@ class UnigramUltraSettings(SettingsPanel):
         conf.set("isFixedToggleButton", self.isFixedToggleButton.IsChecked())
         conf.set("is_automatically_check_for_updates", self.is_automatically_check_for_updates.IsChecked())
         conf.set("autoFocusChatList", self.autoFocusChatList.IsChecked())
+        conf.set("hideStories", self.hideStories.IsChecked())
         conf.set("messageHeaderAtTheEnd", self.messageHeaderAtTheEnd.IsChecked())
         conf.set("fileTransferProgressInterval", self.fileTransferProgressInterval.GetValue())
         conf.set("play_progress_sound", self.play_progress_sound.IsChecked())

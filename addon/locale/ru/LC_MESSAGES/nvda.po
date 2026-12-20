@@ -1247,6 +1247,9 @@ msgstr ""
 msgid "Automatically move focus to the chat list when Unigram starts"
 msgstr "Автоматически перемещать фокус в список чатов при запуске Unigram"
 
+msgid "Hide Stories in the chat list"
+msgstr "Скрывать истории в списке чатов"
+
 msgid ""
 "- Fixed file-transfer progress tracking so it stops at 100% and no longer creates a new thread on every polling cycle.\n"
 "- When Unigram opens, focus now moves automatically to the chat list.\n"

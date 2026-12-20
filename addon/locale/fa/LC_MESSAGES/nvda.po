@@ -1319,6 +1319,9 @@ msgstr "پروفایل باز شد"
 msgid "Profile closed"
 msgstr "پروفایل بسته شد"
 
+msgid "Hide Stories in the chat list"
+msgstr "مخفی کردن استوری‌ها در لیست چت"
+
 #~ msgid "Announce some progress bars"
 #~ msgstr "گفته شدن بعضی از نوارهای پیشرفت."
 

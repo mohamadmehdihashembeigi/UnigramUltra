@@ -636,10 +636,10 @@ def _is_chat_list_item(obj):
 # "Моя история" or "Story from <name>" / "История от <name>", and next to it is
 # the "Set Emoji Status" link (AutomationId "Icon"). Names are compared with
 # casefold(), since Unigram writes "My Story" with a capital S.
-_STORY_NAME_PREFIXES = ("история от ", "story by ", "story from ")
-_MY_STORY_NAMES = ("моя история", "my story")
-_STORY_LIST_NAMES = ("stories", "истории")
-_SET_EMOJI_STATUS_NAMES = ("set emoji status", "установить эмодзи-статус")
+_STORY_NAME_PREFIXES = ("история от ", "story by ", "story from ", "استوری از ")
+_MY_STORY_NAMES = ("моя история", "my story", "استوری من")
+_STORY_LIST_NAMES = ("stories", "истории", "استوری‌ها", "استوری ها")
+_SET_EMOJI_STATUS_NAMES = ("set emoji status", "установить эмодзи-статус", "تنظیم وضعیت ایموجی")
 # Cap for consecutive synthetic Tab skips over the Stories strip: stop forwarding
 # after this many rapid skips so focus cannot loop forever on the strip.
 _STORY_SKIP_CAP = 5
@@ -707,15 +707,18 @@ def _is_emoji_status_link(obj):
 def _is_story_object(obj):
     """True for the Stories strip, its rows and links that hide-stories skips."""
     try:
+        role = obj.role
+        if role not in (Role.LIST, Role.LISTITEM, Role.LINK, Role.BUTTON):
+            return False
         if _is_stories_strip_list(obj) or _is_emoji_status_link(obj):
             return True
         name = _folded_name(obj)
-        if name and obj.role in (Role.LISTITEM, Role.LINK, Role.BUTTON) and _is_story_name(name):
+        if name and role in (Role.LISTITEM, Role.LINK, Role.BUTTON) and _is_story_name(name):
             return True
         # Structural recognition: any item inside a Stories strip list is a story
         # item, even when its localized name is not English or Russian.
         parent = getattr(obj, "parent", None)
-        if parent is not None and obj.role in (Role.LISTITEM, Role.LINK, Role.BUTTON):
+        if parent is not None and role in (Role.LISTITEM, Role.LINK, Role.BUTTON):
             try:
                 if _is_stories_strip_list(parent):
                     return True

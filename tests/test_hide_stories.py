@@ -171,3 +171,15 @@ def test_skip_loop_guard_caps_forwarding():
 		method(app, obj, lambda: None)
 	# Only _STORY_SKIP_CAP forwards should have happened.
 	assert _sent.count("tab") <= 5
+
+
+def test_persian_story_items_and_unrelated_roles():
+	ns = _load_helpers()
+	is_story = ns["_is_story_object"]
+	my_story_fa = SimpleNamespace(role="listItem", name="استوری من", parent=None)
+	peer_story_fa = SimpleNamespace(role="listItem", name="استوری از علی", parent=None)
+	# Unrelated role (e.g. staticText) must exit fast without walking parent/children.
+	unrelated = SimpleNamespace(role="staticText", name="Stories", UIAAutomationId="ScrollingHost")
+	assert is_story(my_story_fa) is True
+	assert is_story(peer_story_fa) is True
+	assert is_story(unrelated) is False

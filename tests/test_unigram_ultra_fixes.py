@@ -104,11 +104,23 @@ def test_action_message_focus_works_without_overlay_attributes():
 		"keywordsInMessages": data_ns["keywordsInMessages"],
 		"conf": SimpleNamespace(get=lambda key, default=None: conf_values.get(key, default)),
 		"_is_message_file_button": lambda obj: False,
+		"_child_parts": lambda obj: [
+			SimpleNamespace(
+				automation_id=getattr(c, "UIAAutomationId", "") or "",
+				is_link=getattr(c, "role", None) == roles.LINK,
+				name=getattr(c, "name", "") or "",
+				element=c,
+			)
+			for c in getattr(obj, "children", ()) or ()
+		],
+		"_is_message_file_button_part": lambda part: False,
+		"_child_part_object": lambda part: part.element,
+		"_first_child_automation_id": lambda el: getattr(getattr(el, "firstChild", None), "UIAAutomationId", "") or "",
 		"_subtitle_progress": lambda text: None,
 		"_file_button_progress": lambda buttons: (None, None, None),
 		"_drop_transfer_total": lambda name, total, idx: (name, 0),
 		"_put_transfer_progress_first": lambda name, progress, sender: name,
-		"extract_message_text": lambda obj: "",
+		"message_content_anchor": lambda obj: "",
 		"move_message_header_after_content": lambda name, anchor: name,
 	}
 	_load_top_functions(UNIGRAM_PATH, ["_relative"], ns)
@@ -441,10 +453,22 @@ def test_persian_subtitle_progress_and_video_size_computation():
 		"_": lambda text: text,
 		"conf": SimpleNamespace(get=lambda key, default=None: True if key in ("announce_endthe_message", "notify administrators in messages") else False),
 		"_is_message_file_button": lambda obj: obj is btn,
+		"_child_parts": lambda obj: [
+			SimpleNamespace(
+				automation_id=getattr(c, "UIAAutomationId", "") or "",
+				is_link=getattr(c, "role", None) == roles.LINK,
+				name=getattr(c, "name", "") or "",
+				element=c,
+			)
+			for c in getattr(obj, "children", ()) or ()
+		],
+		"_is_message_file_button_part": lambda part: part.element is btn,
+		"_child_part_object": lambda part: part.element,
+		"_first_child_automation_id": lambda el: getattr(getattr(el, "firstChild", None), "UIAAutomationId", "") or "",
 		"_subtitle_progress": lambda text: None,
 		"_file_button_progress": lambda buttons: ("25 percent", None, btn),
 		"_put_transfer_progress_first": lambda name, progress, sender: f"{progress}, {name}",
-		"extract_message_text": lambda obj: "",
+		"message_content_anchor": lambda obj: "",
 		"move_message_header_after_content": lambda name, anchor: name,
 	}
 	_load_top_functions(UNIGRAM_PATH, ["_relative", "_drop_transfer_total"], ns2)

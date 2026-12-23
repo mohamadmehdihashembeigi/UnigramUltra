@@ -515,6 +515,9 @@ def test_choose_overlay_populates_sender_metadata_for_message_rows():
 		"conf": SimpleNamespace(get=lambda key: "en" if key == "lang" else "normal"),
 		"_WINDOW_SURFACE_AUTOMATION_IDS": frozenset(),
 		"_is_message_row": _is_message_row_lookup(),
+		"_holding_list_automation_id": lambda obj, parent: "Messages",
+		"_is_unigram13_message_row": lambda obj, parent, list_id=None: False,
+		"_inside_messages": lambda obj: True,
 		"_has_ancestor_with_automation_id": lambda obj, aid: True,
 		"is_recording_button": lambda candidate: False,
 	}

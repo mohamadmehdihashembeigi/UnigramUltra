@@ -63,7 +63,8 @@ def test_every_saved_language_can_be_shown_by_the_settings_panel():
 	for saved in ("pt", "be", "sl", "sk", "zh", "pt_BR", "pt_PT", "ne", "xx"):
 		assert cnf["migrateLanguage"](saved, "en") in cnf["listLanguages"], saved
 	source = SETTINGS_PATH.read_text(encoding="utf-8-sig")
-	assert 'listLanguages.get(conf.get("lang"), listLanguages["en"])' in source
+	# The author's 6.1.1 selects the first item for a value without a label
+	assert 'self._select(self.lang, listLanguages, conf.get("lang"))' in source
 	assert 'listLanguages[conf.get("lang")]' not in source
 
 

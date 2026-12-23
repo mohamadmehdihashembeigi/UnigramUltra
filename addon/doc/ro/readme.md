@@ -51,6 +51,9 @@ Sunetele Unigram Ultra se află în folderul `appModules\media` al suplimentului
 | **ALT+4** | Unigram Ultra | Mută focalizarea la lista de foldere de chat |
 | **ALT+5** | Unigram Ultra | Mută focalizarea pe profilul deschis |
 | **ALT+6** | Unigram Ultra | Focalizează-te pe lista cu subiectele grupului |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | Focalizează-te în câmpul de editare. Dacă deja ești focalizat în câmpul de editare, atunci, după apăsarea acestei scurtături, te vei focaliza în locul în care erai înainte. |
 
 ### Căutare
@@ -109,7 +112,6 @@ Sunetele Unigram Ultra se află în folderul `appModules\media` al suplimentului
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | Copiază mesajul dacă acesta conține text. Dacă ești focalizat pe un link, acesta va fi copiat. |
-| **Ctrl+Shift+C** | Unigram Ultra | Copiază mesaj cu formatarea păstrată |
 | **ALT+Q** | Unigram Ultra | Apasă butonul "Instant View", dacă este inclus în mesajul curent |
 | **ALT+Delete** | Unigram Ultra | Șterge un mesaj sau un chat |
 | **Shift+Delete** | Unigram Ultra | Șterge mesajul sau chat-ul din ambele părți |
@@ -121,7 +123,9 @@ Sunetele Unigram Ultra se află în folderul `appModules\media` al suplimentului
 | **ALT+Shift+R** | Unigram Ultra | Marchează un chat ca citit |
 | **Ctrl+Space** | Unigram Ultra | Comută la modul de selectare |
 | **Ctrl+S** | Unigram Ultra | Salvează fișierul |
-| **Unassigned** | Unigram Ultra | Fixează un mesaj sau un chat |
+| **Ctrl+Alt+P** | Unigram Ultra | Fixează un mesaj sau un chat |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | Anunță mesajul original, cel la care s-a răspuns |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | Afișează textul mesajului într-o fereastră popup |
@@ -145,6 +149,7 @@ Sunetele Unigram Ultra se află în folderul `appModules\media` al suplimentului
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (nedocumentat) | Pune pe pauză sau reia mesajul vocal care se redă acum |
 | **ALT+P** | Unigram Ultra | Pune pe pauză sau reia mesajul vocal care se redă acum |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | Mărește sau micșorează viteza de redare a mesajelor vocale |
 | **Ctrl+Shift+W** | Unigram (nedocumentat) | Închide playerul audio |
 | **ALT+E** | Unigram Ultra | Închide playerul audio |

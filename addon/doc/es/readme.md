@@ -52,6 +52,9 @@ Y recuerde que todos los que leyeron esta línea pensaron alguien definitivament
 | **ALT+4** | Unigram Ultra | Mover el foco a la lista de carpetas de chats |
 | **ALT+5** | Unigram Ultra | Mover el foco al perfil abierto |
 | **ALT+6** | Unigram Ultra | Mover el foco a la lista de hilos de grupo |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | Mover el foco al campo de edición. Si el foco ya se encuentra en el campo de edición, entonces, después de presionar la tecla rápida, éste se moverá a donde se encontraba anteriormente |
 
 ### Búsqueda
@@ -110,7 +113,6 @@ Y recuerde que todos los que leyeron esta línea pensaron alguien definitivament
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | Copiar mensaje si éste contiene texto. Si el mensaje contiene un enlace, éste se copiará |
-| **Ctrl+Shift+C** | Unigram Ultra | Copiar mensajes conservando el formato |
 | **ALT+Q** | Unigram Ultra | Presionar el botón vista rápida, si el mensaje actual lo incluye |
 | **ALT+Delete** | Unigram Ultra | Eliminar mensaje o chat |
 | **Shift+Delete** | Unigram Ultra | Eliminar mensaje o chat para ambos participantes |
@@ -122,7 +124,9 @@ Y recuerde que todos los que leyeron esta línea pensaron alguien definitivament
 | **ALT+Shift+R** | Unigram Ultra | Marcar chat como leído |
 | **Ctrl+Space** | Unigram Ultra | Cambiar al modo de selección |
 | **Ctrl+S** | Unigram Ultra | Guarda el archivo |
-| **Unassigned** | Unigram Ultra | Fijar mensaje o chat |
+| **Ctrl+Alt+P** | Unigram Ultra | Fijar mensaje o chat |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | Anunciar el mensaje original, El mensaje que fue respondido |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | Mostrar texto del mensaje en ventana emergente |
@@ -146,6 +150,7 @@ Y recuerde que todos los que leyeron esta línea pensaron alguien definitivament
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (sin documentar) | Reproducir/pausar El mensaje de voz actualmente en reproducción |
 | **ALT+P** | Unigram Ultra | Reproducir/pausar El mensaje de voz actualmente en reproducción |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | Aumentar/disminuir la velocidad de reproducción de mensajes de voz |
 | **Ctrl+Shift+W** | Unigram (sin documentar) | Cerrar reproductor de audio |
 | **ALT+E** | Unigram Ultra | Cerrar reproductor de audio |

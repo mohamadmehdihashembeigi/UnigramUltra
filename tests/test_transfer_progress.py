@@ -27,6 +27,7 @@ SOURCE_PATH = ROOT / "addon" / "appModules" / "unigram.py"
 HELPERS = [
 	"_relative",
 	"_is_message_file_button",
+	"_is_message_file_button_part",
 	"_subtitle_progress",
 	"_transfer_percentage",
 	"_file_button_progress",
@@ -38,6 +39,7 @@ CONSTANTS = [
 	"_PLAYBACK_POSITION_RE",
 	"_MESSAGE_FILE_BUTTON_IDS",
 	"_INNER_FILE_BUTTON_IDS",
+	"_UIA_ButtonControlTypeId",
 ]
 ROLE = SimpleNamespace(
 	LINK="link", BUTTON="button", TOGGLEBUTTON="toggleButton", PROGRESSBAR="progressBar", LISTITEM="listItem"
@@ -75,6 +77,9 @@ def _helpers(namespace=None):
 	namespace.setdefault("Role", ROLE)
 	namespace.setdefault("_", lambda text: text)
 	namespace.setdefault("File_transfer_progress_tracking", _value_tracker())
+	namespace.setdefault("UIAHandler", SimpleNamespace())
+	for key, value in _child_part_stubs().items():
+		namespace.setdefault(key, value)
 	module = _module()
 	constants = [
 		node
@@ -84,6 +89,39 @@ def _helpers(namespace=None):
 	]
 	functions = [node for node in module.body if isinstance(node, ast.FunctionDef) and node.name in HELPERS]
 	return _exec(constants + functions, namespace)
+
+
+def _fake_child_parts(obj):
+	"""The author's _child_parts (6.1.7) on the fake tree: each child's automation id, whether it
+	is a link, its name, and the child itself as its UIA element, with the control type it caches."""
+	from collections import namedtuple
+
+	part = namedtuple("_ChildPart", ("automation_id", "is_link", "name", "element"))
+	children = getattr(obj, "children", None)
+	if children is None:
+		children, child = [], getattr(obj, "firstChild", None)
+		while child is not None:
+			children.append(child)
+			child = getattr(child, "next", None)
+	parts = []
+	for child in children:
+		role = getattr(child, "role", None)
+		control_type = {"button": 50000, "link": 50005}.get(role, 0)
+		try:
+			child.CachedControlType = control_type
+		except AttributeError:
+			pass
+		parts.append(part(getattr(child, "UIAAutomationId", "") or "", role == "link", getattr(child, "name", "") or "", child))
+	return parts
+
+
+def _child_part_stubs():
+	"""What action_message_focus calls on the children read by _child_parts."""
+	return {
+		"_child_parts": _fake_child_parts,
+		"_child_part_object": lambda part: part.element,
+		"_first_child_automation_id": lambda element: getattr(getattr(element, "firstChild", None), "UIAAutomationId", ""),
+	}
 
 
 def _node(automation_id="", role="text", name="", value=None, children=()):
@@ -345,6 +383,57 @@ def test_tracker_follows_a_watched_button_while_its_message_keeps_the_focus():
 	assert spoken[-1] == "100 percent"
 	assert not tracker.active
 	assert tracker._watched is None
+
+
+def test_another_file_finishing_does_not_stop_the_followed_download():
+	"""Greptile on PR #52: any FileButton reaching 100% stopped the poll, and with it the
+	download of the focused message, which may raise no value change of its own."""
+	settings = {"voicingPerformanceIndicators": "upload_download", "fileTransferProgressInterval": 10}
+	spoken = []
+	message = SimpleNamespace(key="message", transfer=False)
+	focus = {"object": message}
+	button = SimpleNamespace(key="button", transfer=True, value="20%")
+	other = SimpleNamespace(key="other", transfer=True, value="100%")
+	tracker = _load_tracker(settings, spoken, focus)
+
+	tracker.watch(button, message)
+	tracker.tick()
+	# Another file in the chat finishes; its value change reaches the tracker.
+	assert tracker.handle_progress(other, speak_first=True)
+	assert spoken == ["100 percent"]
+	assert tracker.active
+	assert tracker._watched == (button, message)
+	button.value = "40%"
+	tracker.tick()
+	assert spoken == ["100 percent", "40 percent"]
+	button.value = "100%"
+	tracker.tick()
+	assert spoken[-1] == "100 percent"
+	assert not tracker.active
+
+
+def test_another_file_finishing_does_not_stop_a_focused_transfer_button():
+	settings = {"voicingPerformanceIndicators": "upload_download", "fileTransferProgressInterval": 10}
+	spoken = []
+	focused = SimpleNamespace(key="focused", transfer=True, value="30%")
+	tracker = _load_tracker(settings, spoken, {"object": focused})
+
+	tracker.start()
+	tracker.tick()
+	assert tracker.handle_progress(SimpleNamespace(key="other", transfer=True, value="100%"), speak_first=True)
+	assert tracker.active
+	focused.value = "50%"
+	tracker.tick()
+	assert spoken == ["30 percent", "100 percent", "50 percent"]
+
+
+def test_a_finished_file_ends_the_poll_when_nothing_else_is_followed():
+	settings = {"voicingPerformanceIndicators": "upload_download", "fileTransferProgressInterval": 10}
+	tracker = _load_tracker(settings, [], {"object": SimpleNamespace(key="composer", transfer=False)})
+
+	tracker.start()
+	assert tracker.handle_progress(SimpleNamespace(key="file", transfer=True, value="100%"), speak_first=True)
+	assert not tracker.active
 
 
 def test_tracker_stops_watching_once_the_focus_moves_and_never_says_0_percent():

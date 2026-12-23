@@ -22,7 +22,43 @@ def _app_class_ast():
 	return next(node for node in module.body if isinstance(node, ast.ClassDef) and node.name == "AppModule")
 
 
+def _fake_child_parts(obj):
+	"""The author's _child_parts (6.1.7) on the fake tree: each child's automation id, whether it
+	is a link, its name, and the child itself as its UIA element, with the control type it caches."""
+	from collections import namedtuple
+
+	part = namedtuple("_ChildPart", ("automation_id", "is_link", "name", "element"))
+	children = getattr(obj, "children", None)
+	if children is None:
+		children, child = [], getattr(obj, "firstChild", None)
+		while child is not None:
+			children.append(child)
+			child = getattr(child, "next", None)
+	parts = []
+	for child in children:
+		role = getattr(child, "role", None)
+		control_type = {"button": 50000, "link": 50005}.get(role, 0)
+		try:
+			child.CachedControlType = control_type
+		except AttributeError:
+			pass
+		parts.append(part(getattr(child, "UIAAutomationId", "") or "", role == "link", getattr(child, "name", "") or "", child))
+	return parts
+
+
+def _child_part_stubs():
+	"""What action_message_focus calls on the children read by _child_parts."""
+	return {
+		"_child_parts": _fake_child_parts,
+		"_child_part_object": lambda part: part.element,
+		"_first_child_automation_id": lambda element: getattr(getattr(element, "firstChild", None), "UIAAutomationId", ""),
+	}
+
+
 def _load_app_method(name, namespace):
+	for key, value in _child_part_stubs().items():
+		namespace.setdefault(key, value)
+	namespace.setdefault("_is_message_file_button_part", lambda part: False)
 	method = next(
 		node for node in _app_class_ast().body if isinstance(node, ast.FunctionDef) and node.name == name
 	)
@@ -70,7 +106,7 @@ def test_message_focus_maps_normalized_multiline_content_back_to_crlf_summary():
 		"phrase_administrator_in_message": {"en": ("administrator", "owner")},
 		"re": __import__("re"),
 		"move_message_header_after_content": move_message_header_after_content,
-		"extract_message_text": lambda obj: "line 1\nline 2",
+		"message_content_anchor": lambda obj: "line 1\nline 2",
 	}
 	method = _load_app_method("action_message_focus", namespace)
 	obj = SimpleNamespace(
@@ -107,6 +143,20 @@ def test_profile_header_supports_colons_in_sender_and_split_file_titles():
 	)
 
 
+def test_profile_header_ignores_the_file_name_repeated_in_the_caption():
+	"""Unigram joins sender and summary with ": "; the caption may name the file again."""
+	assert move_profile_header_after_content("You: report.pdf, Please read report.pdf, 10 KB", "report.pdf") == (
+		"report.pdf, Please read report.pdf, 10 KB, You"
+	)
+	assert move_profile_header_after_content("ACME: Support: a.zip, Note: a.zip, 1 MB", "a.zip") == (
+		"a.zip, Note: a.zip, 1 MB, ACME: Support"
+	)
+	# A row without a sender stays as it is, even when its caption repeats the name
+	assert move_profile_header_after_content("report.pdf, Please read report.pdf, 10 KB", "report.pdf") == (
+		"report.pdf, Please read report.pdf, 10 KB"
+	)
+
+
 def test_profile_header_fallback_uses_the_first_sender_separator():
 	assert move_profile_header_after_content("Sender: Photo") == "Photo, Sender"
 	assert move_profile_header_after_content("Not a profile row") == "Not a profile row"
@@ -123,7 +173,7 @@ def test_message_focus_keeps_selected_first_and_respects_disabled_mode():
 		"phrase_administrator_in_message": {"en": ("administrator", "owner")},
 		"re": __import__("re"),
 		"move_message_header_after_content": move_message_header_after_content,
-		"extract_message_text": lambda obj: obj.content_anchor,
+		"message_content_anchor": lambda obj: obj.content_anchor,
 	}
 	method = _load_app_method("action_message_focus", namespace)
 	obj = SimpleNamespace(

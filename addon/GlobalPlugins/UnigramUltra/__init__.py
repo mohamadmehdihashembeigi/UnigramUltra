@@ -22,7 +22,7 @@ import queueHandler
 import threading, time, queue, random
 from appModules.cnf import conf, listLanguages
 from logHandler import log
-from appModules.unigram import AppModule, baseDir
+from appModules.unigram import AppModule, Typing_sound_tracking, baseDir
 from ui import message
 
 # Updates are taken from the GitHub releases of this repository over HTTPS.
@@ -328,179 +328,275 @@ class UnigramUltraSettings(SettingsPanel):
     listVoiceRecordingButtonLabel = {
         "withElapsedTime": _("Say \"Recording a voice message\" and the elapsed time"),
         "labelOnly": _("Say \"Recording a voice message\" without the elapsed time"),
-        "none": _("Like version 5.4: keep the focus in the message field and never announce the button"),
+        "none": _("Like version 6.1.7: the name Unigram gives it"),
     }
-    
+    listPinnedChats = {
+        "unigram": _("Where Unigram says it, after the chat name"),
+        "end": _("Like version 6.1.7: at the end"),
+        "none": _("Do not announce"),
+    }
+
+    @staticmethod
+    def _select(control, labels, value):
+        """Select label for value, or fall back to index 0 so unknown values never break panel build."""
+        if value in labels:
+            control.SetStringSelection(labels[value])
+        else:
+            control.SetSelection(0)
+
+    def _makeGroup(self, parentHelper, label):
+        groupSizer = wx.StaticBoxSizer(wx.VERTICAL, self, label=label)
+        groupBox = groupSizer.GetStaticBox()
+        groupHelper = parentHelper.addItem(gui.guiHelper.BoxSizerHelper(groupBox, sizer=groupSizer))
+        return groupBox, groupHelper
+
     def makeSettings(self, settingsSizer):
         settingsSizerHelper = gui.guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
+
+        # 1. Language and calendar
+        # TRANSLATORS: Group heading in Unigram Ultra settings for language and calendar options
+        langBox, langHelper = self._makeGroup(settingsSizerHelper, _("Language and calendar"))
         # TRANSLATORS: Label for language selection combo box in settings
-        self.lang = settingsSizerHelper.addLabeledControl(_("Interface language in Unigram:"), wx.Choice, choices=list(listLanguages.values()))
-        # cnf maps old saved values onto the list; English if one still slips through.
-        self.lang.SetStringSelection(listLanguages.get(conf.get("lang"), listLanguages["en"]))
-        # Move focus to the chat list after Unigram's main UI finishes loading (5.6.1)
-        self.autoFocusChatList = settingsSizerHelper.addItem(
-            wx.CheckBox(self, label=_("Automatically move focus to the chat list when Unigram starts"))
+        self.lang = langHelper.addLabeledControl(
+            _("Interface language in Unigram:"), wx.Choice, choices=list(listLanguages.values())
         )
+        self._select(self.lang, listLanguages, conf.get("lang"))
+        # TRANSLATORS: Checkbox to convert Gregorian chat dates to Persian Jalali dates
+        self.persianJalaliDates = langHelper.addItem(wx.CheckBox(
+            langBox, label=_("Convert Gregorian chat dates to Persian Jalali (Shamsi) dates")
+        ))
+        self.persianJalaliDates.SetValue(conf.get("persianJalaliDates"))
+
+        # 2. Chat list and folders
+        # TRANSLATORS: Group heading in Unigram Ultra settings for chat list and folder options
+        chatBox, chatHelper = self._makeGroup(settingsSizerHelper, _("Chat list and folders"))
+        self.autoFocusChatList = chatHelper.addItem(wx.CheckBox(
+            chatBox, label=_("Automatically move focus to the chat list when Unigram starts")
+        ))
         self.autoFocusChatList.SetValue(conf.get("autoFocusChatList"))
         # TRANSLATORS: Checkbox to skip Stories in the chat list
-        self.hideStories = settingsSizerHelper.addItem(wx.CheckBox(
-            self, label=_("Hide Stories in the chat list")))
+        self.hideStories = chatHelper.addItem(wx.CheckBox(
+            chatBox, label=_("Hide Stories in the chat list")
+        ))
         self.hideStories.SetValue(conf.get("hideStories"))
         # TRANSLATORS: Label for chat type announcement combo box in settings
-        self.voiceTypeAfterChatName = settingsSizerHelper.addLabeledControl(_("Speak the type of chat in the chat list:"), wx.Choice, choices=[self.listVoiceTypeAfterChatName[item] for item in self.listVoiceTypeAfterChatName])
-        self.voiceTypeAfterChatName.SetStringSelection(self.listVoiceTypeAfterChatName[conf.get("voiceTypeAfterChatName")])
-        
+        self.voiceTypeAfterChatName = chatHelper.addLabeledControl(
+            _("Speak the type of chat in the chat list:"),
+            wx.Choice,
+            choices=[self.listVoiceTypeAfterChatName[item] for item in self.listVoiceTypeAfterChatName],
+        )
+        self._select(self.voiceTypeAfterChatName, self.listVoiceTypeAfterChatName, conf.get("voiceTypeAfterChatName"))
+        # TRANSLATORS: Label for pinned chat announcement position combo box in settings
+        self.pinnedChatPosition = chatHelper.addLabeledControl(
+            _("Announce pinned chats in the chat list:"),
+            wx.Choice,
+            choices=list(self.listPinnedChats.values()),
+        )
+        self._select(
+            self.pinnedChatPosition,
+            self.listPinnedChats,
+            conf.get("pinnedChatPosition") if conf.get("announce_pinned_chats", True) else "none",
+        )
         # TRANSLATORS: Label for the list of chat list announcements in settings
         chat_list_announcements_label = _("Announce on chat list:")
-        self.chatListAnnouncementsLabel = wx.StaticText(self, label=chat_list_announcements_label)
-        settingsSizerHelper.addItem(self.chatListAnnouncementsLabel)
-        
+        self.chatListAnnouncementsLabel = wx.StaticText(chatBox, label=chat_list_announcements_label)
+        chatHelper.addItem(self.chatListAnnouncementsLabel)
         # TRANSLATORS: List of items to announce in chat list
-        self.chatListAnnouncementsList = settingsSizerHelper.addItem(nvdaControls.CustomCheckListBox(
-            self, 
+        self.chatListAnnouncementsList = chatHelper.addItem(nvdaControls.CustomCheckListBox(
+            chatBox,
             choices=[
                 _("Muted chat"),
-                _("Pinned chat"),
                 _("Premium account"),
                 _("Verified account"),
-                _("Online status")
-            ]
+                _("Online status"),
+            ],
         ))
         self.chatListAnnouncementsList.Bind(wx.EVT_CHECKLISTBOX, self.onChatListAnnouncementsChange)
-        
-        # Set initial check states based on configuration
         self.updateChatListAnnouncementsCheckStates()
-        
-        # Select first item by default for better keyboard navigation
         if self.chatListAnnouncementsList.GetCount() > 0:
             self.chatListAnnouncementsList.Select(0)
-        
-        # TRANSLATORS: Label for message sender announcement combo box in settings
-        self.saySenderName = settingsSizerHelper.addLabeledControl(_("Say the sender's name in:"), wx.Choice, choices=[self.listSaySenderName[item] for item in self.listSaySenderName])
-        self.saySenderName.SetStringSelection(self.listSaySenderName[conf.get("saySenderName")])
-        # TRANSLATORS: Label for action when pressing up arrow in edit field combo box
-        self.action_when_pressing_up_arrow_in_text_field = settingsSizerHelper.addLabeledControl(
-            _("Action when pressing the up arrow in the message edit field"), wx.Choice, choices=list(self.list_actions_when_pressing_up_arrow_in_text_field.values()))
-        self.action_when_pressing_up_arrow_in_text_field.SetStringSelection(self.list_actions_when_pressing_up_arrow_in_text_field[conf.get("action_when_pressing_up_arrow_in_text_field")])
-        # TRANSLATORS: Checkbox for announcing "Not seen" before message content
-        self.unreadBeforeMessageContent = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Speak \"Not Seen\" before reading contents of a message")))
-        self.unreadBeforeMessageContent.SetValue(conf.get("unreadBeforeMessageContent"))
-        # Alt+[ toggles this setting directly; expose the persistent default-off
-        # behavior in settings as well so it can be selected without the shortcut (5.6.3).
-        self.messageHeaderAtTheEnd = settingsSizerHelper.addItem(wx.CheckBox(
-            self, label=_("Announce message headers after the message content")))
-        self.messageHeaderAtTheEnd.SetValue(conf.get("messageHeaderAtTheEnd"))
-        # TRANSLATORS: Checkbox for announcing roles such as administrator/owner in communities
-        self.notify_administrators_in_messages = settingsSizerHelper.addItem(wx.CheckBox(
-            self, label=_('Announce the roles such as "Administrator" and "Owner" on messages in communities')))
-        self.notify_administrators_in_messages.SetValue(
-            conf.get("notify administrators in messages"))
         # TRANSLATORS: Checkbox for announcing folder names when switching
-        self.voiceFolderNames = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Speak folder names when switching between them")))
+        self.voiceFolderNames = chatHelper.addItem(wx.CheckBox(
+            chatBox, label=_("Speak folder names when switching between them")
+        ))
         self.voiceFolderNames.SetValue(conf.get("voiceFolderNames"))
-        # TRANSLATORS: Checkbox for sound notification when deleting
-        self.audioPlaybackWhenDeleted = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Notify about deleting a message and chat with a sound")))
-        self.audioPlaybackWhenDeleted.SetValue(conf.get("audioPlaybackWhenDeleted"))
-        # TRANSLATORS: Checkbox for confirmation dialog when deleting
-        self.confirmation_at_deletion = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Display confirmation dialog when deleting messages and chats")))
-        self.confirmation_at_deletion.SetValue(conf.get("confirmation_at_deletion"))
-        # TRANSLATORS: Unigram announces recording cancellation itself.
-        self.voiceMessageRecordingIndicator = settingsSizerHelper.addLabeledControl(
+
+        # 3. Messages, polls, and profiles
+        # TRANSLATORS: Group heading in Unigram Ultra settings for message reading, polls, and profiles
+        msgBox, msgHelper = self._makeGroup(settingsSizerHelper, _("Messages, polls, and profiles"))
+        # TRANSLATORS: Label for message sender announcement combo box in settings
+        self.saySenderName = msgHelper.addLabeledControl(
+            _("Say the sender's name in:"),
+            wx.Choice,
+            choices=[self.listSaySenderName[item] for item in self.listSaySenderName],
+        )
+        self._select(self.saySenderName, self.listSaySenderName, conf.get("saySenderName"))
+        # TRANSLATORS: Label for action when pressing up arrow in edit field combo box
+        self.action_when_pressing_up_arrow_in_text_field = msgHelper.addLabeledControl(
+            _("Action when pressing the up arrow in the message edit field"),
+            wx.Choice,
+            choices=list(self.list_actions_when_pressing_up_arrow_in_text_field.values()),
+        )
+        self._select(
+            self.action_when_pressing_up_arrow_in_text_field,
+            self.list_actions_when_pressing_up_arrow_in_text_field,
+            conf.get("action_when_pressing_up_arrow_in_text_field"),
+        )
+        # TRANSLATORS: Checkbox for announcing "Not seen" before message content
+        self.unreadBeforeMessageContent = msgHelper.addItem(wx.CheckBox(
+            msgBox, label=_("Speak \"Not Seen\" before reading contents of a message")
+        ))
+        self.unreadBeforeMessageContent.SetValue(conf.get("unreadBeforeMessageContent"))
+        self.messageHeaderAtTheEnd = msgHelper.addItem(wx.CheckBox(
+            msgBox, label=_("Announce message headers after the message content")
+        ))
+        self.messageHeaderAtTheEnd.SetValue(conf.get("messageHeaderAtTheEnd"))
+        self.announceMessageFieldChat = msgHelper.addItem(wx.CheckBox(
+            msgBox,
+            label=_(
+                "Announce the chat or topic a message will be sent to in the message edit field, "
+                "and the person a reply goes to"
+            ),
+        ))
+        self.announceMessageFieldChat.SetValue(conf.get("announceMessageFieldChat"))
+        # TRANSLATORS: Checkbox for structured poll reading with numbered options and percentages
+        self.structuredPollReading = msgHelper.addItem(wx.CheckBox(
+            msgBox, label=_("Read polls with numbered options, vote percentages, and voted state")
+        ))
+        self.structuredPollReading.SetValue(conf.get("structuredPollReading"))
+        self.suppressMessagesListAnnouncement = msgHelper.addItem(wx.CheckBox(
+            msgBox,
+            label=_('Do not announce "list" before a message when moving through a chat with the arrow keys'),
+        ))
+        self.suppressMessagesListAnnouncement.SetValue(conf.get("suppressMessagesListAnnouncement"))
+        # TRANSLATORS: Checkbox for announcing roles such as administrator/owner in communities
+        self.notify_administrators_in_messages = msgHelper.addItem(wx.CheckBox(
+            msgBox, label=_('Announce the roles such as "Administrator" and "Owner" on messages in communities')
+        ))
+        self.notify_administrators_in_messages.SetValue(conf.get("notify administrators in messages"))
+        # TRANSLATORS: Checkbox for reading URL descriptions
+        self.actionDescriptionForLinks = msgHelper.addItem(wx.CheckBox(
+            msgBox, label=_("Read description of URLs attached to messages")
+        ))
+        self.actionDescriptionForLinks.SetValue(conf.get("actionDescriptionForLinks"))
+        # TRANSLATORS: Checkbox for reading full YouTube descriptions
+        self.voiceFullDescriptionOfLinkToYoutube = msgHelper.addItem(wx.CheckBox(
+            msgBox, label=_("Read full video description in YouTube URLs")
+        ))
+        self.voiceFullDescriptionOfLinkToYoutube.SetValue(conf.get("voiceFullDescriptionOfLinkToYoutube"))
+        # TRANSLATORS: Checkbox for announcing message reactions
+        self.voice_the_presence_of_a_reaction = msgHelper.addItem(wx.CheckBox(
+            msgBox, label=_("Announce if the message contains a reaction")
+        ))
+        self.voice_the_presence_of_a_reaction.SetValue(conf.get("voice_the_presence_of_a_reaction"))
+        self.labelProfileIdentityButton = msgHelper.addItem(wx.CheckBox(
+            msgBox,
+            label=_(
+                "In a group or channel profile, announce the chat name and member count instead of "
+                "\"Identity root\" when tabbing past the name"
+            ),
+        ))
+        self.labelProfileIdentityButton.SetValue(conf.get("labelProfileIdentityButton"))
+
+        # 4. Voice recording, sounds, and deletion
+        # TRANSLATORS: Group heading in Unigram Ultra settings for voice recording, sound cues, and deletion
+        soundBox, soundHelper = self._makeGroup(settingsSizerHelper, _("Voice recording, sounds, and deletion"))
+        # TRANSLATORS: Label for voice message recording notification combo box
+        self.voiceMessageRecordingIndicator = soundHelper.addLabeledControl(
             _("Notification when a voice message recording starts or is sent:"),
             wx.Choice,
             choices=[self.listVoiceMessageRecordingIndicator[item] for item in self.listVoiceMessageRecordingIndicator],
         )
-        self.voiceMessageRecordingIndicator.SetStringSelection(self.listVoiceMessageRecordingIndicator[conf.get("voiceMessageRecordingIndicator")])
+        self._select(
+            self.voiceMessageRecordingIndicator,
+            self.listVoiceMessageRecordingIndicator,
+            conf.get("voiceMessageRecordingIndicator"),
+        )
+        self.voiceRecordingButtonLabel = soundHelper.addLabeledControl(
+            _("When the focus is on the voice message record button, announce it as:"),
+            wx.Choice,
+            choices=list(self.listVoiceRecordingButtonLabel.values()),
+        )
+        self._select(
+            self.voiceRecordingButtonLabel,
+            self.listVoiceRecordingButtonLabel,
+            conf.get("voiceRecordingButtonLabel"),
+        )
+        self.keepFocusOnRecordButton = soundHelper.addItem(wx.CheckBox(
+            soundBox,
+            label=_("Leave the focus on the voice message record button when Unigram moves it there"),
+        ))
+        self.keepFocusOnRecordButton.SetValue(conf.get("keepFocusOnRecordButton"))
+        # TRANSLATORS: Checkbox for fixing toggle button issues
+        self.isFixedToggleButton = soundHelper.addItem(wx.CheckBox(
+            soundBox,
+            label=_("Check this box if the voice message recording function or the voice message playback speed change function does not work properly"),
+        ))
+        self.isFixedToggleButton.SetValue(conf.get("isFixedToggleButton"))
+        # TRANSLATORS: Checkbox for playing a sound while the other side is typing in the open chat
+        self.play_typing_sound = soundHelper.addItem(wx.CheckBox(
+            soundBox, label=_("Play a sound while the other side is typing in the open chat")
+        ))
+        self.play_typing_sound.SetValue(conf.get("play_typing_sound"))
+        self.play_end_of_chat_sound = soundHelper.addItem(wx.CheckBox(
+            soundBox, label=_("Play a sound when reaching the end of a chat")
+        ))
+        self.play_end_of_chat_sound.SetValue(conf.get("play_end_of_chat_sound"))
+        # TRANSLATORS: Checkbox for sound notification when deleting
+        self.audioPlaybackWhenDeleted = soundHelper.addItem(wx.CheckBox(
+            soundBox, label=_("Notify about deleting a message and chat with a sound")
+        ))
+        self.audioPlaybackWhenDeleted.SetValue(conf.get("audioPlaybackWhenDeleted"))
+        # TRANSLATORS: Checkbox for confirmation dialog when deleting
+        self.confirmation_at_deletion = soundHelper.addItem(wx.CheckBox(
+            soundBox, label=_("Display confirmation dialog when deleting messages and chats")
+        ))
+        self.confirmation_at_deletion.SetValue(conf.get("confirmation_at_deletion"))
+        self.openSoundsFolder = soundHelper.addItem(wx.Button(
+            soundBox, label=_("Open Unigram Ultra sounds folder")
+        ))
+        self.openSoundsFolder.Bind(wx.EVT_BUTTON, openSoundFolder)
+
+        # 5. File transfers and progress
+        # TRANSLATORS: Group heading in Unigram Ultra settings for file transfer progress
+        xferBox, xferHelper = self._makeGroup(settingsSizerHelper, _("File transfers and progress"))
         # TRANSLATORS: Label for progress bar announcement combo box
-        self.voicingPerformanceIndicators = settingsSizerHelper.addLabeledControl(_("Select the progress bar notification level:"), wx.Choice, choices=[self.listVoicingPerformanceIndicators[item] for item in self.listVoicingPerformanceIndicators])
-        self.voicingPerformanceIndicators.SetStringSelection(self.listVoicingPerformanceIndicators.get(conf.get("voicingPerformanceIndicators"), self.listVoicingPerformanceIndicators["upload_download"]))
-        self.fileTransferProgressInterval = settingsSizerHelper.addLabeledControl(
-            _("File transfer progress announcement interval (percent):"), wx.SpinCtrl, min=1, max=100)
+        self.voicingPerformanceIndicators = xferHelper.addLabeledControl(
+            _("Select the progress bar notification level:"),
+            wx.Choice,
+            choices=[self.listVoicingPerformanceIndicators[item] for item in self.listVoicingPerformanceIndicators],
+        )
+        self._select(
+            self.voicingPerformanceIndicators,
+            self.listVoicingPerformanceIndicators,
+            conf.get("voicingPerformanceIndicators"),
+        )
+        self.fileTransferProgressInterval = xferHelper.addLabeledControl(
+            _("File transfer progress announcement interval (percent):"), wx.SpinCtrl, min=1, max=100
+        )
         self.fileTransferProgressInterval.SetValue(conf.get("fileTransferProgressInterval"))
         # TRANSLATORS: Checkbox to play NVDA's progress tone with each announced percentage
-        self.play_progress_sound = settingsSizerHelper.addItem(wx.CheckBox(
-            self, label=_("Play a sound together with each announced percentage")))
+        self.play_progress_sound = xferHelper.addItem(wx.CheckBox(
+            xferBox, label=_("Play a sound together with each announced percentage")
+        ))
         self.play_progress_sound.SetValue(conf.get("play_progress_sound"))
-        # TRANSLATORS: Checkbox for reading URL descriptions
-        self.actionDescriptionForLinks = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Read description of URLs attached to messages")))
-        self.actionDescriptionForLinks.SetValue(conf.get("actionDescriptionForLinks"))
-        # TRANSLATORS: Checkbox for reading full YouTube descriptions
-        self.voiceFullDescriptionOfLinkToYoutube = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Read full video description in YouTube URLs")))
-        self.voiceFullDescriptionOfLinkToYoutube.SetValue(conf.get("voiceFullDescriptionOfLinkToYoutube"))
-        # TRANSLATORS: Checkbox for announcing message reactions
-        self.voice_the_presence_of_a_reaction = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Announce if the message contains a reaction")))
-        self.voice_the_presence_of_a_reaction.SetValue(conf.get("voice_the_presence_of_a_reaction"))
-        
-        # TRANSLATORS: Checkbox for fixing toggle button issues
-        self.isFixedToggleButton = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Check this box if the voice message recording function or the voice message playback speed change function does not work properly")))
-        self.isFixedToggleButton.SetValue(conf.get("isFixedToggleButton"))
-        # Play an audible notification when navigating past the final message in a chat (5.6.3)
-        self.play_end_of_chat_sound = settingsSizerHelper.addItem(wx.CheckBox(
-            self, label=_("Play a sound when reaching the end of a chat")))
-        self.play_end_of_chat_sound.SetValue(conf.get("play_end_of_chat_sound"))
-        # Play looped Typing.wav while the other side is typing/recording in the open chat (5.5.1)
-        self.play_typing_sound = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Play a sound while the other side is typing in the open chat")))
-        self.play_typing_sound.SetValue(conf.get("play_typing_sound"))
-        # Behavior added after version 5.4. Group it under one heading so it is
-        # easy to find, and let each item be turned off to get 5.4 back (5.8.0).
-        newFeaturesSizer = wx.StaticBoxSizer(
-            wx.VERTICAL, self,
-            label=_("Behavior added after version 5.4 (uncheck an item to use the version 5.4 behavior)"))
-        newFeaturesBox = newFeaturesSizer.GetStaticBox()
-        newFeaturesHelper = settingsSizerHelper.addItem(
-            gui.guiHelper.BoxSizerHelper(self, sizer=newFeaturesSizer))
-        # How the record button itself is announced (5.5.7)
-        self.voiceRecordingButtonLabel = newFeaturesHelper.addLabeledControl(
-            _("When the focus is on the voice message record button, announce it as:"), wx.Choice,
-            choices=list(self.listVoiceRecordingButtonLabel.values()))
-        self.voiceRecordingButtonLabel.SetStringSelection(
-            self.listVoiceRecordingButtonLabel.get(conf.get("voiceRecordingButtonLabel"), self.listVoiceRecordingButtonLabel["withElapsedTime"]))
-        # Open the text of rich messages with ALT+C (5.5.9)
-        self.richMessageSupport = newFeaturesHelper.addItem(wx.CheckBox(
-            newFeaturesBox, label=_(
-                "Read the full text of rich messages with ALT+C. "
-                "When unchecked, ALT+C works like version 5.4 and shows only the plain message text")))
-        self.richMessageSupport.SetValue(conf.get("richMessageSupport"))
-        # Name the profile identity button after the chat (5.5.6)
-        self.labelProfileIdentityButton = newFeaturesHelper.addItem(wx.CheckBox(
-            newFeaturesBox, label=_(
-                "In a group or channel profile, announce the chat name and member count instead of "
-                "\"Identity root\" when tabbing past the name. When unchecked, version 5.4 behavior is used "
-                "and the button is announced as \"Identity root\"")))
-        self.labelProfileIdentityButton.SetValue(conf.get("labelProfileIdentityButton"))
-        # Say "Reply"/"Editing" in the message field (5.5.5)
-        self.announceComposerState = newFeaturesHelper.addItem(wx.CheckBox(
-            newFeaturesBox, label=_(
-                "Announce \"Reply\" or \"Editing\" in the message edit field when a message is being "
-                "replied to or edited. When unchecked, version 5.4 behavior is used and the usual "
-                "message prompt is announced instead")))
-        self.announceComposerState.SetValue(conf.get("announceComposerState"))
-        # Name the message field after the chat it sends to (5.8.7)
-        self.announceMessageFieldChat = newFeaturesHelper.addItem(wx.CheckBox(
-            newFeaturesBox, label=_(
-                "Announce the chat or topic a message will be sent to in the message edit field. "
-                "When unchecked, version 5.4 behavior is used and the field is announced without it")))
-        self.announceMessageFieldChat.SetValue(conf.get("announceMessageFieldChat"))
-        # Suppress the transient "list" announcement before a message (5.6.3)
-        self.suppressMessagesListAnnouncement = newFeaturesHelper.addItem(wx.CheckBox(
-            newFeaturesBox, label=_(
-                'Do not announce "list" before a message when moving through a chat with the arrow keys. '
-                'When unchecked, version 5.4 behavior is used and NVDA announces the message list as usual')))
-        self.suppressMessagesListAnnouncement.SetValue(conf.get("suppressMessagesListAnnouncement"))
-        # Button to open the bundled sounds folder (5.5.4)
-        self.openSoundsFolder = settingsSizerHelper.addItem(wx.Button(self, label=_("Open Unigram Ultra sounds folder")))
-        self.openSoundsFolder.Bind(wx.EVT_BUTTON, openSoundFolder)
+
+        # 6. Updates
+        # TRANSLATORS: Group heading in Unigram Ultra settings for add-on updates
+        updBox, updHelper = self._makeGroup(settingsSizerHelper, _("Updates"))
         # TRANSLATORS: Checkbox for automatic update checking
-        self.is_automatically_check_for_updates = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Check for Unigram Ultra updates on NVDA startup")))
+        self.is_automatically_check_for_updates = updHelper.addItem(wx.CheckBox(
+            updBox, label=_("Check for Unigram Ultra updates on NVDA startup")
+        ))
         self.is_automatically_check_for_updates.SetValue(conf.get("is_automatically_check_for_updates"))
         # TRANSLATORS: Button to manually check for updates
-        self.checkForUpdates = settingsSizerHelper.addItem(wx.Button(self, label=_("Check for &updates")))
+        self.checkForUpdates = updHelper.addItem(wx.Button(updBox, label=_("Check for &updates")))
         self.checkForUpdates.Bind(wx.EVT_BUTTON, onCheckForUpdates)
-    
-    # The settings behind the "Announce on chat list" checklist, in its order
+
+    # The settings behind the "Announce on chat list" checklist, in its order.
+    # Pinned chat position has its own selector above.
     chatListAnnouncementKeys = (
         "announce_muted_chats",
-        "announce_pinned_chats",
         "announce_premium_accounts",
         "announce_verified_accounts",
         "announce_online_status",
@@ -552,6 +648,9 @@ class UnigramUltraSettings(SettingsPanel):
             conf.set(key, self.chatListAnnouncementsList.IsChecked(index))
         
         conf.set("isFixedToggleButton", self.isFixedToggleButton.IsChecked())
+        conf.set("play_typing_sound", self.play_typing_sound.IsChecked())
+        if not conf.get("play_typing_sound"):
+            Typing_sound_tracking.stop()
         conf.set("is_automatically_check_for_updates", self.is_automatically_check_for_updates.IsChecked())
         conf.set("autoFocusChatList", self.autoFocusChatList.IsChecked())
         conf.set("hideStories", self.hideStories.IsChecked())
@@ -559,24 +658,17 @@ class UnigramUltraSettings(SettingsPanel):
         conf.set("fileTransferProgressInterval", self.fileTransferProgressInterval.GetValue())
         conf.set("play_progress_sound", self.play_progress_sound.IsChecked())
         conf.set("play_end_of_chat_sound", self.play_end_of_chat_sound.IsChecked())
-        conf.set("play_typing_sound", self.play_typing_sound.IsChecked())
         conf.set("voiceRecordingButtonLabel", self.get_key(self.listVoiceRecordingButtonLabel, self.voiceRecordingButtonLabel.GetStringSelection()))
-        conf.set("richMessageSupport", self.richMessageSupport.IsChecked())
+        conf.set("keepFocusOnRecordButton", self.keepFocusOnRecordButton.GetValue())
         conf.set("labelProfileIdentityButton", self.labelProfileIdentityButton.IsChecked())
-        conf.set("announceComposerState", self.announceComposerState.IsChecked())
         conf.set("announceMessageFieldChat", self.announceMessageFieldChat.IsChecked())
         conf.set("suppressMessagesListAnnouncement", self.suppressMessagesListAnnouncement.IsChecked())
-        # Sync the typing-sound tracker with the new setting
-        try:
-            from appModules.unigram import Typing_sound_tracking
-            if self.play_typing_sound.IsChecked():
-                # Resumes on the next focus event in Unigram.
-                Typing_sound_tracking.pouse = True
-            else:
-                Typing_sound_tracking.active = False
-                Typing_sound_tracking.stop_ticking()
-                Typing_sound_tracking.stop_sound()
-        except Exception: pass
+        conf.set("structuredPollReading", self.structuredPollReading.IsChecked())
+        conf.set("persianJalaliDates", self.persianJalaliDates.IsChecked())
+        pinned = self.get_key(self.listPinnedChats, self.pinnedChatPosition.GetStringSelection())
+        conf.set("announce_pinned_chats", pinned != "none")
+        if pinned in ("unigram", "end"):
+            conf.set("pinnedChatPosition", pinned)
         # Sync the file-transfer progress tracker with the new progress-bar setting
         try:
             from appModules.unigram import File_transfer_progress_tracking

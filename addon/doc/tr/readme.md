@@ -50,6 +50,9 @@ Unigram Ultra sesleri eklentinin `appModules\media` klasöründe bulunur. NVDA A
 | **ALT+4** | Unigram Ultra | Odağı klasör listesine taşı |
 | **ALT+5** | Unigram Ultra | Odağı açık profile taşı |
 | **ALT+6** | Unigram Ultra | Odağı grup konuları listesine taşı |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | Odağı metin alanına taşıyın. Odak zaten metin alanındaysa, kısayol tuşlarına bastıktan sonra daha önce olduğu yere taşınır |
 
 ### Arama
@@ -108,7 +111,6 @@ Unigram Ultra sesleri eklentinin `appModules\media` klasöründe bulunur. NVDA A
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | Metin içeriyorsa, iletiyi kopyalayın. Odak bir bağlantı üzerindeyse, bağlantı kopyalanır |
-| **Ctrl+Shift+C** | Unigram Ultra | Mesajları biçimlendirmesini koruyarak kopyala |
 | **ALT+Q** | Unigram Ultra | Mevcut mesajda "Anlık görünüm" düğmesi varsa, tıklayın |
 | **ALT+Delete** | Unigram Ultra | Mesajı veya sohbeti kaldır |
 | **Shift+Delete** | Unigram Ultra | Her iki taraf için mesajı veya sohbeti kaldır |
@@ -120,7 +122,9 @@ Unigram Ultra sesleri eklentinin `appModules\media` klasöründe bulunur. NVDA A
 | **ALT+Shift+R** | Unigram Ultra | Sohbeti okundu olarak işaretle |
 | **Ctrl+Space** | Unigram Ultra | Seçim moduna geç |
 | **Ctrl+S** | Unigram Ultra | Dosyayı kaydeder |
-| **Unassigned** | Unigram Ultra | Mesajı veya sohbeti sabitle |
+| **Ctrl+Alt+P** | Unigram Ultra | Mesajı veya sohbeti sabitle |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | Yanıtlanan mesajı oku |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | Açılır pencerede mesaj metnini göster |
@@ -144,6 +148,7 @@ Unigram Ultra sesleri eklentinin `appModules\media` klasöründe bulunur. NVDA A
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (belgelenmemiş) | Şu anda çalınan sesli mesajı Oynat / Duraklat |
 | **ALT+P** | Unigram Ultra | Şu anda çalınan sesli mesajı Oynat / Duraklat |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | Sesli mesaj çalma hızını hızlandırın/yavaşlatın |
 | **Ctrl+Shift+W** | Unigram (belgelenmemiş) | Ses oynatıcıyı kapat |
 | **ALT+E** | Unigram Ultra | Ses oynatıcıyı kapat |

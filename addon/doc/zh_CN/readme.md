@@ -47,6 +47,9 @@ Unigram Ultra 的声音文件位于插件的 `appModules\media` 文件夹。请�
 | **ALT+4** | Unigram Ultra | 将焦点移到聊天文件夹列表 |
 | **ALT+5** | Unigram Ultra | 将焦点移到已打开的个人资料 |
 | **ALT+6** | Unigram Ultra | 将焦点移到群组话题列表 |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | 将焦点移到编辑字段。如果焦点已在编辑字段中，按下快捷键后会移回先前所在的位置 |
 
 ### 搜索
@@ -105,7 +108,6 @@ Unigram Ultra 的声音文件位于插件的 `appModules\media` 文件夹。请�
 |---|---|---|
 | **Space** | Unigram Ultra | 播放或停止焦点所在的语音或视频消息，或打开消息附加的媒体 |
 | **Ctrl+C** | Unigram Ultra | 如果消息包含文本则复制消息；如果焦点位于链接上，则复制该链接 |
-| **Ctrl+Shift+C** | Unigram Ultra | 保留格式复制消息 |
 | **ALT+Q** | Unigram Ultra | 如果当前消息中包含“即时预览”按钮，则按下它 |
 | **ALT+Delete** | Unigram Ultra | 删除消息或聊天 |
 | **Shift+Delete** | Unigram Ultra | 为双方删除消息或聊天 |
@@ -117,7 +119,9 @@ Unigram Ultra 的声音文件位于插件的 `appModules\media` 文件夹。请�
 | **ALT+Shift+R** | Unigram Ultra | 将聊天标记为已读 |
 | **Ctrl+Space** | Unigram Ultra | 切换到选择模式 |
 | **Ctrl+S** | Unigram Ultra | 保存文件 |
-| **Unassigned** | Unigram Ultra | 置顶消息或聊天 |
+| **Ctrl+Alt+P** | Unigram Ultra | 置顶消息或聊天 |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | 读出原始消息，也就是所回复的消息 |
 | **Right Arrow** | Unigram Ultra | 移到焦点消息中的下一个媒体附件 |
 | **ALT+C** | Unigram Ultra | 在弹出窗口中显示消息文本 |
@@ -141,6 +145,7 @@ Unigram Ultra 的声音文件位于插件的 `appModules\media` 文件夹。请�
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram（官方文档未列出） | 播放或暂停当前正在播放的语音消息 |
 | **ALT+P** | Unigram Ultra | 播放或暂停当前正在播放的语音消息 |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | 提高或降低语音消息播放速度 |
 | **Ctrl+Shift+W** | Unigram（官方文档未列出） | 关闭音频播放器 |
 | **ALT+E** | Unigram Ultra | 关闭音频播放器 |

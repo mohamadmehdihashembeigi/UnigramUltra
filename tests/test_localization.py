@@ -22,12 +22,14 @@ MESSAGE_FIELD_CHAT_LABEL = (
 	"Announce the chat or topic a message will be sent to in the message edit field. "
 	"When unchecked, version 5.4 behavior is used and the field is announced without it"
 )
-# Unigram Ultra 1.0.1 changelog.
+# Unigram Ultra 2.0.0 changelog.
 ULTRA_CHANGELOG = (
-	"""- Fixed Alt+T failing to announce the open chat's name and status (online / last seen) and disappearing from NVDA Input Gestures due to a misplaced @script decorator.
-- Added fallback header text extraction and UIA lookup in Alt+T so chat name and status are announced reliably even when Profile.name is incomplete or deeply nested in Unigram 13.x.
-- Restored focus to the last focused chat row in ChatsList when pressing Escape in an open chat moves focus to the list header or first row (PR #1 by @serrebidev).
-- Clarified the Alt+T shortcut description in the English and Persian help lists (Alt+H) and Persian Input Gestures."""
+	"""- Rebased onto Kostya Gladkiy's UnigramPlus 6.1.7 and keyang556's 6.1.8-beta1 while preserving all Unigram Ultra features and merged PRs (#1, #3, #4, #5).
+- Fixed Alt+D, Alt+1, Alt+2, and all window shortcuts in Unigram 13.4 by locating the content host by window class instead of fixed child index, plus full multilingual Telegram Desktop support (Alt+1, Alt+2, Alt+4, Alt+D, Alt+S, Alt+E, Enter, Backspace, Left Arrow).
+- Faster message and chat-list navigation via single-request batched UIA child reading, plus restored file extensions in the Files tab, native Ctrl+C, reply target names, configurable pinned-chat position, and separate voice record button focus/announcement settings.
+- Added live audio/voice playback status readout without moving focus (Alt+Shift+T).
+- Added quick navigation shortcuts: next unread chat (Alt+7), pinned message preview and jump (Alt+8), unread mentions/reactions (Alt+9), bot inline buttons and poll options (Alt+B), pin/unpin (Ctrl+Alt+P), and copy message link (Ctrl+Shift+L).
+- Added structured poll reading (numbered options, percentages, voted and correct markers), optional Persian Jalali (Shamsi) date conversion, and a cleanly grouped Unigram Ultra settings panel in NVDA."""
 )
 # Historical 6.0.1beta1 changelog kept in upstream PO catalogs.
 RELEASE_CHANGELOG = (
@@ -242,17 +244,17 @@ def test_required_strings_are_translated_in_every_locale():
 		)
 
 
-def test_release_version_is_101():
+def test_release_version_is_200():
 	build_vars = (ROOT / "buildVars.py").read_text(encoding="utf-8")
 	pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 	lockfile = (ROOT / "uv.lock").read_text(encoding="utf-8")
 
 	assert 'addon_name="unigramUltra"' in build_vars
-	assert 'addon_version="1.0.1"' in build_vars
+	assert 'addon_version="2.0.0"' in build_vars
 	assert 'addon_lastTestedNVDAVersion="2026.3.1"' in build_vars
 	assert 'name = "unigramultra"' in pyproject
-	assert 'version = "1.0.1"' in pyproject
-	assert 'name = "unigramultra"\nversion = "1.0.1"' in lockfile
+	assert 'version = "2.0.0"' in pyproject
+	assert 'name = "unigramultra"\nversion = "2.0.0"' in lockfile
 
 	# addon/manifest.ini is a gitignored build artifact and may be stale, so the
 	# template is what gets checked: it is what carries addon_version into the build.
@@ -260,11 +262,11 @@ def test_release_version_is_101():
 	assert "version = {addon_version}" in template
 
 
-def test_catalogs_keep_the_101_translation_metadata():
+def test_catalogs_keep_the_200_translation_metadata():
 	for locale_dir in sorted(path for path in LOCALE_DIR.iterdir() if path.is_dir()):
 		catalog_path = locale_dir / "LC_MESSAGES" / "nvda.po"
 		catalog = catalog_path.read_text(encoding="utf-8")
-		assert '"Project-Id-Version: Unigram Ultra 1.0.1\\n"' in catalog
+		assert '"Project-Id-Version: Unigram Ultra 2.0.0\\n"' in catalog
 
 
 def test_current_release_changelog_comes_from_the_changelog_source():
@@ -273,7 +275,7 @@ def test_current_release_changelog_comes_from_the_changelog_source():
 	exec(compile(changelog, "changelog.py", "exec"), namespace)
 
 	assert namespace["value"] == ULTRA_CHANGELOG
-	for marker in ("Alt+T", "Input Gestures", "ChatsList", "PR #1", "@serrebidev", "Alt+H"):
+	for marker in ("6.1.7", "6.1.8-beta1", "Alt+D", "13.4", "Alt+Shift+T", "Alt+7", "Alt+8", "Alt+9", "Alt+B", "Ctrl+Alt+P", "Ctrl+Shift+L", "Jalali"):
 		assert marker in changelog, marker
 
 
@@ -282,14 +284,11 @@ def test_every_catalog_translates_the_current_release_changelog():
 		catalog_path = locale_dir / "LC_MESSAGES" / "nvda.po"
 		entries = _parse_po(catalog_path)
 		history = _parse_po(catalog_path, obsolete=True)
-		# Catalogs refreshed against the 1.0.1 POT move the 6.0.1beta1 notes to obsolete history.
 		if entries.get(ULTRA_CHANGELOG):
 			ultra_lines = entries[ULTRA_CHANGELOG].split("\n")
-			assert len(ultra_lines) == 4, locale_dir.name
-			assert "Alt+T" in ultra_lines[0], locale_dir.name
-			changelog_601 = entries.get(RELEASE_CHANGELOG) or history.get(RELEASE_CHANGELOG)
-		else:
-			changelog_601 = entries.get(RELEASE_CHANGELOG)
+			assert len(ultra_lines) == 6, locale_dir.name
+			assert "Alt+D" in entries[ULTRA_CHANGELOG], locale_dir.name
+		changelog_601 = entries.get(RELEASE_CHANGELOG) or history.get(RELEASE_CHANGELOG)
 		assert changelog_601, locale_dir.name
 		lines = changelog_601.split("\n")
 		assert len(lines) == 7, locale_dir.name

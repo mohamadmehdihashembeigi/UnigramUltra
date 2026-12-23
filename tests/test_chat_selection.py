@@ -328,7 +328,8 @@ def _focus_chat(chat, selection_mode):
 	saved = {}
 	app = SimpleNamespace(
 		isUnigramWindow=True,
-		_chat_list_return=None,
+		# UnigramPlus 6.1.4: Space on an album song or file sends the focus back to the message
+		_album_return=None,
 		_restore_focus_after_record_button=lambda obj: False,
 		_mute_record_mode_switch=lambda obj, event: False,
 		_remember_messages_button=lambda obj: None,

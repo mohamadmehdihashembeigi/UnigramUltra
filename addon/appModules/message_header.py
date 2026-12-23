@@ -48,7 +48,12 @@ def move_profile_header_after_content(name, content_anchor=""):
 	if not name:
 		return name
 	if content_anchor:
-		content_index = name.rfind(content_anchor)
+		# Unigram names the row "<sender>: <file>, <caption>, <size>" (Automation.GetSummary joins
+		# them with ": " in every language). The sender may hold ": " and the caption may repeat
+		# the file name, so the file is the first anchor right after ": " (6.1.6beta2).
+		content_index = name.find(": " + content_anchor)
+		if content_index >= 0:
+			content_index += 2
 	else:
 		separator_index = name.find(": ")
 		content_index = separator_index + 2 if separator_index >= 0 else -1
@@ -60,3 +65,35 @@ def move_profile_header_after_content(name, content_anchor=""):
 		return name
 	separator = " " if content[-1] in ".?!,:;" else ", "
 	return content + separator + header
+
+
+# The parts of a message that hold its text, as in unigram.py (Alt+C)
+_MESSAGE_TEXT_AUTOMATION_IDS = ("TextBlock", "Message", "Question", "QuestionText", "RecognizedText")
+
+
+def _clean_text(value):
+	try:
+		text = str(value or "")
+	except Exception:
+		return ""
+	return "\n".join(line.rstrip() for line in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")).strip()
+
+
+def message_content_anchor(message):
+	"""The text parts of a message joined, exactly as its name has them (zero-width joiners
+	are kept), for move_message_header_after_content. "" when the message has no text."""
+	parts = []
+	try:
+		children = tuple(message.children or ())
+	except Exception:
+		children = ()
+	for node in children:
+		try:
+			if getattr(node, "UIAAutomationId", "") not in _MESSAGE_TEXT_AUTOMATION_IDS:
+				continue
+			text = _clean_text(node.name)
+		except Exception:
+			continue
+		if text and text not in parts:
+			parts.append(text)
+	return "\n\n".join(parts)

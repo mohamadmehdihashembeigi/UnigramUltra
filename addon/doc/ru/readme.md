@@ -49,6 +49,9 @@
 | **ALT+4** | Unigram Ultra | Переместить фокус к списку папок |
 | **ALT+5** | Unigram Ultra | Переместить фокус к открытому профилю |
 | **ALT+6** | Unigram Ultra | Переместить фокус к списку обсуждений в группах |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | Переместить фокус в поле редактирования. Если фокус уже находится в поле редактирования, тогда, после нажатия горячей клавиши, фокус переместится туда, где был прежде |
 
 ### Поиск
@@ -107,7 +110,6 @@
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | Скопировать сообщение если оно содержит текст. Если фокус находится на ссылке то будет скопирована ссылка |
-| **Ctrl+Shift+C** | Unigram Ultra | Копировать сообщения с сохранением форматирования |
 | **ALT+Q** | Unigram Ultra | Нажать кнопку "Мгновенный просмотр" если она есть в текущем сообщении |
 | **ALT+Delete** | Unigram Ultra | Удалить сообщение или чат |
 | **Shift+Delete** | Unigram Ultra | Удалить сообщение или чат с обеих сторон |
@@ -119,7 +121,9 @@
 | **ALT+Shift+R** | Unigram Ultra | Отметить чат как прочитанный |
 | **Ctrl+Space** | Unigram Ultra | Переключение в режим выбора |
 | **Ctrl+S** | Unigram Ultra | Сохраняет файл |
-| **Unassigned** | Unigram Ultra | Закрепить сообщение или чат |
+| **Ctrl+Alt+P** | Unigram Ultra | Закрепить сообщение или чат |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | Читать исходное сообщение, сообщение, на которое был дан ответ |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | Показать текст сообщения во всплывающем окне |
@@ -143,6 +147,7 @@
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (не документировано) | Приостановить или возобновить голосовое сообщение которое воспроизводится в данный момент |
 | **ALT+P** | Unigram Ultra | Приостановить или возобновить голосовое сообщение которое воспроизводится в данный момент |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | Увеличить или уменьшить скорость воспроизведения голосовых сообщений |
 | **Ctrl+Shift+W** | Unigram (не документировано) | Закрыть аудио плеер |
 | **ALT+E** | Unigram Ultra | Закрыть аудио плеер |

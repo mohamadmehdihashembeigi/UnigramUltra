@@ -48,6 +48,9 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 | **ALT+4** | Unigram Ultra | फोकस लाई च्याट फोल्डरहरूको सूचीमा सार्नुहोस् |
 | **ALT+5** | Unigram Ultra | हाल खोलिएको च्याट प्रोफाइलमा फोकस सार्नुहोस । |
 | **ALT+6** | Unigram Ultra | Move focus to the list of group threads |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | सम्पादन बाकसमा फोकस सार्नुहोस्। यदि फोकस पहिले नै सम्पादन बाकसमा छ भने, हटकी थिचेपछि, यो पहिलेकै स्थानमा सर्नेछ। |
 
 ### खोज
@@ -106,7 +109,6 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | यदि यदि सन्देश लिखितहो भने सन्देश प्रतिलिपि गर्नुहोस्। यदि फोकस लिङ्कमा छ भने, लिङ्क प्रतिलिपि गरिनेछ |
-| **Ctrl+Shift+C** | Unigram Ultra | ढाँचा सुरक्षित गरी सन्देशहरू प्रतिलिपि गर्नुहोस् |
 | **ALT+Q** | Unigram Ultra | यदि हालको सन्देशमा तत्काल हेर्ने विकल्प समावेश छभने, "तत्काल हेर्ने" बटन थिच्नुहोस् |
 | **ALT+Delete** | Unigram Ultra | सन्देश वा कुराकानि मेटाउनुहोस् |
 | **Shift+Delete** | Unigram Ultra | दुबै तर्फबाट सन्देश वा कुराकानि मेटाउनुहोस् |
@@ -118,7 +120,9 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 | **ALT+Shift+R** | Unigram Ultra | च्याटलाई पढिएको भनी चिन्ह लगाउनुहोस् |
 | **Ctrl+Space** | Unigram Ultra | चयन मोडमा जाँनुहोस् |
 | **Ctrl+S** | Unigram Ultra | फाइल सुरक्षित गर्छ |
-| **Unassigned** | Unigram Ultra | सन्देश वा च्याट पिन गर्नुहोस् |
+| **Ctrl+Alt+P** | Unigram Ultra | सन्देश वा च्याट पिन गर्नुहोस् |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | कुन् शन्देशमा जबाफ प्राप्त भएकोहो, त्यो पनि पढ्नुहोस । |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | पपअप विन्डोमा लिखित शन्देश देखाउनुहोस् |
@@ -142,6 +146,7 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (कागजातमा उल्लेख नभएको) | हाल चलिरहेको आवाज सन्देश बजाउँनुहोस/रोक्नुहोस |
 | **ALT+P** | Unigram Ultra | हाल चलिरहेको आवाज सन्देश बजाउँनुहोस/रोक्नुहोस |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | आवाज शन्देशहरूको बज्ने गति बढाउनुहोस्/घटाउनुहोस् |
 | **Ctrl+Shift+W** | Unigram (कागजातमा उल्लेख नभएको) | अडियो प्लेयर बन्द गर्नुहोस् |
 | **ALT+E** | Unigram Ultra | अडियो प्लेयर बन्द गर्नुहोस् |

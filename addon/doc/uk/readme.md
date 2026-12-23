@@ -48,6 +48,9 @@
 | **ALT+4** | Unigram Ultra | Перенести фокус до списку папок чатів |
 | **ALT+5** | Unigram Ultra | Перемістити фокус до відкритого профілю |
 | **ALT+6** | Unigram Ultra | Перемістити фокус до списку гілок групи |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | Перенести фокус в поле введення повідомлення. Якщо фокус вже знаходиться в цьому полі, при натисканні він повернеться на останній елемент який був у фокусі |
 
 ### Пошук
@@ -106,7 +109,6 @@
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | Скопіювати повідомлення, якщо воно містить текст. Якщо фокус знаходиться на посиланні, буде скопійовано текст посилання |
-| **Ctrl+Shift+C** | Unigram Ultra | Копіювати повідомлення зі збереженням форматування |
 | **ALT+Q** | Unigram Ultra | Натиснути кнопку "Миттєвий перегляд", якщо така міститься в поточному повідомленні |
 | **ALT+Delete** | Unigram Ultra | Видалити повідомлення або чат |
 | **Shift+Delete** | Unigram Ultra | Видалити повідомлення або чат в для обох співрозмовників |
@@ -118,7 +120,9 @@
 | **ALT+Shift+R** | Unigram Ultra | Позначити чат як прочитаний |
 | **Ctrl+Space** | Unigram Ultra | Перейти у режим вибору |
 | **Ctrl+S** | Unigram Ultra | Зберігає файл |
-| **Unassigned** | Unigram Ultra | Прикріпити повідомлення або чат |
+| **Ctrl+Alt+P** | Unigram Ultra | Прикріпити повідомлення або чат |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | Озвучити те повідомлення, у відповідь на яке було надіслано поточне повідомлення |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | Показати текст повідомлення у спливаючому вікні |
@@ -142,6 +146,7 @@
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (не задокументовано) | Відтворити/призупинити голосове повідомлення, яке зараз відтворюється |
 | **ALT+P** | Unigram Ultra | Відтворити/призупинити голосове повідомлення, яке зараз відтворюється |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | Пришвидшити/уповільнити швидкість відтворення голосового повідомлення |
 | **Ctrl+Shift+W** | Unigram (не задокументовано) | Закрити аудіопрогравач |
 | **ALT+E** | Unigram Ultra | Закрити аудіопрогравач |

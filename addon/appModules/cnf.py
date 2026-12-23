@@ -38,11 +38,10 @@ listLanguages = {
     "vi": _("Vietnamese"),
 }
 
-# Keys that older versions saved and the list no longer has: Chinese is a single
-# "zh" in UnigramPlus 6.0.0 and before 5.5.4, and Slovak was stored under "sl",
-# which is Slovenian's code.
+# Keys that older versions saved and the list no longer has: Slovak was stored
+# under "sl", which is Slovenian's code, before 5.8.7 and in Kostya Gladkiy's
+# UnigramPlus 6.0.0 to 6.1.7.
 _RENAMED_LANGUAGES = {
-    "zh": "zh_TW",
     "sl": "sk",
 }
 
@@ -72,8 +71,8 @@ def migrateLanguage(saved, default):
         return saved
     if saved == "pt":
         return default if default in ("pt_BR", "pt_PT") else "pt_BR"
-    # A saved "zh" was "Chinese (Traditional)" with Traditional phrases, whatever
-    # NVDA's own language is, so it is always zh_TW.
+    if saved == "zh":
+        return default if default in ("zh_CN", "zh_TW") else "zh_TW"
     renamed = _RENAMED_LANGUAGES.get(saved)
     if renamed in listLanguages:
         return renamed
@@ -118,23 +117,46 @@ spec = (
     "announce_pinned_chats = boolean(default=True)",
     # TRANSLATORS: Setting for announcing online status in chat list
     "announce_online_status = boolean(default=True)",
+    # Learned words of Telegram Desktop's language from chats (UnigramPlus 6.1.7)
+    "telegram_desktop_reply_label = string(default='')",
+    "telegram_desktop_from_me = string(default='')",
+    "telegram_desktop_seen = string(default='')",
+    "telegram_desktop_chat_name_label = string(default='')",
+    "telegram_desktop_chat_delivery_label = string(default='')",
+    "telegram_desktop_chat_muted_label = string(default='')",
     "play_end_of_chat_sound = boolean(default=True)",
     "play_typing_sound = boolean(default=True)",
-    # Behavior that this fork added after 5.4. Each is on by default and can be
-    # turned off to get the older behavior back.
-    # How the voice/video record button is announced (5.5.7).
+    # Behavior beyond Kostya Gladkiy's UnigramPlus 6.1.7. Each can be toggled
+    # independently in Unigram Ultra settings.
+    # How the voice/video record button is announced (5.5.7 / 6.1.8beta1).
     "voiceRecordingButtonLabel = string(default='withElapsedTime')",
-    # Rich message detection for ALT+C (5.5.9).
-    "richMessageSupport = boolean(default=True)",
+    # Leave the focus on the record button when Unigram moves it there (6.1.8beta1).
+    "keepFocusOnRecordButton = boolean(default=True)",
     # Name the profile identity button after the chat instead of "Identity root" (5.5.6).
     "labelProfileIdentityButton = boolean(default=True)",
-    # Say "Reply"/"Editing" in the message field instead of the usual prompt (5.5.5).
-    "announceComposerState = boolean(default=True)",
     # Suppress the transient "list" announcement before a message (5.6.3).
     "suppressMessagesListAnnouncement = boolean(default=True)",
-    # Name the message field after the chat it sends to, as LINE MR does (5.8.7).
+    # Name the message field after the chat it sends to (5.8.7) and reply target (6.1.8beta1).
     "announceMessageFieldChat = boolean(default=True)",
+    # Where "Pinned" is said in the chat list (6.1.8beta1).
+    "pinnedChatPosition = string(default='unigram')",
+    # Unigram Ultra 2.0.0 enhancements
+    # Announce poll options, percentages, and voted/correct markers cleanly.
+    "structuredPollReading = boolean(default=True)",
+    # Convert Gregorian date separators to Persian Jalali (Shamsi) dates when Persian is active.
+    "persianJalaliDates = boolean(default=False)",
 )
+
+_CHOICES = {
+    "lang": tuple(listLanguages),
+    "voiceTypeAfterChatName": ("beforeName", "afterName", "don'tVoice"),
+    "voiceMessageRecordingIndicator": ("none", "text", "audio"),
+    "voicingPerformanceIndicators": ("upload_download", "all", "none"),
+    "saySenderName": ("none", "sent", "received", "all"),
+    "action_when_pressing_up_arrow_in_text_field": ("block", "normal", "to_messages", "to_last_focused_message"),
+    "voiceRecordingButtonLabel": ("withElapsedTime", "labelOnly", "none"),
+    "pinnedChatPosition": ("unigram", "end"),
+}
 
 class cnf:
     CONFIG_FILENAME = "UnigramUltra.ini"
@@ -193,14 +215,32 @@ class cnf:
     def __init__(self):
         config_dir = globalVars.appArgs.configPath
         self.path = self.migrate_legacy_config(config_dir)
-        self.conf = ConfigObj(self.path, configspec=spec)
+        self.conf = ConfigObj(self.path, configspec=spec, encoding="utf-8")
         validator = Validator()
+        self._migrate_record_focus()
         # A saved progress level is kept, "none" from UnigramPlus 6.0.0 too: it may have
         # been chosen. The default "upload_download" only applies where none was saved.
         self.conf.validate(validator, copy=True)
-        self.conf["lang"] = migrateLanguage(self.conf.get("lang"), getDefaultLang())
+        if self._fix_unknown_choices():
+            self.conf.validate(validator, copy=True)
         self._coerce_types()
+        self.conf.encoding = "utf-8"
         self.conf.write()
+
+    def _migrate_record_focus(self):
+        """Preserve pre-6.1.8 behavior when voiceRecordingButtonLabel was 'none'."""
+        if "keepFocusOnRecordButton" not in self.conf and self.conf.get("voiceRecordingButtonLabel") == "none":
+            self.conf["keepFocusOnRecordButton"] = False
+
+    def _fix_unknown_choices(self):
+        """Map saved language and remove unknown choice values. Returns True if any were removed."""
+        self.conf["lang"] = migrateLanguage(self.conf.get("lang"), getDefaultLang())
+        removed = False
+        for key, allowed in _CHOICES.items():
+            if self.conf.get(key) not in allowed:
+                self.conf.pop(key, None)
+                removed = True
+        return removed
 
     def _coerce_types(self):
         """Give every boolean and integer setting its Python type."""

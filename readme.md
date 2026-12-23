@@ -52,6 +52,9 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 | **ALT+4** | Unigram Ultra | Move focus to list of chat folders |
 | **ALT+5** | Unigram Ultra | Move focus to open profile |
 | **ALT+6** | Unigram Ultra | Move focus to the list of group threads |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | Move the focus to the edit field. If the focus is already in the edit field, then after pressing the hotkey, it will move to where it was before |
 
 ### Search
@@ -110,7 +113,6 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | Copy the message if it contains text. If the focus is on a link, the link will be copied |
-| **Ctrl+Shift+C** | Unigram Ultra | Copy messages with formatting preserved |
 | **ALT+Q** | Unigram Ultra | Press "Instant view" button, if it is included in the current message |
 | **ALT+Delete** | Unigram Ultra | Delete a message or chat |
 | **Shift+Delete** | Unigram Ultra | Delete message or chat from both sides |
@@ -122,7 +124,9 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 | **ALT+Shift+R** | Unigram Ultra | Mark a chat as read |
 | **Ctrl+Space** | Unigram Ultra | Switch to selection mode |
 | **Ctrl+S** | Unigram Ultra | Saves file |
-| **Unassigned** | Unigram Ultra | Pin a message or chat |
+| **Ctrl+Alt+P** | Unigram Ultra | Pin a message or chat |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | Announce the original message, the message that was replied to |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | Show message text in popup window |
@@ -146,6 +150,7 @@ Unigram Ultra sound files are stored in the add-on's `appModules\media` folder. 
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (undocumented) | Play/pause the voice message currently playing |
 | **ALT+P** | Unigram Ultra | Play/pause the voice message currently playing |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | Increase/decrease the playback speed of voice messages |
 | **Ctrl+Shift+W** | Unigram (undocumented) | Close audio player |
 | **ALT+E** | Unigram Ultra | Close audio player |

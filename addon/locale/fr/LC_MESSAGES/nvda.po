@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Unigram Ultra 1.0.1\n"
+"Project-Id-Version: Unigram Ultra 2.0.0\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2023-02-12 12:42+0200\n"
 "PO-Revision-Date: 2023-02-27 09:28+0100\n"
@@ -1420,6 +1420,180 @@ msgstr "Profil ouvert"
 
 msgid "Profile closed"
 msgstr "Profil fermé"
+
+msgid "UnigramPlus update"
+msgstr "Mise à jour UnigramPlus"
+
+msgid ""
+"A new version of the add-on is available. Do you want to update UnigramPlus "
+"to version %version?"
+msgstr ""
+"Une nouvelle version de l'extension est disponible. Voulez-vous mettre à "
+"jour UnigramPlus à la version %version?"
+
+msgid "Open UnigramPlus settings window"
+msgstr "Ouvrir les préférences d'UnigramPlus"
+
+msgid "Check for UnigramPlus updates on NVDA startup"
+msgstr "Vérifier les mises à jour d'UnigramPlus au démarrage de nVDA"
+
+msgid "UnigramPlus"
+msgstr "UnigramPlus"
+
+msgid ""
+"Announce the chat or topic a message will be sent to in the message edit "
+"field, and the person a reply goes to. When unchecked, version 6.1.7 "
+"behavior is used and the field is announced without them"
+msgstr ""
+"Annoncer dans le champ d'édition du message la discussion ou le sujet auquel"
+" le message sera envoyé, et la personne à qui va une réponse. Si la case est"
+" décochée, le comportement de la version 6.1.7 est utilisé et le champ est "
+"annoncé sans ces informations"
+
+msgid ""
+"The new version of UnigramPlus is not compatible with this version of NVDA. "
+"Please update NVDA first."
+msgstr ""
+"La nouvelle version d'UnigramPlus n'est pas compatible avec cette version de"
+" NVDA. Veuillez d'abord mettre à jour NVDA."
+
+msgid ""
+"- Based on Kostya Gladkiy's UnigramPlus 6.1.7. The features of this fork's 6.1.6beta2 are kept; where both changed the same thing, the code of 6.1.7 is used, except that Ctrl+R, Ctrl+D and Ctrl+C stay Unigram's own and Ctrl+Shift+C stays removed, as in 6.1.6beta2.\n"
+"- New from 6.1.6 and 6.1.7: Alt+1 and Alt+2 work again in Unigram 13.4; in a message with several photos and videos, the arrows again say which is a photo and which is a video; speech starts sooner when you move quickly through messages; and in Telegram Desktop, when its own add-on is not installed, Alt+4 moves to the chat folders, Alt+S changes the speed of a voice message, Alt+E closes the audio player, Enter, Backspace and Left Arrow on a message reply to it, edit it and announce the message it replies to, and messages and chats are announced more briefly.\n"
+"- While you reply to a message, the message edit field announces the person the reply goes to, such as \"Reply to Bob\", instead of the name of the chat. This comes with the setting that announces the chat or topic a message will be sent to; when it is unchecked, only \"Reply\" is said, as in 6.1.7.\n"
+"- In the chat list, \"Pinned\" is said where Unigram 13.2.2 and later say it, after the chat name, and a pinned chat with unread messages no longer loses it. The new setting \"Announce pinned chats in the chat list\" chooses between that, at the end as in 6.1.7, and not at all; it replaces \"Pinned chat\" in \"Announce on chat list\". Pinned topics, which Unigram does not call pinned, are announced at the end.\n"
+"- In the UnigramPlus settings, the group of behavior added after version 6.1.5 is now the group of behavior added after version 6.1.7, where unchecking an item gives the 6.1.7 behavior.\n"
+"- The focus and the announcement of the voice message record button are now separate settings, so that, for example, the focus can go back where it was while the button still says the elapsed time when you move to it. Unchecking the new \"Leave the focus on the voice message record button when Unigram moves it there\" returns the focus to where it was, as in 6.1.7, while Ctrl+R stays Unigram's own; this now also works in Unigram 13.4, which moves the focus as soon as Ctrl+R starts a recording. The last way of announcing the button is now the name Unigram gives it, as in 6.1.7.\n"
+"- The progress of the download you follow in the focused message keeps being announced when another file in the chat finishes first; it used to stop there.\n"
+"- Updated translations."
+msgstr ""
+"- Basée sur UnigramPlus 6.1.7 de Kostya Gladkiy. Les fonctionnalités de la 6.1.6beta2 de cette version dérivée sont conservées ; lorsque les deux ont modifié la même chose, le code de la 6.1.7 est utilisé, sauf que Ctrl+R, Ctrl+D et Ctrl+C restent à Unigram et que Ctrl+Shift+C reste supprimé, comme dans la 6.1.6beta2.\n"
+"- Nouveautés des versions 6.1.6 et 6.1.7 : Alt+1 et Alt+2 fonctionnent de nouveau dans Unigram 13.4 ; dans un message avec plusieurs photos et vidéos, les flèches indiquent de nouveau laquelle est une photo et laquelle une vidéo ; la parole commence plus tôt quand on parcourt rapidement les messages ; et dans Telegram Desktop, quand sa propre extension n'est pas installée, Alt+4 va aux dossiers des échanges, Alt+S change la vitesse d'un message vocal, Alt+E ferme le lecteur audio, Entrée, Retour arrière et Flèche gauche sur un message y répondent, le modifient et annoncent le message auquel il répond, et les messages et les échanges sont annoncés plus brièvement.\n"
+"- Quand vous répondez à un message, le champ d'édition du message annonce la personne à qui va la réponse, par exemple « Réponse à Bob », au lieu du nom de l'échange. Cela fait partie du paramètre qui annonce la discussion ou le sujet auquel le message sera envoyé ; s'il est décoché, seul « Réponse » est annoncé, comme dans la 6.1.7.\n"
+"- Dans la liste des échanges, « Épinglé » est dit là où Unigram 13.2.2 et ultérieur le disent, après le nom de l'échange, et un échange épinglé avec des messages non lus ne le perd plus. Le nouveau paramètre « Annoncer les échanges épinglés dans la liste des échanges » choisit entre cela, à la fin comme dans la 6.1.7, ou pas du tout ; il remplace « Échange épinglé » dans « Annoncer dans la liste des échanges ». Les sujets épinglés, qu'Unigram ne dit pas épinglés, sont annoncés à la fin.\n"
+"- Dans les paramètres d'UnigramPlus, le groupe des comportements ajoutés après la version 6.1.5 est désormais celui des comportements ajoutés après la version 6.1.7, où décocher un élément donne le comportement de la 6.1.7.\n"
+"- Le focus et l'annonce du bouton d'enregistrement de message vocal sont maintenant des paramètres distincts : par exemple, le focus peut revenir là où il était tandis que le bouton dit toujours le temps écoulé quand on s'y rend. Décocher le nouveau « Laisser le focus sur le bouton d'enregistrement de message vocal quand Unigram l'y déplace » remet le focus là où il était, comme dans 6.1.7, tandis que Ctrl+R reste à Unigram ; cela fonctionne maintenant aussi dans Unigram 13.4, qui déplace le focus dès que Ctrl+R lance un enregistrement. La dernière façon d'annoncer le bouton est maintenant le nom que lui donne Unigram, comme dans 6.1.7.\n"
+"- La progression du téléchargement suivi dans le message qui a le focus continue d'être annoncée quand un autre fichier de l'échange se termine avant ; elle s'arrêtait alors.\n"
+"- Mise à jour des traductions."
+
+msgid ""
+"Behavior added after version 6.1.7 (uncheck an item to use the version 6.1.7"
+" behavior)"
+msgstr ""
+"Comportements ajoutés après la version 6.1.7 (décochez un élément pour "
+"utiliser le comportement de la version 6.1.7)"
+
+msgid "Like version 6.1.7: the name Unigram gives it"
+msgstr "Comme dans la version 6.1.7 : le nom que lui donne Unigram"
+
+msgid ""
+"Leave the focus on the voice message record button when Unigram moves it "
+"there. When unchecked, version 6.1.7 behavior is used and the focus goes "
+"back where it was, while Ctrl+R stays Unigram's own"
+msgstr ""
+"Laisser le focus sur le bouton d'enregistrement de message vocal quand "
+"Unigram l'y déplace. Si la case est décochée, le comportement de la version "
+"6.1.7 est utilisé et le focus revient là où il était, tandis que Ctrl+R "
+"reste à Unigram"
+
+msgid ""
+"In a group or channel profile, announce the chat name and member count "
+"instead of \"Identity root\" when tabbing past the name. When unchecked, "
+"version 6.1.7 behavior is used and the button is announced as \"Identity "
+"root\""
+msgstr ""
+"Dans le profil d'un groupe ou d'un canal, annoncer le nom de la discussion "
+"et le nombre de membres au lieu de « Identity root » en passant le nom avec "
+"Tab. Si la case est décochée, le comportement de la version 6.1.7 est "
+"utilisé et le bouton est annoncé comme « Identity root »"
+
+msgid ""
+"Do not announce \"list\" before a message when moving through a chat with "
+"the arrow keys. When unchecked, version 6.1.7 behavior is used and NVDA "
+"announces the message list as usual"
+msgstr ""
+"Ne pas annoncer « liste » avant un message en parcourant une discussion avec"
+" les flèches. Si la case est décochée, le comportement de la version 6.1.7 "
+"est utilisé et NVDA annonce la liste des messages comme d'habitude"
+
+msgid "Show a list of all UnigramPlus shortcuts"
+msgstr "Afficher la liste de tous les raccourcis d'UnigramPlus"
+
+msgid "List of shortcuts"
+msgstr "Liste des raccourcis"
+
+msgid "Go to the list with search results"
+msgstr "Aller à la liste des résultats de recherche"
+
+msgid "Go to the next search result"
+msgstr "Aller au résultat de recherche suivant"
+
+msgid "No next search result"
+msgstr "Aucun résultat de recherche suivant"
+
+msgid "Go to the previous search result"
+msgstr "Aller au résultat de recherche précédent"
+
+msgid "No previous search result"
+msgstr "Aucun résultat de recherche précédent"
+
+msgid "Do nothing"
+msgstr "Ne rien faire"
+
+msgid "Activate editing of last sent message"
+msgstr "Modifier le dernier message envoyé"
+
+msgid "Move focus to the last message in a chat"
+msgstr "Déplace le focus vers le dernier message d'un échange"
+
+msgid "Action when pressing the up arrow in the message edit field"
+msgstr ""
+"Action lors de l'appui sur flèche haut dans le champ d'édition du message"
+
+msgid "Announce pinned chats in the chat list:"
+msgstr "Annoncer les échanges épinglés dans la liste des échanges :"
+
+msgid "Where Unigram says it, after the chat name"
+msgstr "Là où Unigram le dit, après le nom de l'échange"
+
+msgid "Like version 6.1.7: at the end"
+msgstr "Comme dans la version 6.1.7 : à la fin"
+
+msgid "Do not announce"
+msgstr "Ne pas annoncer"
+
+msgid "Say \"Recording a voice message\" and the elapsed time"
+msgstr "Dire « Enregistrement d'un message vocal » et le temps écoulé"
+
+msgid "Say \"Recording a voice message\" without the elapsed time"
+msgstr "Dire « Enregistrement d'un message vocal » sans le temps écoulé"
+
+msgid "When the focus is on the voice message record button, announce it as:"
+msgstr ""
+"Quand le focus est sur le bouton d'enregistrement de message vocal, "
+"l'annoncer comme :"
+
+msgid "Move focus to the last focused message in a chat"
+msgstr ""
+"Déplace le focus vers le dernier message ayant eu le focus dans un échange"
+
+msgid "Unable to open UnigramPlus sounds folder"
+msgstr "Impossible d'ouvrir le dossier des sons d'UnigramPlus"
+
+msgid "Open UnigramPlus sounds folder"
+msgstr "Ouvrir le dossier des sons d'UnigramPlus"
+
+msgid "Open Unigram and UnigramPlus version information in a read-only window"
+msgstr ""
+"Ouvrir les informations de version d’Unigram et d’UnigramPlus dans une "
+"fenêtre en lecture seule"
+
+msgid ""
+"Unigram version: {unigramVersion}.\n"
+"UnigramPlus version: {addonVersion}."
+msgstr ""
+"Version d’Unigram : {unigramVersion}.\n"
+"Version d’UnigramPlus : {addonVersion}."
 
 #~ msgid "Announce some progress bars"
 #~ msgstr "Озвучувати деякі індикатори виконання"

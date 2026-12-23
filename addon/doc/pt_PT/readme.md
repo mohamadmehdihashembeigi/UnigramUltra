@@ -48,6 +48,9 @@ Os sons do Unigram Ultra ficam na pasta `appModules\media` do complemento. Abra 
 | **ALT+4** | Unigram Ultra | Move focus to list of chat folders |
 | **ALT+5** | Unigram Ultra | Move focus to open profile |
 | **ALT+6** | Unigram Ultra | Move focus to the list of group threads |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | Mover o foco para o campo de edição. Se o foco já estiver no campo de edição, depois de premir as teclas de atalho, irá deslocar-se para onde estava anteriormente |
 
 ### Pesquisa
@@ -106,7 +109,6 @@ Os sons do Unigram Ultra ficam na pasta `appModules\media` do complemento. Abra 
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | Copy the message if it contains text. If the focus is on a link, the link will be copied |
-| **Ctrl+Shift+C** | Unigram Ultra | Copiar mensagem se contiver texto |
 | **ALT+Q** | Unigram Ultra | Pressione o botão "Visão instantânea", se estiver contido na mensagem actual |
 | **ALT+Delete** | Unigram Ultra | Eliminar uma mensagem ou conversa |
 | **Shift+Delete** | Unigram Ultra | Eliminar mensagem ou conversa em ambos os lados |
@@ -118,7 +120,9 @@ Os sons do Unigram Ultra ficam na pasta `appModules\media` do complemento. Abra 
 | **ALT+Shift+R** | Unigram Ultra | Marcar conversa como lida |
 | **Ctrl+Space** | Unigram Ultra | Alternar para o modo de seleção |
 | **Ctrl+S** | Unigram Ultra | Guarda o ficheiro |
-| **Unassigned** | Unigram Ultra | Pin a message or chat |
+| **Ctrl+Alt+P** | Unigram Ultra | Pin a message or chat |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | Announce the original message, the message that was replied to |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | Show message text in popup window |
@@ -142,6 +146,7 @@ Os sons do Unigram Ultra ficam na pasta `appModules\media` do complemento. Abra 
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (não documentado) | Reproduzir/pausar a mensagem de voz que está actualmente a tocar |
 | **ALT+P** | Unigram Ultra | Reproduzir/pausar a mensagem de voz que está actualmente a tocar |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | Aumentar/diminuir a velocidade de reprodução de mensagens de voz |
 | **Ctrl+Shift+W** | Unigram (não documentado) | Fechar o leitor de áudio |
 | **ALT+E** | Unigram Ultra | Fechar o leitor de áudio |

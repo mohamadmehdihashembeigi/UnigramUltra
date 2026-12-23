@@ -51,6 +51,9 @@ Zvukovi Unigram Ultra nalaze se u fascikli `appModules\media` dodatka. Otvorite 
 | **ALT+4** | Unigram Ultra | Pomeranje fokusa u listu fascikli za ćaskanje |
 | **ALT+5** | Unigram Ultra | pomerite fokus da otvorite profil |
 | **ALT+6** | Unigram Ultra | Pomeraj fokus na listu grupnih niti |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | Pomeri fokus u polje za uređivanje. Ako je fokus već u polju za uređivanje, nakon pritiska na interventne tastere on će biti pomeren tamo gde je bio ranije |
 
 ### Pretraga
@@ -109,7 +112,6 @@ Zvukovi Unigram Ultra nalaze se u fascikli `appModules\media` dodatka. Otvorite 
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | Kopiraj poruku ako sadrži tekst. Ako je fokus na linku, link će biti kopiran |
-| **Ctrl+Shift+C** | Unigram Ultra | Kopira poruke uz zadržano formatiranje |
 | **ALT+Q** | Unigram Ultra | Pritisni instant viev ako se nalazi u trenutnoj poruci |
 | **ALT+Delete** | Unigram Ultra | Brisanje poruke ili ćaskanja |
 | **Shift+Delete** | Unigram Ultra | Brisanje poruke ili ćaskanja obe strane |
@@ -121,7 +123,9 @@ Zvukovi Unigram Ultra nalaze se u fascikli `appModules\media` dodatka. Otvorite 
 | **ALT+Shift+R** | Unigram Ultra | Označi ćaskanje kao pročitano |
 | **Ctrl+Space** | Unigram Ultra | Prebacivanje u režim izbora |
 | **Ctrl+S** | Unigram Ultra | Čuva datoteku |
-| **Unassigned** | Unigram Ultra | Prikači poruke ili ćaskanje |
+| **Ctrl+Alt+P** | Unigram Ultra | Prikači poruke ili ćaskanje |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | Najavi originalnu poruku, poruku na koju je odgovoreno |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | Prikaži tekst poruke u iskačućem prozoru |
@@ -145,6 +149,7 @@ Zvukovi Unigram Ultra nalaze se u fascikli `appModules\media` dodatka. Otvorite 
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (nedokumentovano) | Pusti/pauziraj glasovnu poruku koja se trenutno reprodukuje |
 | **ALT+P** | Unigram Ultra | Pusti/pauziraj glasovnu poruku koja se trenutno reprodukuje |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | Povećavanje i smanjivanje brzine reprodukcije glasovne poruke |
 | **Ctrl+Shift+W** | Unigram (nedokumentovano) | Zatvori audio plejer |
 | **ALT+E** | Unigram Ultra | Zatvori audio plejer |

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Unigram Ultra 1.0.1\n"
+"Project-Id-Version: Unigram Ultra 2.0.0\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2022-08-13 21:15+0300\n"
 "PO-Revision-Date: 2022-08-14 23:15+0430\n"
@@ -318,7 +318,9 @@ msgstr "پنجره ی پروفایل بازی وجود ندارد"
 #. Озвучує назву і статус профілю, в відкритому чаті
 #: addon\appModules\unigram.py:298
 msgid "Announce the name and status of an open chat"
-msgstr "اعلام نام و وضعیت گفت‌وگوی باز (آنلاین یا آخرین بازدید)؛ دوبار فشردن برای پیگیری فعالیت"
+msgstr ""
+"اعلام نام و وضعیت گفت‌وگوی باز (آنلاین یا آخرین بازدید)؛ دوبار فشردن برای "
+"پیگیری فعالیت"
 
 #. Перейти до мітки "непрочитані повідомлення"
 #: addon\appModules\unigram.py:317
@@ -917,7 +919,8 @@ msgstr "%d درصد"
 msgid "File transfer progress announcement interval (percent):"
 msgstr "فاصله اعلام پیشرفت انتقال فایل (درصد):"
 
-#. TRANSLATORS: Checkbox to play NVDA's progress tone with each announced percentage
+#. TRANSLATORS: Checkbox to play NVDA's progress tone with each announced
+#. percentage
 #: addon/GlobalPlugins/UnigramUltra/__init__.py:418
 msgid "Play a sound together with each announced percentage"
 msgstr "پخش صدا همراه با اعلام هر درصد پیشرفت"
@@ -1321,6 +1324,323 @@ msgstr "پروفایل بسته شد"
 
 msgid "Hide Stories in the chat list"
 msgstr "مخفی کردن استوری‌ها در لیست چت"
+
+msgid "UnigramPlus update"
+msgstr "به روز رسانی UnigramPlus "
+
+msgid ""
+"A new version of the add-on is available. Do you want to update UnigramPlus "
+"to version %version?"
+msgstr ""
+"به روز رسانی برای این افضونه در دسترس است. آیا میخواهید به ورژن %version به "
+"روز رسانی کنید؟"
+
+msgid "Open UnigramPlus settings window"
+msgstr "باز کردن پنجره ی تنزیمات UnigramPlus "
+
+msgid "Check for UnigramPlus updates on NVDA startup"
+msgstr "چک کردن برای به روز رسانی وقتی که NVDA شروع به کار میکند."
+
+msgid "UnigramPlus"
+msgstr "UnigramPlus "
+
+msgid ""
+"Announce the chat or topic a message will be sent to in the message edit "
+"field, and the person a reply goes to. When unchecked, version 6.1.7 "
+"behavior is used and the field is announced without them"
+msgstr ""
+"در کادر ویرایش پیام، گفتگو یا موضوعی که پیام به آن فرستاده می‌شود و کسی که "
+"پاسخ به او می‌رود اعلام شود. اگر علامت آن برداشته شود، رفتار نسخه 6.1.7 "
+"استفاده می‌شود و کادر بدون این اطلاعات اعلام می‌شود"
+
+msgid ""
+"The new version of UnigramPlus is not compatible with this version of NVDA. "
+"Please update NVDA first."
+msgstr ""
+"نسخه جدید UnigramPlus با این نسخه از NVDA سازگار نیست. لطفاً ابتدا NVDA را "
+"به‌روزرسانی کنید."
+
+msgid ""
+"- Based on Kostya Gladkiy's UnigramPlus 6.1.7. The features of this fork's 6.1.6beta2 are kept; where both changed the same thing, the code of 6.1.7 is used, except that Ctrl+R, Ctrl+D and Ctrl+C stay Unigram's own and Ctrl+Shift+C stays removed, as in 6.1.6beta2.\n"
+"- New from 6.1.6 and 6.1.7: Alt+1 and Alt+2 work again in Unigram 13.4; in a message with several photos and videos, the arrows again say which is a photo and which is a video; speech starts sooner when you move quickly through messages; and in Telegram Desktop, when its own add-on is not installed, Alt+4 moves to the chat folders, Alt+S changes the speed of a voice message, Alt+E closes the audio player, Enter, Backspace and Left Arrow on a message reply to it, edit it and announce the message it replies to, and messages and chats are announced more briefly.\n"
+"- While you reply to a message, the message edit field announces the person the reply goes to, such as \"Reply to Bob\", instead of the name of the chat. This comes with the setting that announces the chat or topic a message will be sent to; when it is unchecked, only \"Reply\" is said, as in 6.1.7.\n"
+"- In the chat list, \"Pinned\" is said where Unigram 13.2.2 and later say it, after the chat name, and a pinned chat with unread messages no longer loses it. The new setting \"Announce pinned chats in the chat list\" chooses between that, at the end as in 6.1.7, and not at all; it replaces \"Pinned chat\" in \"Announce on chat list\". Pinned topics, which Unigram does not call pinned, are announced at the end.\n"
+"- In the UnigramPlus settings, the group of behavior added after version 6.1.5 is now the group of behavior added after version 6.1.7, where unchecking an item gives the 6.1.7 behavior.\n"
+"- The focus and the announcement of the voice message record button are now separate settings, so that, for example, the focus can go back where it was while the button still says the elapsed time when you move to it. Unchecking the new \"Leave the focus on the voice message record button when Unigram moves it there\" returns the focus to where it was, as in 6.1.7, while Ctrl+R stays Unigram's own; this now also works in Unigram 13.4, which moves the focus as soon as Ctrl+R starts a recording. The last way of announcing the button is now the name Unigram gives it, as in 6.1.7.\n"
+"- The progress of the download you follow in the focused message keeps being announced when another file in the chat finishes first; it used to stop there.\n"
+"- Updated translations."
+msgstr ""
+"- بر پایه UnigramPlus 6.1.7 از Kostya Gladkiy. ویژگی‌های نسخه 6.1.6beta2 این انشعاب حفظ شده‌اند؛ هر جا که هر دو نسخه یک چیز را تغییر داده بودند، کد 6.1.7 به کار می‌رود، جز اینکه Ctrl+R، Ctrl+D و Ctrl+C به Unigram سپرده می‌مانند و Ctrl+Shift+C همچنان حذف‌شده می‌ماند، مانند 6.1.6beta2.\n"
+"- تازه‌های 6.1.6 و 6.1.7: Alt+1 و Alt+2 دوباره در Unigram 13.4 کار می‌کنند؛ در پیامی با چند عکس و ویدیو، کلیدهای جهت‌نما دوباره می‌گویند کدام عکس است و کدام ویدیو؛ هنگام حرکت سریع میان پیام‌ها، گفتار زودتر آغاز می‌شود؛ و در Telegram Desktop، اگر افزونه خودش نصب نباشد، Alt+4 به پوشه‌های گفت‌وگو می‌رود، Alt+S سرعت پیام صوتی را تغییر می‌دهد، Alt+E پخش‌کننده صدا را می‌بندد، Enter، Backspace و جهت‌نمای چپ روی پیام به آن پاسخ می‌دهند، آن را ویرایش می‌کنند و پیامی را که به آن پاسخ داده اعلام می‌کنند، و پیام‌ها و گفت‌وگوها کوتاه‌تر اعلام می‌شوند.\n"
+"- هنگام پاسخ دادن به پیام، کادر ویرایش پیام به جای نام گفت‌وگو، کسی را که پاسخ به او می‌رود اعلام می‌کند، مانند «پاسخ به علی». این همراه تنظیمی است که گفتگو یا موضوع مقصد پیام را اعلام می‌کند؛ اگر علامت آن برداشته شود، فقط «پاسخ» گفته می‌شود، مانند 6.1.7.\n"
+"- در لیست گفت‌وگوها، «سنجاق‌شده» همان جایی گفته می‌شود که Unigram 13.2.2 و نسخه‌های بعدی می‌گویند، پس از نام گفت‌وگو، و گفت‌وگوی سنجاق‌شده‌ای که پیام خوانده‌نشده دارد دیگر آن را از دست نمی‌دهد. تنظیم تازه «اعلام گفت‌وگوهای سنجاق‌شده در لیست گفت‌وگوها» میان این حالت، در پایان مانند 6.1.7، و اعلام نکردن انتخاب می‌کند؛ این تنظیم جای «گفت‌وگوی سنجاق‌شده» را در «اعلام در لیست گفت‌وگوها» می‌گیرد. موضوع‌های سنجاق‌شده، که Unigram آن‌ها را سنجاق‌شده نمی‌نامد، در پایان اعلام می‌شوند.\n"
+"- در تنظیمات UnigramPlus، گروه رفتارهای افزوده‌شده پس از نسخه 6.1.5 اکنون گروه رفتارهای افزوده‌شده پس از نسخه 6.1.7 است، و برداشتن علامت هر مورد رفتار 6.1.7 را برمی‌گرداند.\n"
+"- مکان‌نما و اعلام دکمه ضبط پیام صوتی اکنون تنظیمات جداگانه‌ای هستند، تا مثلاً مکان‌نما به جای قبلی‌اش برگردد و دکمه همچنان هنگام رفتن به آن زمان سپری‌شده را بگوید. برداشتن علامت تنظیم جدید «وقتی Unigram مکان‌نما را به دکمه ضبط پیام صوتی می‌برد، مکان‌نما روی آن بماند» مکان‌نما را به جای قبلی‌اش برمی‌گرداند، مانند 6.1.7، در حالی که Ctrl+R در اختیار Unigram می‌ماند؛ این کار اکنون در Unigram 13.4 هم انجام می‌شود که به محض شروع ضبط با Ctrl+R مکان‌نما را جابه‌جا می‌کند. آخرین روش اعلام دکمه اکنون نامی است که Unigram به آن می‌دهد، مانند 6.1.7.\n"
+"- پیشرفت دانلودی که در پیام دارای مکان‌نما دنبال می‌کنید، وقتی فایل دیگری در گفت‌وگو زودتر تمام شود، همچنان اعلام می‌شود؛ قبلاً همان‌جا متوقف می‌شد.\n"
+"- ترجمه‌ها به‌روزرسانی شدند."
+
+msgid ""
+"Behavior added after version 6.1.7 (uncheck an item to use the version 6.1.7"
+" behavior)"
+msgstr ""
+"رفتارهای افزوده‌شده پس از نسخه 6.1.7 (برای استفاده از رفتار نسخه 6.1.7 علامت"
+" هر مورد را بردارید)"
+
+msgid "Like version 6.1.7: the name Unigram gives it"
+msgstr "مانند نسخه 6.1.7: نامی که Unigram به آن می‌دهد"
+
+msgid ""
+"Leave the focus on the voice message record button when Unigram moves it "
+"there. When unchecked, version 6.1.7 behavior is used and the focus goes "
+"back where it was, while Ctrl+R stays Unigram's own"
+msgstr ""
+"وقتی Unigram مکان‌نما را به دکمه ضبط پیام صوتی می‌برد، مکان‌نما روی آن "
+"بماند. اگر علامت آن برداشته شود، رفتار نسخه 6.1.7 استفاده می‌شود و مکان‌نما "
+"به جای قبلی‌اش برمی‌گردد، در حالی که Ctrl+R در اختیار Unigram می‌ماند"
+
+msgid ""
+"In a group or channel profile, announce the chat name and member count "
+"instead of \"Identity root\" when tabbing past the name. When unchecked, "
+"version 6.1.7 behavior is used and the button is announced as \"Identity "
+"root\""
+msgstr ""
+"در نمایه گروه یا کانال، هنگام عبور از نام با Tab، به جای \"Identity root\" "
+"نام گفتگو و تعداد اعضا اعلام شود. اگر علامت آن برداشته شود، رفتار نسخه 6.1.7"
+" استفاده می‌شود و دکمه \"Identity root\" اعلام می‌شود"
+
+msgid ""
+"Do not announce \"list\" before a message when moving through a chat with "
+"the arrow keys. When unchecked, version 6.1.7 behavior is used and NVDA "
+"announces the message list as usual"
+msgstr ""
+"هنگام حرکت در گفتگو با کلیدهای جهت‌نما، پیش از پیام «فهرست» اعلام نشود. اگر "
+"علامت آن برداشته شود، رفتار نسخه 6.1.7 استفاده می‌شود و NVDA فهرست پیام‌ها "
+"را طبق معمول اعلام می‌کند"
+
+msgid "Announce the original message, the message that was replied to"
+msgstr "اعلام پیام اصلی، پیامی که به آن پاسخ داده شده است"
+
+msgid "Move focus to the list of group threads"
+msgstr "قرار دادن مکان‌نما بر روی لیست موضوع‌های گروه"
+
+msgid "No list with threads was found"
+msgstr "لیستی از موضوع‌ها یافت نشد"
+
+msgid "Chat activity tracking is enabled"
+msgstr "دنبال کردن فعالیت‌ها در گفت‌وگو فعال است"
+
+msgid "Chat activity tracking is disabled"
+msgstr "دنبال کردن فعالیت‌ها در گفت‌وگو غیرفعال است"
+
+msgid "Convert voice message to text"
+msgstr "تبدیل پیام صوتی به متن"
+
+msgid "This voice message is already converted to text"
+msgstr "این پیام صوتی قبلاً به متن تبدیل شده است"
+
+msgid "Converting this voice message is already in process"
+msgstr "تبدیل این پیام صوتی از قبل در حال انجام است"
+
+msgid "Enable automatic reading of new messages in the current chat"
+msgstr "فعال کردن خواندن خودکار پیام‌های جدید در گفت‌وگوی فعلی"
+
+msgid "Automatic reading of messages is enabled"
+msgstr "خواندن خودکار پیام‌ها فعال شد"
+
+msgid "Automatic reading of new messages is disabled"
+msgstr "خواندن خودکار پیام‌های جدید غیرفعال شد"
+
+msgid "Show a list of all UnigramPlus shortcuts"
+msgstr "نمایش لیست همه کلیدهای میانبر UnigramPlus"
+
+msgid "List of shortcuts"
+msgstr "لیست کلیدهای میانبر"
+
+msgid "Go to the list with search results"
+msgstr "رفتن به لیست نتایج جست و جو"
+
+msgid "Go to the next search result"
+msgstr "رفتن به نتیجه بعدی جست و جو"
+
+msgid "No next search result"
+msgstr "نتیجه بعدی برای جست و جو وجود ندارد"
+
+msgid "Go to the previous search result"
+msgstr "رفتن به نتیجه قبلی جست و جو"
+
+msgid "No previous search result"
+msgstr "نتیجه قبلی برای جست و جو وجود ندارد"
+
+msgid "Do nothing"
+msgstr "هیچ کاری انجام نده"
+
+msgid "Activate editing of last sent message"
+msgstr "فعال کردن ویرایش آخرین پیام ارسال‌شده"
+
+msgid "Move focus to the last message in a chat"
+msgstr "بردن مکان‌نما به روی آخرین پیام در گفت‌وگو"
+
+msgid "Action when pressing the up arrow in the message edit field"
+msgstr "عملکرد هنگام فشردن کلید جهت بالا در کادر ویرایش پیام"
+
+msgid "Announce pinned chats in the chat list:"
+msgstr "اعلام گفت‌وگوهای سنجاق‌شده در لیست گفت‌وگوها:"
+
+msgid "Where Unigram says it, after the chat name"
+msgstr "همان جایی که Unigram می‌گوید، پس از نام گفت‌وگو"
+
+msgid "Like version 6.1.7: at the end"
+msgstr "مانند نسخه 6.1.7: در پایان"
+
+msgid "Do not announce"
+msgstr "اعلام نشود"
+
+msgid "Say \"Recording a voice message\" and the elapsed time"
+msgstr "گفتن «در حال ضبط پیام صوتی» همراه با زمان سپری‌شده"
+
+msgid "Say \"Recording a voice message\" without the elapsed time"
+msgstr "گفتن «در حال ضبط پیام صوتی» بدون زمان سپری‌شده"
+
+msgid "When the focus is on the voice message record button, announce it as:"
+msgstr "وقتی مکان‌نما روی دکمه ضبط پیام صوتی است، آن را این‌گونه اعلام کن:"
+
+msgid "Move focus to the last focused message in a chat"
+msgstr "بردن مکان‌نما به روی آخرین پیامی که در گفت‌وگو روی آن بود"
+
+msgid "Unable to open UnigramPlus sounds folder"
+msgstr "باز کردن پوشه صداهای UnigramPlus ممکن نشد"
+
+msgid "Open UnigramPlus sounds folder"
+msgstr "باز کردن پوشه صداهای UnigramPlus"
+
+msgid "Open Unigram and UnigramPlus version information in a read-only window"
+msgstr "نمایش اطلاعات نسخهٔ Unigram و UnigramPlus در پنجره‌ای فقط‌خواندنی"
+
+msgid ""
+"Unigram version: {unigramVersion}.\n"
+"UnigramPlus version: {addonVersion}."
+msgstr ""
+"نسخهٔ Unigram: {unigramVersion}.\n"
+"نسخهٔ UnigramPlus: {addonVersion}."
+
+msgid ""
+"- Rebased onto Kostya Gladkiy's UnigramPlus 6.1.7 and keyang556's 6.1.8-beta1 while preserving all Unigram Ultra features and merged PRs (#1, #3, #4, #5).\n"
+"- Fixed Alt+D, Alt+1, Alt+2, and all window shortcuts in Unigram 13.4 by locating the content host by window class instead of fixed child index, plus full multilingual Telegram Desktop support (Alt+1, Alt+2, Alt+4, Alt+D, Alt+S, Alt+E, Enter, Backspace, Left Arrow).\n"
+"- Faster message and chat-list navigation via single-request batched UIA child reading, plus restored file extensions in the Files tab, native Ctrl+C, reply target names, configurable pinned-chat position, and separate voice record button focus/announcement settings.\n"
+"- Added live audio/voice playback status readout without moving focus (Alt+Shift+T).\n"
+"- Added quick navigation shortcuts: next unread chat (Alt+7), pinned message preview and jump (Alt+8), unread mentions/reactions (Alt+9), bot inline buttons and poll options (Alt+B), pin/unpin (Ctrl+Alt+P), and copy message link (Ctrl+Shift+L).\n"
+"- Added structured poll reading (numbered options, percentages, voted and correct markers), optional Persian Jalali (Shamsi) date conversion, and a cleanly grouped Unigram Ultra settings panel in NVDA."
+msgstr ""
+"- همگام‌سازی کامل با نسخه رسمی UnigramPlus 6.1.7 و فورک keyang556 نسخه 6.1.8-beta1 همراه با حفظ کامل همه قابلیت‌ها و PRهای Unigram Ultra (شماره‌های ۱، ۳، ۴ و ۵).\n"
+"- رفع کامل مشکل Alt+D، Alt+1، Alt+2 و تمام میانبرهای پنجره در Unigram 13.4 با شناسایی میزبان محتوا از طریق کلاس پنجره، همراه با بازنویسی کامل پشتیبانی چندزبانه Telegram Desktop (میانبرهای Alt+1، Alt+2، Alt+4، Alt+D، Alt+S، Alt+E، Enter، Backspace و جهت چپ).\n"
+"- افزایش چشمگیر سرعت پیمایش پیام‌ها و لیست چت با خواندن یکپارچه UIA، بازگرداندن پسوند فایل‌ها در تب Files، کپی بومی Ctrl+C، اعلام نام شخص هنگام ریپلای، تنظیم جایگاه چت سنجاق‌شده و تفکیک تنظیم فوکوس و اعلام دکمه ضبط ویس.\n"
+"- افزودن میانبر اعلام زنده زمان، مدت و سرعت پخش صوت/ویس بدون جابه‌جایی فوکوس (Alt+Shift+T).\n"
+"- افزودن میانبرهای پرش سریع: گفت‌وگوی خوانده‌نشده بعدی (Alt+7)، پیش‌نمایش و پرش به پیام سنجاق‌شده (Alt+8)، منشن‌ها و واکنش‌های خوانده‌نشده (Alt+9)، دکمه‌های شیشه‌ای ربات و گزینه‌های نظرسنجی (Alt+B)، سنجاق/لغو سنجاق (Ctrl+Alt+P) و کپی لینک پیام (Ctrl+Shift+L).\n"
+"- افزودن خوانش ساختاریافته نظرسنجی‌ها (شماره گزینه، درصد آرا، وضعیت رأی‌داده‌شده و پاسخ صحیح)، تبدیل اختیاری تاریخ به تاریخ شمسی (جلالی) و دسته‌بندی مرتب پنل تنظیمات Unigram Ultra در NVDA."
+
+msgid ""
+"Announce current audio or voice playback time, duration, and speed without "
+"moving focus"
+msgstr "اعلام زنده زمان، مدت و سرعت پخش صوت یا پیام صوتی بدون جابه‌جایی فوکوس"
+
+msgid ""
+"Announce the chat or topic a message will be sent to in the message edit "
+"field, and the person a reply goes to"
+msgstr ""
+"اعلام نام گفت‌وگو یا موضوع در کادر نوشتن پیام و نام شخص در حالت پاسخ "
+"(ریپلای)"
+
+msgid ""
+"Announce the pinned message in the open chat. Press twice to jump to it"
+msgstr "اعلام متن پیام سنجاق‌شده در گفت‌وگوی باز؛ دو بار فشردن برای پرش به آن"
+
+msgid "Chat list and folders"
+msgstr "فهرست گفت‌وگوها و پوشه‌ها"
+
+msgid "Comments"
+msgstr "نظرات"
+
+msgid "Convert Gregorian chat dates to Persian Jalali (Shamsi) dates"
+msgstr "تبدیل تاریخ میلادی جداکننده‌های گفت‌وگو به تاریخ شمسی (جلالی)"
+
+msgid "Copy link to the focused message"
+msgstr "کپی لینک مستقیم پیام انتخاب‌شده"
+
+msgid ""
+"Do not announce \"list\" before a message when moving through a chat with "
+"the arrow keys"
+msgstr "اعلام نکردن عبارت «فهرست» پیش از پیام هنگام پیمایش با کلیدهای جهت‌نما"
+
+msgid "File transfers and progress"
+msgstr "انتقال فایل و پیشرفت دانلود"
+
+msgid "Focus bot inline buttons or poll options in the current message"
+msgstr ""
+"انتقال فوکوس به دکمه‌های شیشه‌ای ربات یا گزینه‌های نظرسنجی در پیام فعلی"
+
+msgid ""
+"In a group or channel profile, announce the chat name and member count "
+"instead of \"Identity root\" when tabbing past the name"
+msgstr ""
+"اعلام نام گفت‌وگو و تعداد اعضا در پروفایل گروه یا کانال به‌جای «Identity "
+"root»"
+
+msgid "Jump to unread mentions or reactions in the open chat"
+msgstr "پرش به منشن‌ها یا واکنش‌های خوانده‌نشده در گفت‌وگوی باز"
+
+msgid "Language and calendar"
+msgstr "زبان و تقویم"
+
+msgid ""
+"Leave the focus on the voice message record button when Unigram moves it "
+"there"
+msgstr ""
+"باقی ماندن فوکوس روی دکمه ضبط پیام صوتی زمانی که Unigram فوکوس را به آن "
+"منتقل می‌کند"
+
+msgid "Messages, polls, and profiles"
+msgstr "پیام‌ها، نظرسنجی‌ها و پروفایل‌ها"
+
+msgid "Move focus to the next unread chat in the chat list"
+msgstr "انتقال فوکوس به گفت‌وگوی خوانده‌نشده بعدی در فهرست چت‌ها"
+
+msgid "No inline buttons or poll options in this message"
+msgstr "دکمه شیشه‌ای یا گزینه نظرسنجی در این پیام وجود ندارد"
+
+msgid "No pinned message"
+msgstr "پیام سنجاق‌شده‌ای وجود ندارد"
+
+msgid "No unread chats"
+msgstr "گفت‌وگوی خوانده‌نشده‌ای وجود ندارد"
+
+msgid "No unread mentions or reactions"
+msgstr "منشن یا واکنش خوانده‌نشده‌ای وجود ندارد"
+
+msgid "Pin or unpin a message or chat"
+msgstr "سنجاق یا لغو سنجاق کردن پیام یا گفت‌وگو"
+
+msgid "Read polls with numbered options, vote percentages, and voted state"
+msgstr ""
+"خواندن ساختاریافته نظرسنجی‌ها با شماره گزینه‌ها، درصد آرا و وضعیت "
+"رأی‌داده‌شده"
+
+msgid "Unread mention"
+msgstr "منشن خوانده‌نشده"
+
+msgid "Unread reaction"
+msgstr "واکنش خوانده‌نشده"
+
+msgid "Updates"
+msgstr "به‌روزرسانی"
+
+msgid "Voice recording, sounds, and deletion"
+msgstr "ضبط صدا، جلوه‌های صوتی و حذف"
+
+msgid "Voted"
+msgstr "رأی داده شده"
+
+msgid "{index} of {total}: {label}"
+msgstr "{index} از {total}: {label}"
 
 #~ msgid "Announce some progress bars"
 #~ msgstr "گفته شدن بعضی از نوارهای پیشرفت."

@@ -120,8 +120,8 @@ def test_focus_on_objects_that_are_not_uia_is_left_to_nvda():
 		calls, restarted, jobs = _focus_without_uia(NotUIA(role, name), None)
 		assert calls == [True], role
 		# The author's 6.0.0 resumes new-message and chat-activity tracking on any
-		# focus in Unigram; the typing sound only resumes in the main window.
-		assert restarted == jobs[:2], role
+		# focus in Unigram, and his 6.1.0 the typing sound as well (6.1.6beta1).
+		assert restarted == jobs, role
 
 
 def test_returning_to_the_main_window_without_uia_focus_restarts_paused_jobs():

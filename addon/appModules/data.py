@@ -45,16 +45,14 @@ icons_from_context_menu = {
     "attach": "\ue840",
     "unpin": "\ue77a",
     "reply": "\ue248",
-    # Icons.Copy. Before Unigram 11.13.2 Copy showed Icons.DocumentCopy, "\ue8c8".
-    "copy": "\ueac9",
-    "copy_before_11_13_2": "\ue8c8",
     "edit": "\ue104",
     "forward": "\ue72d",
     "delete": "\ue74d",
     "save_as": "\ue792",
     "select": "\ue97e",
     "read": "\ue91d",
-    "unread": "\ue91c"
+    "unread": "\ue91c",
+    "copy_link": "\ue71b",
 }
 
 # Keywords used to detect "typing..."-style chat actions shown in the chat title.
@@ -67,6 +65,7 @@ typing_keywords = (
     "печат",            # ru: печатает / печатают
     "набира",        # ru: набирает
     "пише",            # uk
+    "друку",           # uk: друкує, друкують
     "schreibt",        # de
     "écrit",            # fr
     "escribiend",        # es
@@ -92,7 +91,10 @@ typing_keywords = (
     "錄製",
     "上傳",
     "上传",
+    "傳送",
+    "发送",
     "запис",
+    "надсила",
     "відправ",
     "отправ",
     "пересил",
@@ -112,6 +114,7 @@ typing_keywords += (
     "در حال ضبط",
     "در حال ارسال",
     "در حال بارگذاری",
+    "در حال آپلود",
     "در حال انتخاب",
 )
 

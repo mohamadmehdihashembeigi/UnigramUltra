@@ -47,6 +47,9 @@ Unigram Ultra 的音效檔案位於附加元件的 `appModules\media` 資料夾�
 | **ALT+4** | Unigram Ultra | 將焦點移到聊天資料夾清單 |
 | **ALT+5** | Unigram Ultra | 將焦點移到已開啟的個人資料 |
 | **ALT+6** | Unigram Ultra | 將焦點移到群組主題清單 |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | 將焦點移到編輯欄位。若焦點已在編輯欄位中，按下快速鍵後會移回先前所在的位置 |
 
 ### 搜尋
@@ -105,7 +108,6 @@ Unigram Ultra 的音效檔案位於附加元件的 `appModules\media` 資料夾�
 |---|---|---|
 | **Space** | Unigram Ultra | 播放或停止焦點所在的語音或視訊訊息，或開啟訊息附加的媒體 |
 | **Ctrl+C** | Unigram Ultra | 若訊息包含文字則複製訊息；若焦點位於連結上，則複製該連結 |
-| **Ctrl+Shift+C** | Unigram Ultra | 保留格式複製訊息 |
 | **ALT+Q** | Unigram Ultra | 若目前訊息包含「即時檢視」按鈕，則按下它 |
 | **ALT+Delete** | Unigram Ultra | 刪除訊息或聊天 |
 | **Shift+Delete** | Unigram Ultra | 在雙方刪除訊息或聊天 |
@@ -117,7 +119,9 @@ Unigram Ultra 的音效檔案位於附加元件的 `appModules\media` 資料夾�
 | **ALT+Shift+R** | Unigram Ultra | 將聊天標示為已讀 |
 | **Ctrl+Space** | Unigram Ultra | 切換到選取模式 |
 | **Ctrl+S** | Unigram Ultra | 儲存檔案 |
-| **Unassigned** | Unigram Ultra | 置頂訊息或聊天 |
+| **Ctrl+Alt+P** | Unigram Ultra | 置頂訊息或聊天 |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | 讀出原始訊息，也就是回覆所針對的訊息 |
 | **Right Arrow** | Unigram Ultra | 移到焦點訊息中的下一個媒體附件 |
 | **ALT+C** | Unigram Ultra | 在快顯視窗顯示訊息文字 |
@@ -141,6 +145,7 @@ Unigram Ultra 的音效檔案位於附加元件的 `appModules\media` 資料夾�
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram（官方說明未列出） | 播放或暫停目前播放中的語音訊息 |
 | **ALT+P** | Unigram Ultra | 播放或暫停目前播放中的語音訊息 |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | 提高或降低語音訊息播放速度 |
 | **Ctrl+Shift+W** | Unigram（官方說明未列出） | 關閉音訊播放器 |
 | **ALT+E** | Unigram Ultra | 關閉音訊播放器 |

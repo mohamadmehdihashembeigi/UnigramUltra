@@ -53,6 +53,9 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će netko sigurno p
 | **ALT+4** | Unigram Ultra | Premješta fokus na popis mapa razgovora |
 | **ALT+5** | Unigram Ultra | Premješta fokus na otvoreni profil |
 | **ALT+6** | Unigram Ultra | Premješta fokus na popis niti grupe |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | Premješta fokus na polje za uređivanje. Ako je fokus već u polju za uređivanje, tada će se nakon pritiskanja tipke prečaca pomaknuti na mjesto gdje je bio prije |
 
 ### Pretraživanje
@@ -111,7 +114,6 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će netko sigurno p
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | Kopira poruku ako sadrži tekst. Ako je fokus na poveznici, poveznica će se kopirati |
-| **Ctrl+Shift+C** | Unigram Ultra | Kopira poruke uz očuvano oblikovanje |
 | **ALT+Q** | Unigram Ultra | Pritišće gumb "Trenutni prikaz", ako je uključen u trenutnu poruku |
 | **ALT+Delete** | Unigram Ultra | Briše poruku ili razgovor |
 | **Shift+Delete** | Unigram Ultra | Briše poruku ili razgovor za obje strane |
@@ -123,7 +125,9 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će netko sigurno p
 | **ALT+Shift+R** | Unigram Ultra | Označava razgovor kao pročitan |
 | **Ctrl+Space** | Unigram Ultra | Prebacuje na način odabira |
 | **Ctrl+S** | Unigram Ultra | Sprema datoteku |
-| **Unassigned** | Unigram Ultra | Prikvačuje poruku ili razgovor |
+| **Ctrl+Alt+P** | Unigram Ultra | Prikvačuje poruku ili razgovor |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | Najavljuje izvornu poruku, onu na koju je odgovoreno |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | Prikazuje poruku u skočnom prozoru |
@@ -147,6 +151,7 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će netko sigurno p
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (nedokumentirano) | Reproducira/pauzira glasovnu poruku koja se trenutno reproducira |
 | **ALT+P** | Unigram Ultra | Reproducira/pauzira glasovnu poruku koja se trenutno reproducira |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | Povećava/smanjuje reprodukciju glasovnih poruka |
 | **Ctrl+Shift+W** | Unigram (nedokumentirano) | Zatvara reproduktor zvuka |
 | **ALT+E** | Unigram Ultra | Zatvara reproduktor zvuka |

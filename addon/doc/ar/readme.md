@@ -56,6 +56,9 @@
 | **ALT+4** | Unigram Ultra | الإنتقال إلى مجلد قائمة المحادثات |
 | **ALT+5** | Unigram Ultra | نقل التركيز لفتح الملف الشخصي |
 | **ALT+6** | Unigram Ultra | نقل التركيز إلى قائمة مواضيع المجموعة |
+| **ALT+7** | Unigram Ultra | Move focus to the next unread chat in the chat list |
+| **ALT+8** | Unigram Ultra | Announce the pinned message in the open chat (press twice to jump to it) |
+| **ALT+9** | Unigram Ultra | Jump to unread mentions or reactions in the open chat |
 | **ALT+D** | Unigram Ultra | نقل التركيز إلى حقل كتابة الرسائل. إذا كان التركيز موجودًا بالفعل في هذا الحقل، فبعد الضغط على مفاتيح الاختصار هذه سينتقل إلى حيث كان سابقًا |
 
 ### البحث
@@ -114,7 +117,6 @@
 |---|---|---|
 | **Space** | Unigram Ultra | Play or stop the focused voice or video message, or open media attached to the message |
 | **Ctrl+C** | Unigram Ultra | نسخ الرسالة إذا كانت تحتوي على نص. إذا كان التركيز على رابط، فسيتم نسخ الرابط |
-| **Ctrl+Shift+C** | Unigram Ultra | نسخ الرسائل مع الحفاظ على التنسيق |
 | **ALT+Q** | Unigram Ultra | الضغط على زر "استعراض فوري" إذا كان موجودًا في الرسالة الحالية |
 | **ALT+Delete** | Unigram Ultra | حذف الرسالة أو الدردشة |
 | **Shift+Delete** | Unigram Ultra | حذف الرسالة أو الدردشة على كلا الجانبين |
@@ -126,7 +128,9 @@
 | **ALT+Shift+R** | Unigram Ultra | تعليم الدردشة كمقروءة |
 | **Ctrl+Space** | Unigram Ultra | التبديل إلى وضع التحديد |
 | **Ctrl+S** | Unigram Ultra | يحفظ الملف |
-| **Unassigned** | Unigram Ultra | تثبيت رسالة أو دردشة |
+| **Ctrl+Alt+P** | Unigram Ultra | تثبيت رسالة أو دردشة |
+| **Ctrl+Shift+L** | Unigram Ultra | Copy link to the focused message |
+| **ALT+B** | Unigram Ultra | Focus bot inline buttons or poll options in the current message |
 | **Left Arrow** | Unigram Ultra | قراءة الرسالة الأصلية التي تم الرد عليها |
 | **Right Arrow** | Unigram Ultra | Move to the next media attachment in the focused message |
 | **ALT+C** | Unigram Ultra | إظهار نص الرسالة في نافذة منبثقة |
@@ -150,6 +154,7 @@
 |---|---|---|
 | **Ctrl+Shift+Space** | Unigram (غير موثق) | قم بتشغيل / إيقاف الرسالة الصوتية قيد التشغيل حاليًّا |
 | **ALT+P** | Unigram Ultra | قم بتشغيل / إيقاف الرسالة الصوتية قيد التشغيل حاليًّا |
+| **ALT+Shift+T** | Unigram Ultra | Announce current audio or voice playback time, duration, and speed without moving focus |
 | **ALT+S** | Unigram Ultra | زيادة / تقليل سرعة تشغيل الرسائل الصوتية |
 | **Ctrl+Shift+W** | Unigram (غير موثق) | إغلاق مُشَغِّل الصوتيات |
 | **ALT+E** | Unigram Ultra | إغلاق مُشَغِّل الصوتيات |

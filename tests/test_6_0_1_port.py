@@ -113,20 +113,6 @@ def test_space_follows_a_round_video_message_it_downloads():
 	assert watched == [(button, message)]
 
 
-def test_ctrl_shift_c_finds_copy_by_unigrams_current_icon():
-	"""Unigram 11.13.2 (0fdd2e130) shows Copy with Icons.Copy, not Icons.DocumentCopy."""
-	data = {"_": lambda text: text}
-	exec(compile(DATA.read_text(encoding="utf-8-sig"), str(DATA), "exec"), data)
-	icons = data["icons_from_context_menu"]
-	assert icons["copy"] == ""
-	assert icons["copy_before_11_13_2"] == ""
-
-	requested = []
-	copy = _app_method("script_copy", {"icons_from_context_menu": icons})
-	copy(SimpleNamespace(activate_option_for_menu=lambda icons, list_name: requested.append((icons, list_name))), None)
-	assert requested == [(("", ""), "Messages")]
-
-
 def test_ctrl_r_is_left_to_unigram():
 	"""The record button has no Toggle or Invoke pattern in Unigram 13.3, so pressing it raised."""
 	names = {
@@ -198,7 +184,7 @@ def _load_settings(saved, default_lang="en"):
 	module = _module(CNF)
 	body = [
 		node for node in module.body
-		if (isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") in ("listLanguages", "_RENAMED_LANGUAGES", "spec"))
+		if (isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") in ("listLanguages", "_RENAMED_LANGUAGES", "spec", "_CHOICES"))
 		or (isinstance(node, ast.FunctionDef) and node.name == "migrateLanguage")
 		or (isinstance(node, ast.ClassDef) and node.name == "cnf")
 	]
@@ -210,7 +196,8 @@ def _load_settings(saved, default_lang="en"):
 		"globalVars": SimpleNamespace(appArgs=SimpleNamespace(configPath="")),
 		"Validator": lambda: None,
 	}
-	namespace["ConfigObj"] = lambda path, configspec: _ConfigObj(saved, configspec)
+	# The author's 6.1.7 saves the settings in UTF-8 (encoding)
+	namespace["ConfigObj"] = lambda path, configspec, encoding=None: _ConfigObj(saved, configspec)
 	exec(compile(ast.Module(body=body, type_ignores=[]), str(CNF), "exec"), namespace)
 	return namespace["cnf"]()
 
@@ -223,11 +210,52 @@ def test_settings_saved_by_the_authors_6_0_0_carry_over():
 	assert _load_settings({}).get("voicingPerformanceIndicators") == "upload_download"
 
 
-def test_a_saved_chinese_is_always_traditional():
-	"""6.0.0's "zh" was "Chinese (Traditional)" with Traditional phrases, whatever NVDA's language."""
-	for nvda_language in ("en", "zh_CN", "zh_TW"):
-		assert _load_settings({"lang": "zh"}, nvda_language).get("lang") == "zh_TW", nvda_language
+def test_a_saved_chinese_becomes_nvdas_chinese_else_traditional():
+	"""The author's "zh" had Traditional phrases, but his 6.1.1 also turned this fork's zh_CN
+	into "zh", so a saved "zh" follows NVDA's own Chinese (6.1.6beta1)."""
+	assert _load_settings({"lang": "zh"}, "en").get("lang") == "zh_TW"
+	assert _load_settings({"lang": "zh"}, "zh_TW").get("lang") == "zh_TW"
+	assert _load_settings({"lang": "zh"}, "zh_CN").get("lang") == "zh_CN"
 	assert _load_settings({"lang": "zh_CN"}, "zh_TW").get("lang") == "zh_CN"
+
+
+def test_settings_saved_by_the_authors_6_1_x_carry_over():
+	"""His 6.1.1 maps this fork's values onto his own lists: "sl", "pt" and "zh" for the
+	languages, "all" and "to_messages" for the fork-only choices. Those are kept or mapped
+	back, and a value no list has gets the default, so the settings panel can show it."""
+	assert _load_settings({"lang": "sl"}).get("lang") == "sk"
+	assert _load_settings({"lang": "pt"}, "pt_PT").get("lang") == "pt_PT"
+	assert _load_settings({"lang": "pt"}, "en").get("lang") == "pt_BR"
+	settings = _load_settings({
+		"voicingPerformanceIndicators": "all",
+		"action_when_pressing_up_arrow_in_text_field": "to_last_focused_message",
+		"voiceRecordingButtonLabel": "labelOnly",
+	})
+	assert settings.get("voicingPerformanceIndicators") == "all"
+	assert settings.get("action_when_pressing_up_arrow_in_text_field") == "to_last_focused_message"
+	assert settings.get("voiceRecordingButtonLabel") == "labelOnly"
+	settings = _load_settings({
+		"voicingPerformanceIndicators": "sometimes",
+		"saySenderName": "nobody",
+		"voiceRecordingButtonLabel": "loud",
+	})
+	assert settings.get("voicingPerformanceIndicators") == "upload_download"
+	assert settings.get("saySenderName") == "none"
+	assert settings.get("voiceRecordingButtonLabel") == "withElapsedTime"
+
+
+def test_a_saved_none_for_the_record_button_keeps_the_focus_going_back():
+	"""Until 6.1.8beta1 the record button's "none" also put the focus back. The focus has a setting
+	of its own now, and whoever chose "none" keeps both the name Unigram gives the button and the
+	focus going back; everyone else keeps the focus on the button, as before."""
+	settings = _load_settings({"voiceRecordingButtonLabel": "none"})
+	assert settings.get("voiceRecordingButtonLabel") == "none"
+	assert settings.get("keepFocusOnRecordButton") is False
+	assert _load_settings({"voiceRecordingButtonLabel": "labelOnly"}).get("keepFocusOnRecordButton") is True
+	assert _load_settings({}).get("keepFocusOnRecordButton") is True
+	# Once the new setting is saved, it is what counts.
+	saved = {"voiceRecordingButtonLabel": "none", "keepFocusOnRecordButton": True}
+	assert _load_settings(saved).get("keepFocusOnRecordButton") is True
 
 
 def test_telegram_desktop_gets_its_own_add_on_before_the_basic_module():

@@ -1,4 +1,5 @@
 import ast
+import re
 import time
 from pathlib import Path
 import sys
@@ -11,6 +12,8 @@ sys.path.insert(0, str(ROOT / "addon" / "appModules"))
 from voice_recording import (  # noqa: E402
 	VoiceRecordingOutcome,
 	VoiceRecordingState,
+	button_shows_recording,
+	is_received_message,
 	is_recorded_message,
 	is_recording_button,
 	message_marker,
@@ -335,6 +338,9 @@ def test_app_outcome_poll_announces_new_voice_message_as_sent():
 	)
 	namespace = {
 		"is_recorded_message": is_recorded_message,
+		"is_received_message": is_received_message,
+		"keywordsInMessages": {"en": (". Seen", ". Not seen", ", Sent at ", ", Received at ", ", Sent at ", ", Received at ")},
+		"conf": SimpleNamespace(get=lambda key: "en"),
 		"log": SimpleNamespace(debug=logs.append),
 	}
 	method = _load_method("_pollVoiceRecordingOutcome", namespace)
@@ -516,11 +522,13 @@ def _record_button(location_width=40):
 	)
 
 
-def _load_record_focus_restore(setting):
+def _load_record_focus_restore(keep_focus):
+	"""keep_focus is keepFocusOnRecordButton; reading any other setting fails (6.1.8beta1)."""
 	restored = []
 	namespace = {
 		"is_recording_button": is_recording_button,
-		"conf": SimpleNamespace(get=lambda key: setting),
+		"button_shows_recording": button_shows_recording,
+		"conf": SimpleNamespace(get=lambda key: {"keepFocusOnRecordButton": keep_focus}[key]),
 		"speech": SimpleNamespace(cancelSpeech=lambda: restored.append("cancelSpeech")),
 		"time": time,
 		"_RECORD_TRANSITION_FOCUS_WINDOW": 1.5,
@@ -538,7 +546,7 @@ def _field(events):
 
 def test_the_54_option_keeps_the_focus_in_the_message_field():
 	"""5.4 pressed the record button itself and put the focus straight back."""
-	method, events = _load_record_focus_restore("none")
+	method, events = _load_record_focus_restore(False)
 	instance = SimpleNamespace(
 		_focusBeforeRecordButton=_field(events),
 		_recordTransitionTime=time.monotonic(),
@@ -550,7 +558,7 @@ def test_the_54_option_keeps_the_focus_in_the_message_field():
 
 def test_tabbing_to_the_record_button_always_reaches_it():
 	"""Only Unigram's own move is undone; the user navigating there is not."""
-	method, events = _load_record_focus_restore("none")
+	method, events = _load_record_focus_restore(False)
 	for transition_time in (None, time.monotonic() - 5):
 		instance = SimpleNamespace(
 			_focusBeforeRecordButton=_field(events),
@@ -561,28 +569,144 @@ def test_tabbing_to_the_record_button_always_reaches_it():
 		assert events == []
 
 
-def test_the_other_options_let_the_focus_reach_the_record_button():
-	for setting in ("withElapsedTime", "labelOnly"):
-		method, events = _load_record_focus_restore(setting)
+def test_keeping_the_focus_on_the_record_button_leaves_unigrams_move():
+	method, events = _load_record_focus_restore(True)
+	for transition_time, state in ((time.monotonic(), None), (None, VoiceRecordingState())):
 		instance = SimpleNamespace(
 			_focusBeforeRecordButton=_field(events),
-			_recordTransitionTime=time.monotonic(),
+			_recordTransitionTime=transition_time,
+			_voiceRecordingState=state,
 		)
 
-		assert method(instance, _record_button()) is False
+		assert method(instance, _recording_button()) is False
 		assert events == []
 
 
 def test_nothing_is_restored_without_a_remembered_message_field():
-	method, events = _load_record_focus_restore("none")
+	method, events = _load_record_focus_restore(False)
 	instance = SimpleNamespace(_focusBeforeRecordButton=None, _recordTransitionTime=time.monotonic())
 
 	assert method(instance, _record_button()) is False
 	assert events == []
 
 
+def _recording_button(name=""):
+	"""Unigram 13 clears the button's name for as long as a recording is on."""
+	return SimpleNamespace(UIAAutomationId="btnVoiceMessage", name=name, next=None)
+
+
+def test_unigrams_move_is_undone_even_before_the_start_is_seen():
+	"""Unigram 13.4 moves the focus as soon as Ctrl+R's recording locks
+	(ChatRecordBar.OnRecordingLocked), before the poll or the elapsed time has shown
+	the start, so the focus stayed on the button with this choice (6.1.8beta1)."""
+	method, events = _load_record_focus_restore(False)
+	for transition_time in (None, time.monotonic() - 30):
+		events.clear()
+		instance = SimpleNamespace(
+			_focusBeforeRecordButton=_field(events),
+			_recordTransitionTime=transition_time,
+			_voiceRecordingState=VoiceRecordingState(),
+		)
+
+		assert method(instance, _recording_button()) is True
+		assert events == ["cancelSpeech", "backToField"]
+
+
+def test_the_focus_goes_back_to_the_message_ctrl_r_was_pressed_on():
+	"""Unigram takes Ctrl+R anywhere in the chat (ChatView.OnPreviewKeyDown), and 6.1.7 puts
+	the focus back where it was, not in the message field."""
+	method, events = _load_record_focus_restore(False)
+	message = SimpleNamespace(
+		location=SimpleNamespace(width=500),
+		setFocus=lambda: events.append("backToMessage"),
+	)
+	instance = SimpleNamespace(
+		_focusBeforeRecordButton=message,
+		_recordTransitionTime=None,
+		_voiceRecordingState=VoiceRecordingState(),
+	)
+
+	assert method(instance, _recording_button()) is True
+	assert events == ["cancelSpeech", "backToMessage"]
+
+
+def test_tabbing_to_the_button_during_a_recording_already_seen_reaches_it():
+	method, events = _load_record_focus_restore(False)
+	state = VoiceRecordingState()
+	state.shown()
+	instance = SimpleNamespace(
+		_focusBeforeRecordButton=_field(events),
+		_recordTransitionTime=time.monotonic() - 30,
+		_voiceRecordingState=state,
+	)
+
+	assert method(instance, _recording_button()) is False
+	assert events == []
+
+
+def test_tabbing_to_the_idle_button_reaches_it():
+	method, events = _load_record_focus_restore(False)
+	instance = SimpleNamespace(
+		_focusBeforeRecordButton=_field(events),
+		_recordTransitionTime=None,
+		_voiceRecordingState=VoiceRecordingState(),
+	)
+
+	assert method(instance, _recording_button("Record voice message")) is False
+	assert events == []
+
+
+def test_an_unnamed_or_elapsed_time_record_button_shows_a_recording():
+	assert button_shows_recording(_recording_button()) is True
+	assert button_shows_recording(_recording_button("Record video message")) is False
+	elapsed = SimpleNamespace(UIAAutomationId="ElapsedLabel")
+	named = SimpleNamespace(UIAAutomationId="btnVoiceMessage", name="Record voice message", next=elapsed)
+	assert button_shows_recording(named) is True
+	assert button_shows_recording(SimpleNamespace(UIAAutomationId="ButtonAttach", name="")) is False
+
+
+def test_ctrl_r_stays_unigrams_while_the_focus_is_put_back():
+	"""Only the focus is put back: UnigramPlus does not take Ctrl+R over as 6.1.7 does."""
+	source = (ROOT / "addon" / "appModules" / "unigram.py").read_text(encoding="utf-8")
+	assert not re.search(r'kb:control\+r"', source, re.I)
+	assert "def script_recordingVoiceMessage" not in source
+	# Whatever had the focus before the button is where it goes back, not only the message field.
+	assert re.search(
+		r"if not is_recording_button\(obj\):\s+self\._focusBeforeRecordButton = obj", _method_source("event_gainFocus")
+	)
+
+
+def test_tabbing_back_to_the_button_right_after_the_focus_is_put_back_reaches_it():
+	"""Only Unigram's one move is undone, also when the start is seen just after it."""
+	method, events = _load_record_focus_restore(False)
+	state = VoiceRecordingState()
+	instance = SimpleNamespace(
+		_focusBeforeRecordButton=_field(events),
+		_recordTransitionTime=None,
+		_voiceRecordingState=state,
+	)
+	assert method(instance, _recording_button()) is True
+	assert instance._recordTransitionTime is None
+
+	# The poll sees the start a moment later.
+	handle = _load_method(
+		"_handleVoiceRecordingTransition",
+		{"State": SimpleNamespace(PRESSED="pressed"), "time": time, "_RECORD_TRANSITION_FOCUS_WINDOW": 1.5},
+	)
+	instance._voiceRecordingButton = None
+	instance._voiceRecordingOutcome = VoiceRecordingOutcome(poll_limit=2)
+	instance._getVoiceRecordingLastMessage = lambda: (("position", 5), object())
+	instance._announceVoiceRecordingTransition = lambda transition: None
+	handle(instance, state.shown())
+	assert instance._recordTransitionTime is None
+
+	events.clear()
+	assert method(instance, _recording_button()) is False
+	assert events == []
+
+
 def test_other_controls_are_never_bounced():
-	method, events = _load_record_focus_restore("none")
+	method, events = _load_record_focus_restore(False)
 	instance = SimpleNamespace(
 		_focusBeforeRecordButton=_field(events),
 		_recordTransitionTime=time.monotonic(),
@@ -591,3 +715,127 @@ def test_other_controls_are_never_bounced():
 
 	assert method(instance, other) is False
 	assert events == []
+
+
+# 6.1.6beta1: a canceled recording is Unigram's to announce. UnigramPlus says nothing then,
+# and never takes a message someone else sent while recording for the recording.
+EN_KEYWORDS = (". Seen", ". Not seen", ", Sent at ", ", Received at ", ", Sent at ", ", Received at ")
+
+
+def _row(name="", child_name=None):
+	child = SimpleNamespace(name=child_name, UIAAutomationId="Message_item", children=[]) if child_name is not None else None
+	return SimpleNamespace(name=name, firstChild=child)
+
+
+def test_a_received_message_is_told_from_a_sent_one():
+	assert is_received_message(_row("Alice: hi, Received at 10:00"), EN_KEYWORDS)
+	assert not is_received_message(_row("Voice message, 0:03, Sent at 10:00"), EN_KEYWORDS)
+	# Unigram 13 names the message inside the row
+	assert is_received_message(_row("", "Alice: hi, Received at 10:00"), EN_KEYWORDS)
+	assert not is_received_message(_row("", "Voice message, Sent at 10:00. Seen"), EN_KEYWORDS)
+	# Not named yet, or a language whose two phrases are the same (Persian): cannot be told
+	assert not is_received_message(_row(""), EN_KEYWORDS)
+	assert not is_received_message(None, EN_KEYWORDS)
+	same = (". a", ". b", ", at ", ", at ", ", at ", ", at ")
+	assert not is_received_message(_row("x, at 10:00"), same)
+
+
+def test_a_message_received_while_recording_is_not_announced_when_the_recording_is_canceled():
+	"""The case Greptile found on PR #50: a message comes in, then the recording is canceled."""
+	outcome = VoiceRecordingOutcome(poll_limit=7)
+	outcome.started(("position", 8, 8))
+	# Unigram 13.0+ says "Recording canceled" just before its recording bar goes away
+	outcome.canceled()
+	outcome.stopped()
+	assert not outcome.pending
+	assert outcome.observe(("position", 9, 9), is_recorded=False, is_received=True) is None
+
+
+def test_a_message_received_while_recording_never_counts_as_sent():
+	"""Even without Unigram's cancel notification, someone else's message is not the recording."""
+	outcome = VoiceRecordingOutcome(poll_limit=7)
+	outcome.started(("position", 8, 8))
+	outcome.stopped()
+	results = [outcome.observe(("position", 9, 9), is_recorded=True, is_received=True) for _ in range(7)]
+	assert results == [None] * 7
+	assert not outcome.pending
+
+
+def test_a_recording_sent_after_a_received_message_is_still_reported():
+	outcome = VoiceRecordingOutcome(poll_limit=7)
+	outcome.started(("position", 8, 8))
+	outcome.stopped()
+	assert outcome.observe(("position", 9, 9), is_recorded=False, is_received=True) is None
+	assert outcome.observe(("position", 10, 10), is_recorded=True) == "sent"
+
+
+def test_a_cancel_after_the_stop_ends_the_watch():
+	outcome = VoiceRecordingOutcome(poll_limit=7)
+	outcome.started(("position", 8, 8))
+	outcome.stopped()
+	outcome.canceled()
+	assert not outcome.pending
+	assert outcome.observe(("position", 9, 9), is_recorded=True) is None
+	# The next recording is watched again
+	outcome.started(("position", 9, 9))
+	outcome.stopped()
+	assert outcome.pending
+	assert outcome.observe(("position", 10, 10), is_recorded=True) == "sent"
+
+
+def test_unigrams_cancel_notification_is_spoken_by_nvda_and_ends_the_watch():
+	method = _load_method("event_UIA_notification", {})
+	outcome = VoiceRecordingOutcome(poll_limit=7)
+	outcome.started(("position", 8, 8))
+	outcome.stopped()
+	instance = SimpleNamespace(_voiceRecordingOutcome=outcome)
+	spoken = []
+
+	method(instance, object(), lambda: spoken.append("Recording canceled"), activityId="RecordingCanceled", displayString="Recording canceled")
+	assert spoken == ["Recording canceled"]
+	assert not outcome.pending
+
+	outcome.started(("position", 8, 8))
+	outcome.stopped()
+	method(instance, object(), lambda: spoken.append("other"), activityId="HoldToAudio")
+	assert spoken == ["Recording canceled", "other"]
+	assert outcome.pending
+
+
+def test_app_outcome_poll_ignores_a_received_voice_message():
+	announcements = []
+	incoming = SimpleNamespace(
+		name="",
+		firstChild=SimpleNamespace(name="Voice message, Alice, Received at 10:00", children=[]),
+		UIAAutomationId="",
+		children=[SimpleNamespace(UIAAutomationId="Recognize", children=[])],
+	)
+	outcome = VoiceRecordingOutcome(poll_limit=3)
+	outcome.started(("position", 5))
+	outcome.stopped()
+	instance = SimpleNamespace(
+		_voiceRecordingOutcome=outcome,
+		_getVoiceRecordingLastMessage=lambda: (("position", 6), incoming),
+		_announceVoiceRecordingTransition=announcements.append,
+	)
+	namespace = {
+		"is_recorded_message": is_recorded_message,
+		"is_received_message": is_received_message,
+		"keywordsInMessages": {"en": EN_KEYWORDS},
+		"conf": SimpleNamespace(get=lambda key: "en"),
+		"log": SimpleNamespace(debug=lambda text: None),
+	}
+	method = _load_method("_pollVoiceRecordingOutcome", namespace)
+
+	for _ in range(3):
+		method(instance)
+
+	assert announcements == []
+	assert not outcome.pending
+
+
+def test_a_changed_changelog_rebuilds_the_manifests():
+	"""Greptile on PR #50: both manifests carry the release notes from changelog.py."""
+	sconstruct = (ROOT / "sconstruct").read_text(encoding="utf-8")
+	assert 'env.Depends(translatedManifest, ["buildVars.py", "changelog.py"])' in sconstruct
+	assert 'env.Depends(manifest, ["buildVars.py", "changelog.py"])' in sconstruct

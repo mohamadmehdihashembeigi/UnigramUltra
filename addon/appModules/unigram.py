@@ -867,6 +867,14 @@ _SET_EMOJI_STATUS_NAMES = ("set emoji status", "установить эмодз�
 # Cap for consecutive synthetic Tab skips over the Stories strip: stop forwarding
 # after this many rapid skips so focus cannot loop forever on the strip.
 _STORY_SKIP_CAP = 5
+_STORY_MAX_SIBLINGS = 32
+_in_story_check = False
+# Raw UIA control type IDs (UIAutomationClient.h) used when walking siblings/parents
+# without constructing NVDAObjects inside chooseNVDAObjectOverlayClasses.
+_STORY_UIA_BUTTON_CT = 50000
+_STORY_UIA_HYPERLINK_CT = 50005
+_STORY_UIA_LISTITEM_CT = 50007
+_STORY_UIA_LIST_CT = 50008
 
 
 def _uia_automation_id(obj):
@@ -876,8 +884,87 @@ def _uia_automation_id(obj):
         return ""
 
 
+def _story_uia_control_type(role):
+    if role == Role.LIST:
+        return _STORY_UIA_LIST_CT
+    if role == Role.LINK:
+        return _STORY_UIA_HYPERLINK_CT
+    if role == Role.BUTTON:
+        return _STORY_UIA_BUTTON_CT
+    if role == Role.LISTITEM:
+        return _STORY_UIA_LISTITEM_CT
+    return None
+
+
+def _get_story_uia_walker():
+    uia_mod = globals().get("UIAHandler")
+    if uia_mod is None:
+        return None
+    handler = getattr(uia_mod, "handler", None)
+    return getattr(handler, "baseTreeWalker", None)
+
+
+def _uia_element_has_sibling(element, automation_id, control_type, walker):
+    if element is None or walker is None or control_type is None:
+        return False
+    try:
+        parent = walker.GetParentElement(element)
+    except Exception:
+        return False
+    if not parent:
+        return False
+    try:
+        sibling = walker.GetFirstChildElement(parent)
+    except Exception:
+        return False
+    steps = 0
+    while sibling and steps < _STORY_MAX_SIBLINGS:
+        steps += 1
+        try:
+            if (
+                (sibling.CurrentAutomationId or "") == automation_id
+                and sibling.CurrentControlType == control_type
+            ):
+                return True
+        except Exception:
+            pass
+        try:
+            sibling = walker.GetNextSiblingElement(sibling)
+        except Exception:
+            break
+    return False
+
+
+def _uia_is_stories_strip_element(element, walker):
+    if element is None or walker is None:
+        return False
+    try:
+        if element.CurrentControlType != _STORY_UIA_LIST_CT:
+            return False
+        folded = (element.CurrentName or "").strip().casefold()
+        automation_id = element.CurrentAutomationId or ""
+        if folded not in _STORY_LIST_NAMES and automation_id != "ScrollingHost":
+            return False
+    except Exception:
+        return False
+    return _uia_element_has_sibling(element, "Icon", _STORY_UIA_HYPERLINK_CT, walker)
+
+
 def _has_sibling_control(obj, automation_id, role):
-    """True when a sibling of obj under the same UIA parent has this AutomationId and role."""
+    """True when a sibling of obj under the same UIA parent has this AutomationId and role.
+
+    Uses raw UIA walking whenever obj has a UIAElement so sibling inspection
+    inside chooseNVDAObjectOverlayClasses never instantiates sibling NVDAObjects
+    (which would otherwise recurse indefinitely between ScrollingHost and Icon).
+    """
+    uia_element = getattr(obj, "UIAElement", None)
+    if uia_element is not None:
+        return _uia_element_has_sibling(
+            uia_element,
+            automation_id,
+            _story_uia_control_type(role),
+            _get_story_uia_walker(),
+        )
     try:
         for child in obj.parent.children or ():
             if _uia_automation_id(child) == automation_id and child.role == role:
@@ -930,6 +1017,10 @@ def _is_emoji_status_link(obj):
 
 def _is_story_object(obj):
     """True for the Stories strip, its rows and links that hide-stories skips."""
+    global _in_story_check
+    if _in_story_check:
+        return False
+    _in_story_check = True
     try:
         role = obj.role
         if role not in (Role.LIST, Role.LISTITEM, Role.LINK, Role.BUTTON):
@@ -941,16 +1032,30 @@ def _is_story_object(obj):
             return True
         # Structural recognition: any item inside a Stories strip list is a story
         # item, even when its localized name is not English or Russian.
-        parent = getattr(obj, "parent", None)
-        if parent is not None and role in (Role.LISTITEM, Role.LINK, Role.BUTTON):
-            try:
-                if _is_stories_strip_list(parent):
-                    return True
-            except Exception:
-                pass
+        if role in (Role.LISTITEM, Role.LINK, Role.BUTTON):
+            uia_element = getattr(obj, "UIAElement", None)
+            if uia_element is not None:
+                walker = _get_story_uia_walker()
+                if walker is not None:
+                    try:
+                        parent_el = walker.GetParentElement(uia_element)
+                    except Exception:
+                        parent_el = None
+                    if _uia_is_stories_strip_element(parent_el, walker):
+                        return True
+                return False
+            parent = getattr(obj, "parent", None)
+            if parent is not None:
+                try:
+                    if _is_stories_strip_list(parent):
+                        return True
+                except Exception:
+                    pass
         return False
     except Exception:
         return False
+    finally:
+        _in_story_check = False
 
 
 class MuteFocus:

@@ -22,16 +22,20 @@ def _load_app_method(name, namespace):
 	return namespace[name]
 
 
-def _load_helpers():
+def _load_helpers(extra_ns=None):
 	module = ast.parse(SOURCE_PATH.read_text(encoding="utf-8"))
 	wanted_funcs = {
-		"_uia_automation_id", "_has_sibling_control", "_folded_name",
+		"_uia_automation_id", "_story_uia_control_type", "_get_story_uia_walker",
+		"_uia_element_has_sibling", "_uia_is_stories_strip_element",
+		"_has_sibling_control", "_folded_name",
 		"_is_story_name", "_is_stories_strip_list", "_is_emoji_status_link",
 		"_is_story_object",
 	}
 	wanted_consts = {
 		"_STORY_NAME_PREFIXES", "_MY_STORY_NAMES", "_STORY_LIST_NAMES",
-		"_SET_EMOJI_STATUS_NAMES", "_STORY_SKIP_CAP",
+		"_SET_EMOJI_STATUS_NAMES", "_STORY_SKIP_CAP", "_STORY_MAX_SIBLINGS",
+		"_in_story_check", "_STORY_UIA_BUTTON_CT", "_STORY_UIA_HYPERLINK_CT",
+		"_STORY_UIA_LISTITEM_CT", "_STORY_UIA_LIST_CT",
 	}
 	body = []
 	for node in module.body:
@@ -43,6 +47,8 @@ def _load_helpers():
 	ns = {
 		"Role": SimpleNamespace(LIST="list", LISTITEM="listItem", LINK="link", BUTTON="button"),
 	}
+	if extra_ns:
+		ns.update(extra_ns)
 	exec(compile(ast.Module(body=body, type_ignores=[]), str(SOURCE_PATH), "exec"), ns)
 	return ns
 
@@ -183,3 +189,101 @@ def test_persian_story_items_and_unrelated_roles():
 	assert is_story(my_story_fa) is True
 	assert is_story(peer_story_fa) is True
 	assert is_story(unrelated) is False
+
+
+class _RawElement:
+	def __init__(self, automation_id="", control_type=0, name="", children=None):
+		self.CurrentAutomationId = automation_id
+		self.CurrentControlType = control_type
+		self.CurrentName = name
+		self.parent = None
+		self.children = list(children or ())
+		for child in self.children:
+			child.parent = self
+
+
+class _RawTreeWalker:
+	def GetParentElement(self, el):
+		return el.parent
+
+	def GetFirstChildElement(self, el):
+		return el.children[0] if el.children else None
+
+	def GetNextSiblingElement(self, el):
+		parent = el.parent
+		if parent is None:
+			return None
+		idx = parent.children.index(el)
+		return parent.children[idx + 1] if idx + 1 < len(parent.children) else None
+
+
+class _NoNVDAWalkObject:
+	"""Live-UIA-like object whose .parent/.children fail if touched during overlay selection."""
+
+	def __init__(self, role, automation_id="", name="", uia_element=None):
+		self.role = role
+		self.UIAAutomationId = automation_id
+		self.name = name
+		self.UIAElement = uia_element
+
+	@property
+	def parent(self):
+		raise AssertionError("must not access NVDA .parent when UIAElement is present")
+
+	@property
+	def children(self):
+		raise AssertionError("must not access NVDA .children when UIAElement is present")
+
+
+def test_raw_uia_story_detection_never_constructs_nvda_objects():
+	story_item_el = _RawElement(automation_id="", control_type=50007, name="Histoire de Marie")
+	strip_el = _RawElement(
+		automation_id="ScrollingHost",
+		control_type=50008,
+		name="Stories",
+		children=[story_item_el],
+	)
+	icon_el = _RawElement(automation_id="Icon", control_type=50005, name="Set Emoji Status")
+	_RawElement(automation_id="StoriesContainer", control_type=50026, children=[strip_el, icon_el])
+
+	# Unrelated chat row in ChatsList must also avoid .parent/.children and return False.
+	chat_row_el = _RawElement(automation_id="", control_type=50007, name="Saved Messages")
+	chats_list_el = _RawElement(automation_id="ChatsList", control_type=50008, children=[chat_row_el])
+	_RawElement(automation_id="Root", control_type=50026, children=[chats_list_el])
+
+	uia_handler = SimpleNamespace(handler=SimpleNamespace(baseTreeWalker=_RawTreeWalker()))
+	ns = _load_helpers({"UIAHandler": uia_handler})
+	is_story = ns["_is_story_object"]
+
+	strip_obj = _NoNVDAWalkObject("list", "ScrollingHost", "Stories", strip_el)
+	icon_obj = _NoNVDAWalkObject("link", "Icon", "Set Emoji Status", icon_el)
+	item_obj = _NoNVDAWalkObject("listItem", "", "Histoire de Marie", story_item_el)
+	chat_obj = _NoNVDAWalkObject("listItem", "", "Saved Messages", chat_row_el)
+
+	assert is_story(strip_obj) is True
+	assert is_story(icon_obj) is True
+	assert is_story(item_obj) is True
+	assert is_story(chat_obj) is False
+
+
+def test_story_check_reentrancy_guard_breaks_mutual_recursion():
+	ns = _load_helpers()
+	is_story = ns["_is_story_object"]
+	calls = []
+
+	class _ReentrantContainer:
+		@property
+		def children(self):
+			calls.append("children")
+			# Simulate NVDA constructing sibling NVDAObjects and re-entering _is_story_object.
+			if len(calls) < 10:
+				assert is_story(icon) is False
+			return [strip, icon]
+
+	container = _ReentrantContainer()
+	strip = SimpleNamespace(UIAAutomationId="ScrollingHost", role="list", name="Stories", parent=container)
+	icon = SimpleNamespace(UIAAutomationId="Icon", role="link", name="Set Emoji Status", parent=container)
+
+	assert is_story(strip) is True
+	assert len(calls) == 1
+	assert ns["_in_story_check"] is False

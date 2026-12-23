@@ -215,3 +215,207 @@ def test_telegram_desktop_uses_unigram_ultra_script_category():
     source = (APP_MODULES / "telegramDesctop.py").read_text(encoding="utf-8")
     assert 'scriptCategory = "Unigram Ultra"' in source
     assert 'scriptCategory = "UnigramPlus"' not in source
+
+
+def _exec_unigram_symbols(func_names=(), method_names=(), class_names=(), extra_ns=None):
+    source_path = APP_MODULES / "unigram.py"
+    module = ast.parse(source_path.read_text(encoding="utf-8"))
+    body = []
+    for node in module.body:
+        if isinstance(node, ast.FunctionDef) and node.name in func_names:
+            node.decorator_list = []
+            body.append(node)
+        elif isinstance(node, ast.ClassDef) and node.name in class_names:
+            body.append(node)
+        elif isinstance(node, ast.ClassDef) and node.name == "AppModule" and method_names:
+            for item in node.body:
+                if isinstance(item, ast.FunctionDef) and item.name in method_names:
+                    item.decorator_list = []
+                    body.append(item)
+    ns = dict(extra_ns or {})
+    exec(compile(ast.Module(body=body, type_ignores=[]), str(source_path), "exec"), ns)
+    return ns
+
+
+def test_alt_e_close_button_finds_unigram13_clear_button_and_legacy_icon():
+    role_ns = SimpleNamespace(BUTTON="button", WINDOW="window", PANE="pane")
+
+    def _node(role="pane", aid="", name="", children=(), width=32):
+        n = SimpleNamespace(
+            role=role,
+            UIAAutomationId=aid,
+            name=name,
+            children=list(children),
+            parent=None,
+            firstChild=children[0] if children else None,
+            location=SimpleNamespace(width=width, height=32),
+        )
+        for ch in n.children:
+            ch.parent = n
+        return n
+
+    # Unigram 13.x PlaybackHeader: Card -> LeftButtons(PlaybackButton) + RightButtons(ClearButton)
+    pb = _node("button", "PlaybackButton", "Pause")
+    left = _node("pane", "LeftButtons", children=[pb])
+    clear_btn = _node("button", "ClearButton", "Close player")
+    right = _node("pane", "RightButtons", children=[clear_btn])
+    card = _node("pane", "Card", children=[left, right])
+    _node("window", "Root", children=[card])
+
+    ns = _exec_unigram_symbols(
+        func_names=("_relative", "_walk_bounded_descendants"),
+        method_names=("_is_visible_player_control", "get_audio_player_close_button"),
+        extra_ns={
+            "Role": role_ns,
+            "icons_in_audio_player": {"close": "\ue711"},
+            "_get_ui_root": lambda: card,
+            "find_all_descendants_by_automation_id": lambda root, aid: [pb] if aid == "PlaybackButton" else [],
+            "find_descendant_by_automation_id": lambda root, aid: None,
+        },
+    )
+    app = SimpleNamespace(_is_visible_player_control=ns["_is_visible_player_control"])
+    assert ns["get_audio_player_close_button"](app) is clear_btn
+
+    # Legacy Unigram: unnamed sibling button whose firstChild holds \ue711
+    glyph = _node("pane", "", "\ue711")
+    legacy_close = _node("button", "", "Close", children=[glyph])
+    legacy_pb = _node("button", "PlaybackButton", "Pause")
+    legacy_bar = _node("pane", "PlaybackBar", children=[legacy_pb, legacy_close])
+    ns["find_all_descendants_by_automation_id"] = lambda root, aid: [legacy_pb] if aid == "PlaybackButton" else []
+    assert ns["get_audio_player_close_button"](app) is legacy_close
+
+    # Nothing playing: no PlaybackButton -> must NOT click unrelated Search ClearButton
+    ns["find_all_descendants_by_automation_id"] = lambda root, aid: []
+    assert ns["get_audio_player_close_button"](app) is False
+
+
+def test_extract_playback_status_supports_unigram13_card_layout():
+    def _n(aid="", name="", children=()):
+        node = SimpleNamespace(UIAAutomationId=aid, name=name, children=list(children), parent=None)
+        for ch in node.children:
+            ch.parent = node
+        return node
+
+    label1 = _n("Label1", "Mohamad Mehdi - Voice message")
+    view_btn = _n("ViewButton", "Open chat", [label1])
+    pb = _n("PlaybackButton", "Pause")
+    left = _n("LeftButtons", "", [pb])
+    speed_txt = _n("SpeedText", "1.5x")
+    right = _n("RightButtons", "", [speed_txt])
+    _n("Card", "", [view_btn, left, right])
+    slider = SimpleNamespace(name="Seek", value="0:18 / 0:45")
+
+    status = extract_playback_status(elements=(), playback_button=pb, slider=slider)
+    assert "Mohamad Mehdi - Voice message" in status
+    assert "0:18 / 0:45" in status
+    assert "1.5x" in status
+
+
+def test_find_ancestor_raw_uia_miss_never_falls_back_to_nvda_parent():
+    class _RawEl:
+        def __init__(self, aid="", parent=None):
+            self.CurrentAutomationId = aid
+            self._parent = parent
+
+    class _Walker:
+        def GetParentElement(self, el):
+            return el._parent
+
+    class _StrictObj:
+        def __init__(self, uia_el):
+            self.UIAElement = uia_el
+
+        @property
+        def parent(self):
+            raise AssertionError("must not fall back to NVDA .parent after authoritative raw UIA miss")
+
+    root = _RawEl("Root")
+    toolbar = _RawEl("RightButtons", root)
+    btn_el = _RawEl("Button", toolbar)
+    obj = _StrictObj(btn_el)
+
+    ns = _exec_unigram_symbols(
+        func_names=("_find_ancestor_by_automation_id",),
+        extra_ns={"Role": SimpleNamespace(WINDOW="window")},
+    )
+    sys.modules["UIAHandler"] = SimpleNamespace(handler=SimpleNamespace(baseTreeWalker=_Walker()))
+    try:
+        assert ns["_find_ancestor_by_automation_id"](obj, ("Messages",), max_depth=10) is None
+    finally:
+        del sys.modules["UIAHandler"]
+
+
+def test_media_action_button_raw_uia_never_walks_nvda_objects():
+    class _RawEl:
+        def __init__(self, aid="", name="", children=()):
+            self.CurrentAutomationId = aid
+            self.CurrentName = name
+            self.parent = None
+            self.children = list(children)
+            for c in self.children:
+                c.parent = self
+
+    class _Walker:
+        def GetParentElement(self, el):
+            return el.parent
+
+        def GetFirstChildElement(self, el):
+            return el.children[0] if el.children else None
+
+        def GetNextSiblingElement(self, el):
+            p = el.parent
+            if not p:
+                return None
+            i = p.children.index(el)
+            return p.children[i + 1] if i + 1 < len(p.children) else None
+
+        def GetPreviousSiblingElement(self, el):
+            p = el.parent
+            if not p:
+                return None
+            i = p.children.index(el)
+            return p.children[i - 1] if i > 0 else None
+
+    glyph_el = _RawEl("", "\uea5c")
+    btn_el = _RawEl("Button", "Play", [glyph_el])
+    sub_el = _RawEl("Subtitle", "12.4 MB")
+    _RawEl("Message", "", [btn_el, sub_el])
+
+    uia_mod = SimpleNamespace(handler=SimpleNamespace(baseTreeWalker=_Walker()))
+    ns = _exec_unigram_symbols(
+        func_names=("_clean_bidi_and_digits",),
+        class_names=("MediaActionButton",),
+        extra_ns={
+            "re": __import__("re"),
+            "_BIDI_SPACES": (),
+            "_BIDI_AND_DIGIT_TABLE": {},
+            "UIAHandler": uia_mod,
+        },
+    )
+
+    class _Base:
+        def _get_name(self):
+            return "Play"
+
+    class _StrictMediaBtn(ns["MediaActionButton"], _Base):
+        UIAElement = btn_el
+
+        @property
+        def parent(self):
+            raise AssertionError("must not access NVDA .parent when UIAElement is present")
+
+        @property
+        def firstChild(self):
+            raise AssertionError("must not access NVDA .firstChild when UIAElement is present")
+
+    assert _StrictMediaBtn().name == "Download"
+
+
+def test_alt_9_also_supports_unigram13_poll_votes_button():
+    poll_btn = SimpleNamespace(UIAAutomationId="PollVotesButton", location=SimpleNamespace(width=36, height=36))
+    found, kind = find_unread_mentions_or_reactions_button(
+        lambda root, aid: poll_btn if aid == "PollVotesButton" else None,
+        SimpleNamespace(),
+    )
+    assert found is poll_btn
+    assert kind == "reactions"

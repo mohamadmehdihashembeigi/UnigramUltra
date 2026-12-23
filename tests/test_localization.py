@@ -22,14 +22,11 @@ MESSAGE_FIELD_CHAT_LABEL = (
 	"Announce the chat or topic a message will be sent to in the message edit field. "
 	"When unchecked, version 5.4 behavior is used and the field is announced without it"
 )
-# Unigram Ultra 2.0.0 changelog.
+# Unigram Ultra 2.0.1 changelog.
 ULTRA_CHANGELOG = (
-	"""- Rebased onto Kostya Gladkiy's UnigramPlus 6.1.7 and keyang556's 6.1.8-beta1 while preserving all Unigram Ultra features and merged PRs (#1, #3, #4, #5).
-- Fixed Alt+D, Alt+1, Alt+2, and all window shortcuts in Unigram 13.4 by locating the content host by window class instead of fixed child index, plus full multilingual Telegram Desktop support (Alt+1, Alt+2, Alt+4, Alt+D, Alt+S, Alt+E, Enter, Backspace, Left Arrow).
-- Faster message and chat-list navigation via single-request batched UIA child reading, plus restored file extensions in the Files tab, native Ctrl+C, reply target names, configurable pinned-chat position, and separate voice record button focus/announcement settings.
-- Added live audio/voice playback status readout without moving focus (Alt+Shift+T).
-- Added quick navigation shortcuts: next unread chat (Alt+7), pinned message preview and jump (Alt+8), unread mentions/reactions (Alt+9), bot inline buttons and poll options (Alt+B), pin/unpin (Ctrl+Alt+P), and copy message link (Ctrl+Shift+L).
-- Added structured poll reading (numbered options, percentages, voted and correct markers), optional Persian Jalali (Shamsi) date conversion, and a cleanly grouped Unigram Ultra settings panel in NVDA."""
+	"""- Fixed Alt+E ("Nothing is playing right now") in Unigram 13.x by locating PlaybackHeader's ClearButton inside the active player header while keeping legacy close-icon support, and added direct UIA fallbacks for Alt+P, Alt+S, Alt+Shift+T (Card/Label1/SpeedText), and Alt+9 (PollVotesButton).
+- Eliminated NVDA freezes and UIA overlay overhead across all locales by stopping _find_ancestor_by_automation_id from falling back to NVDA .parent walks after an authoritative raw UIA miss, moving MediaActionButton lookups to raw UIA with re-entrancy guards, caching Stories strip parent checks, and consolidating overlay button checks into a single pass.
+- Includes all Unigram Ultra 2.0.0 upgrades: UnigramPlus 6.1.7 + keyang556 6.1.8-beta1, Unigram 13.4 Alt+D fix, multilingual Telegram Desktop support, Alt+Shift+T, Alt+7, Alt+8, Alt+9, Alt+B, Ctrl+Alt+P, Ctrl+Shift+L, structured polls, optional Persian Jalali dates, and grouped NVDA settings."""
 )
 # Historical 6.0.1beta1 changelog kept in upstream PO catalogs.
 RELEASE_CHANGELOG = (
@@ -244,17 +241,17 @@ def test_required_strings_are_translated_in_every_locale():
 		)
 
 
-def test_release_version_is_200():
+def test_release_version_is_201():
 	build_vars = (ROOT / "buildVars.py").read_text(encoding="utf-8")
 	pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 	lockfile = (ROOT / "uv.lock").read_text(encoding="utf-8")
 
 	assert 'addon_name="unigramUltra"' in build_vars
-	assert 'addon_version="2.0.0"' in build_vars
+	assert 'addon_version="2.0.1"' in build_vars
 	assert 'addon_lastTestedNVDAVersion="2026.3.1"' in build_vars
 	assert 'name = "unigramultra"' in pyproject
-	assert 'version = "2.0.0"' in pyproject
-	assert 'name = "unigramultra"\nversion = "2.0.0"' in lockfile
+	assert 'version = "2.0.1"' in pyproject
+	assert 'name = "unigramultra"\nversion = "2.0.1"' in lockfile
 
 	# addon/manifest.ini is a gitignored build artifact and may be stale, so the
 	# template is what gets checked: it is what carries addon_version into the build.
@@ -262,11 +259,11 @@ def test_release_version_is_200():
 	assert "version = {addon_version}" in template
 
 
-def test_catalogs_keep_the_200_translation_metadata():
+def test_catalogs_keep_the_201_translation_metadata():
 	for locale_dir in sorted(path for path in LOCALE_DIR.iterdir() if path.is_dir()):
 		catalog_path = locale_dir / "LC_MESSAGES" / "nvda.po"
 		catalog = catalog_path.read_text(encoding="utf-8")
-		assert '"Project-Id-Version: Unigram Ultra 2.0.0\\n"' in catalog
+		assert '"Project-Id-Version: Unigram Ultra 2.0.1\\n"' in catalog
 
 
 def test_current_release_changelog_comes_from_the_changelog_source():
@@ -275,7 +272,7 @@ def test_current_release_changelog_comes_from_the_changelog_source():
 	exec(compile(changelog, "changelog.py", "exec"), namespace)
 
 	assert namespace["value"] == ULTRA_CHANGELOG
-	for marker in ("6.1.7", "6.1.8-beta1", "Alt+D", "13.4", "Alt+Shift+T", "Alt+7", "Alt+8", "Alt+9", "Alt+B", "Ctrl+Alt+P", "Ctrl+Shift+L", "Jalali"):
+	for marker in ("Alt+E", "ClearButton", "6.1.7", "6.1.8-beta1", "Alt+D", "13.4", "Alt+Shift+T", "Alt+7", "Alt+8", "Alt+9", "Alt+B", "Ctrl+Alt+P", "Ctrl+Shift+L", "Jalali"):
 		assert marker in changelog, marker
 
 

@@ -2,10 +2,7 @@
 def _(t): return t
 
 value = _(
-	"""- Rebased onto Kostya Gladkiy's UnigramPlus 6.1.7 and keyang556's 6.1.8-beta1 while preserving all Unigram Ultra features and merged PRs (#1, #3, #4, #5).
-- Fixed Alt+D, Alt+1, Alt+2, and all window shortcuts in Unigram 13.4 by locating the content host by window class instead of fixed child index, plus full multilingual Telegram Desktop support (Alt+1, Alt+2, Alt+4, Alt+D, Alt+S, Alt+E, Enter, Backspace, Left Arrow).
-- Faster message and chat-list navigation via single-request batched UIA child reading, plus restored file extensions in the Files tab, native Ctrl+C, reply target names, configurable pinned-chat position, and separate voice record button focus/announcement settings.
-- Added live audio/voice playback status readout without moving focus (Alt+Shift+T).
-- Added quick navigation shortcuts: next unread chat (Alt+7), pinned message preview and jump (Alt+8), unread mentions/reactions (Alt+9), bot inline buttons and poll options (Alt+B), pin/unpin (Ctrl+Alt+P), and copy message link (Ctrl+Shift+L).
-- Added structured poll reading (numbered options, percentages, voted and correct markers), optional Persian Jalali (Shamsi) date conversion, and a cleanly grouped Unigram Ultra settings panel in NVDA."""
+	"""- Fixed Alt+E ("Nothing is playing right now") in Unigram 13.x by locating PlaybackHeader's ClearButton inside the active player header while keeping legacy close-icon support, and added direct UIA fallbacks for Alt+P, Alt+S, Alt+Shift+T (Card/Label1/SpeedText), and Alt+9 (PollVotesButton).
+- Eliminated NVDA freezes and UIA overlay overhead across all locales by stopping _find_ancestor_by_automation_id from falling back to NVDA .parent walks after an authoritative raw UIA miss, moving MediaActionButton lookups to raw UIA with re-entrancy guards, caching Stories strip parent checks, and consolidating overlay button checks into a single pass.
+- Includes all Unigram Ultra 2.0.0 upgrades: UnigramPlus 6.1.7 + keyang556 6.1.8-beta1, Unigram 13.4 Alt+D fix, multilingual Telegram Desktop support, Alt+Shift+T, Alt+7, Alt+8, Alt+9, Alt+B, Ctrl+Alt+P, Ctrl+Shift+L, structured polls, optional Persian Jalali dates, and grouped NVDA settings."""
 )

@@ -36,6 +36,7 @@ def _load_helpers(extra_ns=None):
 		"_SET_EMOJI_STATUS_NAMES", "_STORY_SKIP_CAP", "_STORY_MAX_SIBLINGS",
 		"_in_story_check", "_STORY_UIA_BUTTON_CT", "_STORY_UIA_HYPERLINK_CT",
 		"_STORY_UIA_LISTITEM_CT", "_STORY_UIA_LIST_CT",
+		"_STORY_STRIP_CACHE", "_STORY_STRIP_CACHE_TTL", "_STORY_STRIP_CACHE_MAX",
 	}
 	body = []
 	for node in module.body:

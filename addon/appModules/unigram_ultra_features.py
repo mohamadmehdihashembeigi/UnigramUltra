@@ -86,23 +86,47 @@ def extract_playback_status(elements=(), playback_button=None, slider=None, spee
     time_text = ""
     speed_text = ""
 
-    container = getattr(playback_button, "parent", None) if playback_button is not None else None
-    siblings = _safe_children(container) if container is not None else ()
+    # Collect controls from the PlaybackHeader card (up to 2 ancestor levels above
+    # PlaybackButton, since Unigram 13.x groups LeftButtons, ViewButton, and RightButtons
+    # under Card).
+    scan_nodes = []
+    seen_ids = set()
 
-    for sib in siblings:
+    def _collect(root, max_nodes=30):
+        queue = list(_safe_children(root))
+        steps = 0
+        while queue and steps < max_nodes:
+            node = queue.pop(0)
+            steps += 1
+            nid = id(node)
+            if nid in seen_ids:
+                continue
+            seen_ids.add(nid)
+            scan_nodes.append(node)
+            queue.extend(_safe_children(node))
+
+    if playback_button is not None:
+        container = getattr(playback_button, "parent", None)
+        if container is not None:
+            _collect(container, max_nodes=24)
+            grandparent = getattr(container, "parent", None)
+            if grandparent is not None and _safe_attr(grandparent, "UIAAutomationId") != "Root" and len(scan_nodes) < 20:
+                _collect(grandparent, max_nodes=30)
+
+    for sib in scan_nodes:
         aid = _safe_attr(sib, "UIAAutomationId")
         name = _clean_text(_safe_attr(sib, "name"))
         if not name:
             continue
-        if aid in ("TitleLabel", "Title") and not title:
+        if aid in ("TitleLabel", "Title", "TitleLabel1", "TitleLabel2", "Label1", "Label2") and not title:
             title = name
-        elif aid in ("SubtitleLabel", "Subtitle", "TimeText", "TimeElapsed", "TimeDuration"):
+        elif aid in ("SubtitleLabel", "Subtitle", "SubtitleLabel1", "SubtitleLabel2", "TimeText", "TimeElapsed", "TimeDuration"):
             m = _PLAYBACK_TIME_RE.search(name)
             if m and not time_text:
                 time_text = m.group(0)
-            elif not title and aid in ("SubtitleLabel", "Subtitle"):
+            elif not title and aid in ("SubtitleLabel", "Subtitle", "SubtitleLabel1", "SubtitleLabel2"):
                 title = name
-        elif aid == "SpeedButton" and not speed_text:
+        elif aid in ("SpeedText", "SpeedButton") and not speed_text:
             speed_text = name
         elif not time_text:
             m = _PLAYBACK_TIME_RE.search(name)
@@ -211,10 +235,14 @@ def pinned_message_preview(bar_obj):
 
 
 def find_unread_mentions_or_reactions_button(find_descendant, ui_root):
-    """Locate Unigram's floating unread @ mentions or unread reactions button."""
+    """Locate Unigram's floating unread @ mentions, reactions, or poll votes button."""
     if find_descendant is None or ui_root is None:
         return None, ""
-    for aid, kind in (("MentionsButton", "mentions"), ("ReactionsButton", "reactions")):
+    for aid, kind in (
+        ("MentionsButton", "mentions"),
+        ("ReactionsButton", "reactions"),
+        ("PollVotesButton", "reactions"),
+    ):
         btn = find_descendant(ui_root, aid)
         if btn is not None and _is_visible(btn):
             return btn, kind

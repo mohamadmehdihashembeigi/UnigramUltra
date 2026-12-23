@@ -754,39 +754,41 @@ def _find_ancestor_by_automation_id(obj, automation_ids, max_depth=6):
     def raw_walk():
         """Walk the UIA element parents directly.
 
-        NVDA's own parent chain is not always usable while it is still
-        constructing an object, which is exactly when overlay selection asks
-        this question, and an answer of "no ancestor" there permanently decided
-        what a message could do. The raw element chain is available
-        immediately, and walking it is also cheaper, because no NVDA object is
-        created for any ancestor.
+        Returns ``(True, ancestor_or_None)`` whenever the raw UIA walk ran
+        authoritatively, or ``(False, None)`` only when the object has no raw
+        UIAElement (or UIAHandler is unavailable).  When the raw walk ran and
+        found no matching ancestor, callers must not fall back to walking NVDA
+        ``.parent`` objects inside chooseNVDAObjectOverlayClasses.
         """
+        element = getattr(obj, "UIAElement", None)
+        if element is None:
+            return False, None
         try:
             import UIAHandler
-            element = getattr(obj, "UIAElement", None)
-            if element is None:
-                return None
             walker = UIAHandler.handler.baseTreeWalker
+        except Exception:
+            return False, None
+        try:
             for _ in range(max_depth + 1):
                 try:
                     automation_id = element.CurrentAutomationId or ""
                 except Exception:
-                    return None
+                    return True, None
                 if automation_id in automation_ids:
-                    return RawAncestor(automation_id)
+                    return True, RawAncestor(automation_id)
                 try:
                     element = walker.GetParentElement(element)
                 except Exception:
-                    return None
+                    return True, None
                 if not element:
-                    return None
+                    return True, None
         except Exception:
-            return None
-        return None
+            return True, None
+        return True, None
 
     start = obj
-    raw = raw_walk()
-    if raw is not None:
+    ran_raw, raw = raw_walk()
+    if ran_raw:
         return raw
     cache_key = "_upAncestorCache"
     memo = None
@@ -935,19 +937,43 @@ def _uia_element_has_sibling(element, automation_id, control_type, walker):
     return False
 
 
+_STORY_STRIP_CACHE = {}
+_STORY_STRIP_CACHE_TTL = 2.0
+_STORY_STRIP_CACHE_MAX = 64
+
+
 def _uia_is_stories_strip_element(element, walker):
     if element is None or walker is None:
         return False
+    cache_key = None
+    now = None
+    time_mod = globals().get("time")
+    if time_mod is not None and hasattr(element, "GetRuntimeId"):
+        try:
+            cache_key = tuple(element.GetRuntimeId())
+            now = time_mod.monotonic()
+            cached = _STORY_STRIP_CACHE.get(cache_key)
+            if cached is not None and cached[0] > now:
+                return cached[1]
+        except Exception:
+            cache_key = None
     try:
         if element.CurrentControlType != _STORY_UIA_LIST_CT:
-            return False
-        folded = (element.CurrentName or "").strip().casefold()
-        automation_id = element.CurrentAutomationId or ""
-        if folded not in _STORY_LIST_NAMES and automation_id != "ScrollingHost":
-            return False
+            result = False
+        else:
+            folded = (element.CurrentName or "").strip().casefold()
+            automation_id = element.CurrentAutomationId or ""
+            if folded not in _STORY_LIST_NAMES and automation_id != "ScrollingHost":
+                result = False
+            else:
+                result = _uia_element_has_sibling(element, "Icon", _STORY_UIA_HYPERLINK_CT, walker)
     except Exception:
-        return False
-    return _uia_element_has_sibling(element, "Icon", _STORY_UIA_HYPERLINK_CT, walker)
+        result = False
+    if cache_key is not None and now is not None:
+        if len(_STORY_STRIP_CACHE) >= _STORY_STRIP_CACHE_MAX:
+            _STORY_STRIP_CACHE.clear()
+        _STORY_STRIP_CACHE[cache_key] = (now + _STORY_STRIP_CACHE_TTL, result)
+    return result
 
 
 def _has_sibling_control(obj, automation_id, role):
@@ -1683,6 +1709,20 @@ class File_transfer_progress_tracking:
             # A message's tree is left alone: some XAML providers block for seconds while
             # they expose their children. A message's transfers are watched by Space instead.
             return
+        # Chat, folder and navigation rows never hold shared-media download buttons.
+        parent_id = ""
+        try:
+            uia_el = getattr(focus, "UIAElement", None)
+            if uia_el is not None:
+                import UIAHandler
+                parent_el = UIAHandler.handler.baseTreeWalker.GetParentElement(uia_el)
+                parent_id = (parent_el.CurrentAutomationId or "") if parent_el else ""
+            else:
+                parent_id = getattr(getattr(focus, "parent", None), "UIAAutomationId", "") or ""
+        except Exception:
+            parent_id = ""
+        if parent_id in ("ChatsList", "TopicList", "ChatFolders", "Navigation"):
+            return
         try: children = tuple(focus.children or ())
         except Exception: return
         if len(children) > 12:
@@ -1767,6 +1807,7 @@ class MediaActionButton:
 
     _SIZE_UNITS = ("b", "kb", "mb", "gb", "بایت", "کیلوبایت", "مگابایت", "گیگابایت")
     _PROGRESS_SEPARATORS = ("/", " of ", " از ")
+    _in_lookup = False
 
     @classmethod
     def _parse_size_bytes(cls, text):
@@ -1788,6 +1829,9 @@ class MediaActionButton:
             return None
 
     def _find_subtitle_text(self):
+        if MediaActionButton._in_lookup:
+            return None
+
         def _is_progress_text(text):
             if not text or len(text) > 60:
                 return False
@@ -1796,8 +1840,84 @@ class MediaActionButton:
             has_unit = any(unit in low for unit in self._SIZE_UNITS)
             return has_sep and has_unit
 
+        uia_el = getattr(self, "UIAElement", None)
+        if uia_el is not None:
+            MediaActionButton._in_lookup = True
+            try:
+                uia_mod = globals().get("UIAHandler")
+                if uia_mod is None:
+                    import UIAHandler as uia_mod
+                walker = uia_mod.handler.baseTreeWalker
+                visited = 0
+
+                def _inspect_raw(el):
+                    if el is None:
+                        return None
+                    try:
+                        name = el.CurrentName or ""
+                        auto_id = el.CurrentAutomationId or ""
+                    except Exception:
+                        return None
+                    if (auto_id == "Subtitle" and name) or _is_progress_text(name):
+                        return name
+                    return None
+
+                def _walk_raw(root):
+                    nonlocal visited
+                    if root is None or visited >= 24:
+                        return None
+                    visited += 1
+                    found = _inspect_raw(root)
+                    if found:
+                        return found
+                    try:
+                        child = walker.GetFirstChildElement(root)
+                    except Exception:
+                        child = None
+                    while child and visited < 24:
+                        visited += 1
+                        found = _inspect_raw(child)
+                        if found:
+                            return found
+                        try:
+                            sub = walker.GetFirstChildElement(child)
+                        except Exception:
+                            sub = None
+                        while sub and visited < 24:
+                            visited += 1
+                            found = _inspect_raw(sub)
+                            if found:
+                                return found
+                            try:
+                                sub = walker.GetNextSiblingElement(sub)
+                            except Exception:
+                                break
+                        try:
+                            child = walker.GetNextSiblingElement(child)
+                        except Exception:
+                            break
+                    return None
+
+                candidates = [uia_el]
+                for fn in (walker.GetNextSiblingElement, walker.GetPreviousSiblingElement, walker.GetParentElement):
+                    try:
+                        cand = fn(uia_el)
+                        if cand:
+                            candidates.append(cand)
+                    except Exception:
+                        pass
+                for cand in candidates:
+                    found = _walk_raw(cand)
+                    if found:
+                        return found
+            except Exception:
+                pass
+            finally:
+                MediaActionButton._in_lookup = False
+            return None
+
         def _inspect_node(node):
-            if not node:
+            if not node or isinstance(node, MediaActionButton) and node is not self:
                 return None
             name = getattr(node, "name", "") or ""
             auto_id = getattr(node, "UIAAutomationId", "") or ""
@@ -1805,33 +1925,42 @@ class MediaActionButton:
                 return name
             return None
 
-        def _walk_shallow(root):
-            if not root:
-                return None
-            found = _inspect_node(root)
-            if found:
-                return found
-            child = getattr(root, "firstChild", None)
-            while child:
-                found = _inspect_node(child)
+        MediaActionButton._in_lookup = True
+        try:
+            visited = 0
+
+            def _walk_shallow(root):
+                nonlocal visited
+                if not root or visited >= 24:
+                    return None
+                visited += 1
+                found = _inspect_node(root)
                 if found:
                     return found
-                sub = getattr(child, "firstChild", None)
-                while sub:
-                    found = _inspect_node(sub)
+                child = getattr(root, "firstChild", None)
+                while child and visited < 24:
+                    visited += 1
+                    found = _inspect_node(child)
                     if found:
                         return found
-                    sub = getattr(sub, "next", None)
-                child = getattr(child, "next", None)
-            return None
+                    sub = getattr(child, "firstChild", None)
+                    while sub and visited < 24:
+                        visited += 1
+                        found = _inspect_node(sub)
+                        if found:
+                            return found
+                        sub = getattr(sub, "next", None)
+                    child = getattr(child, "next", None)
+                return None
 
-        try:
             for candidate in (self, getattr(self, "next", None), getattr(self, "previous", None), getattr(self, "parent", None)):
                 found = _walk_shallow(candidate)
                 if found:
                     return found
         except Exception:
             pass
+        finally:
+            MediaActionButton._in_lookup = False
         return None
 
     def _calc_real_percent(self, sub_text):
@@ -1885,27 +2014,73 @@ class MediaActionButton:
         if hasattr(self, "_override_name"):
             return self._override_name
         orig = super()._get_name()
-        if not orig:
+        if not orig or MediaActionButton._in_lookup:
             return orig
         if orig in ("Play", "پخش"):
-            child = getattr(self, "firstChild", None)
-            child_name = getattr(child, "name", "") if child else ""
-            if child_name == "\uea17":
+            uia_el = getattr(self, "UIAElement", None)
+            if uia_el is not None:
+                MediaActionButton._in_lookup = True
+                try:
+                    uia_mod = globals().get("UIAHandler")
+                    if uia_mod is None:
+                        import UIAHandler as uia_mod
+                    walker = uia_mod.handler.baseTreeWalker
+                    child_el = walker.GetFirstChildElement(uia_el)
+                    child_name = (child_el.CurrentName or "") if child_el else ""
+                    if child_name == "\uea17":
+                        return orig
+                    if child_name == "\uea5c":
+                        return "Download" if orig == "Play" else "دانلود"
+                    parent_el = walker.GetParentElement(uia_el)
+                    if parent_el:
+                        sib = walker.GetFirstChildElement(parent_el)
+                        steps = 0
+                        while sib and steps < 16:
+                            steps += 1
+                            try:
+                                if (sib.CurrentAutomationId or "") == "Subtitle":
+                                    sub_clean = sib.CurrentName or ""
+                                    if sub_clean:
+                                        has_unit = any(unit in sub_clean.lower() for unit in self._SIZE_UNITS)
+                                        has_prog = any(sep in sub_clean for sep in self._PROGRESS_SEPARATORS)
+                                        if has_unit and not has_prog:
+                                            return "Download" if orig == "Play" else "دانلود"
+                                    break
+                            except Exception:
+                                pass
+                            try:
+                                sib = walker.GetNextSiblingElement(sib)
+                            except Exception:
+                                break
+                except Exception:
+                    pass
+                finally:
+                    MediaActionButton._in_lookup = False
                 return orig
-            if child_name == "\uea5c":
-                return "Download" if orig == "Play" else "دانلود"
-            parent = getattr(self, "parent", None)
-            if parent:
-                sibling = getattr(parent, "firstChild", None)
-                while sibling:
-                    if getattr(sibling, "UIAAutomationId", "") == "Subtitle" and getattr(sibling, "name", ""):
-                        sub_clean = sibling.name
-                        has_unit = any(unit in sub_clean.lower() for unit in self._SIZE_UNITS)
-                        has_prog = any(sep in sub_clean for sep in self._PROGRESS_SEPARATORS)
-                        if has_unit and not has_prog:
-                            return "Download" if orig == "Play" else "دانلود"
-                        break
-                    sibling = getattr(sibling, "next", None)
+            MediaActionButton._in_lookup = True
+            try:
+                child = getattr(self, "firstChild", None)
+                child_name = getattr(child, "name", "") if child else ""
+                if child_name == "\uea17":
+                    return orig
+                if child_name == "\uea5c":
+                    return "Download" if orig == "Play" else "دانلود"
+                parent = getattr(self, "parent", None)
+                if parent:
+                    sibling = getattr(parent, "firstChild", None)
+                    steps = 0
+                    while sibling and steps < 16:
+                        steps += 1
+                        if getattr(sibling, "UIAAutomationId", "") == "Subtitle" and getattr(sibling, "name", ""):
+                            sub_clean = sibling.name
+                            has_unit = any(unit in sub_clean.lower() for unit in self._SIZE_UNITS)
+                            has_prog = any(sep in sub_clean for sep in self._PROGRESS_SEPARATORS)
+                            if has_unit and not has_prog:
+                                return "Download" if orig == "Play" else "دانلود"
+                            break
+                        sibling = getattr(sibling, "next", None)
+            finally:
+                MediaActionButton._in_lookup = False
         return orig
 
     def _set_name(self, val):
@@ -3215,6 +3390,28 @@ class AppModule(appModuleHandler.AppModule):
     def is_message_object(self, obj):
         return _is_message_row(obj)
 
+    @staticmethod
+    def _is_visible_player_control(obj):
+        if obj is None:
+            return False
+        try:
+            loc = getattr(obj, "location", None)
+            if loc is None:
+                return True
+            return bool(loc.width > 0 and loc.height > 0)
+        except Exception:
+            return True
+
+    def _find_visible_player_button(self, automation_id):
+        candidates = find_all_descendants_by_automation_id(_get_ui_root(), automation_id)
+        for item in candidates:
+            try:
+                if item.role == Role.BUTTON and self._is_visible_player_control(item):
+                    return item
+            except Exception:
+                pass
+        return None
+
     @script(
         # TRANSLATORS: Input help message for changing voice message playback speed
         description=_("Increase/decrease the playback speed of voice messages"),
@@ -3226,6 +3423,8 @@ class AppModule(appModuleHandler.AppModule):
         targetButton = next((item for item in elements if item.role == Role.BUTTON and item.UIAAutomationId == "SpeedButton"), False)
         if not targetButton and elements and elements[0].role == Role.WINDOW:
             targetButton = next((item for item in elements[0].children if item.role == Role.BUTTON and item.UIAAutomationId == "SpeedButton"), False)
+        if not targetButton:
+            targetButton = self._find_visible_player_button("SpeedButton") or False
         
         if not targetButton:
             # TRANSLATORS: Message spoken when nothing is playing
@@ -3237,18 +3436,53 @@ class AppModule(appModuleHandler.AppModule):
         targetButton.doAction()
 
     def get_audio_player_close_button(self):
-        """The close button of the audio player (from PR #20).
-        Current Unigram has no ShuffleButton to anchor on, and the close button has no
-        automation id and a localized name, so it is found by its icon among the controls
-        next to the player's PlaybackButton. Without a PlaybackButton no player is open."""
-        for playback_button in find_all_descendants_by_automation_id(_get_ui_root(), "PlaybackButton"):
-            try: siblings = playback_button.parent.children
-            except Exception: continue
-            for item in siblings:
+        """Locate the audio player's close button (Alt+E).
+
+        Unigram 13.x's PlaybackHeader places PlaybackButton inside LeftButtons and
+        the close button (AutomationId "ClearButton", glyph \\ue711) inside RightButtons.
+        Older Unigram builds put an unnamed button with glyph \\ue711 directly beside
+        PlaybackButton. Scoping the search to PlaybackButton's ancestor header handles
+        both layouts without colliding with search ClearButtons or PinnedMessage's
+        HideButton.
+        """
+        close_glyph = icons_in_audio_player["close"]
+        playback_buttons = find_all_descendants_by_automation_id(_get_ui_root(), "PlaybackButton")
+        visible_playback = [btn for btn in playback_buttons if self._is_visible_player_control(btn)]
+        for playback_button in (visible_playback or playback_buttons):
+            ancestor = _relative(playback_button, "parent")
+            for _level in range(3):
+                if ancestor is None:
+                    break
                 try:
-                    if item.role == Role.BUTTON and not item.UIAAutomationId and item.firstChild and item.firstChild.name == icons_in_audio_player["close"]:
-                        return item
-                except Exception: pass
+                    if getattr(ancestor, "role", None) == Role.WINDOW:
+                        break
+                except Exception:
+                    pass
+                # 1. Unigram 13.x: ClearButton inside PlaybackHeader (native UIA fast path)
+                if getattr(ancestor, "UIAElement", None) is not None:
+                    clear_btn = find_descendant_by_automation_id(ancestor, "ClearButton")
+                    if (
+                        clear_btn is not None
+                        and getattr(clear_btn, "role", None) == Role.BUTTON
+                        and self._is_visible_player_control(clear_btn)
+                    ):
+                        return clear_btn
+                # 2. Bounded subtree/sibling check for ClearButton (stubs) or legacy \ue711 close button
+                for item in _walk_bounded_descendants(ancestor, max_nodes=30):
+                    try:
+                        if item.role != Role.BUTTON or not self._is_visible_player_control(item):
+                            continue
+                        aid = getattr(item, "UIAAutomationId", "") or ""
+                        if aid == "ClearButton":
+                            return item
+                        if not aid and (
+                            getattr(item, "name", "") == close_glyph
+                            or (getattr(item, "firstChild", None) and getattr(item.firstChild, "name", "") == close_glyph)
+                        ):
+                            return item
+                    except Exception:
+                        pass
+                ancestor = _relative(ancestor, "parent")
         return False
 
     @script(
@@ -3275,6 +3509,8 @@ class AppModule(appModuleHandler.AppModule):
     )
     def script_pauseVoiceMessage(self, gesture):
         targetButton = next((item for item in self.getElements() if item.role == Role.BUTTON and item.UIAAutomationId == "PlaybackButton"), False)
+        if not targetButton:
+            targetButton = self._find_visible_player_button("PlaybackButton") or False
         if targetButton:
             lastFocus = api.getFocusObject()
             targetButton.doAction()
@@ -5515,6 +5751,18 @@ class AppModule(appModuleHandler.AppModule):
         except:
             pass
 
+    # Known chrome/toolbar buttons that are never file-transfer FileButtons,
+    # skipping redundant UIA ValuePattern COM queries on every object materialization.
+    _NON_TRANSFER_BUTTON_IDS = frozenset((
+        "Profile", "Photo", "SearchField", "PlaybackButton", "SpeedButton",
+        "ClearButton", "VolumeButton", "RepeatButton", "OrderButton",
+        "PreviousButton", "NextButton", "ViewButton", "btnVoiceMessage",
+        "Send", "Attach", "Emoji", "Back", "BackButton", "Menu", "Icon",
+        "ComposerHeaderCancel", "PrimaryButton", "SecondaryButton", "Close",
+        "HideButton", "ListButton", "MentionsButton", "ReactionsButton",
+        "PollVotesButton", "ButtonForward", "ButtonReport", "PinnedMessage",
+    ))
+
     # Processing item initialization - AŽURIRANO prema WhatsApp pristupu
     def chooseNVDAObjectOverlayClasses(self, obj, clsList):
         try:
@@ -5526,15 +5774,16 @@ class AppModule(appModuleHandler.AppModule):
                 self._classify_window_surface(obj)
             elif is_recording_button(obj):
                 self._voiceRecordingButton = obj
+            role = obj.role
             if conf.get("hideStories"):
                 try:
-                    if _is_story_object(obj):
+                    if role in (getattr(Role, "LIST", None), Role.LISTITEM, getattr(Role, "LINK", None), Role.BUTTON) and _is_story_object(obj):
                         # Mute the Stories row/link, since event_gainFocus skips it.
                         clsList.insert(0, MuteFocus)
                         return
                 except Exception:
                     pass
-            if obj.role == Role.LISTITEM and obj.isFocusable and (obj.name or _is_unigram13_message_row(obj, obj.parent)):
+            if role == Role.LISTITEM and obj.isFocusable and (obj.name or _is_unigram13_message_row(obj, obj.parent)):
                 parent = obj.parent
                 if parent.UIAAutomationId == "ChatFolders":
                     self.tabs_folder_element = parent
@@ -5558,42 +5807,50 @@ class AppModule(appModuleHandler.AppModule):
                 obj.end_text = name
                 is_sent_or_received = bool(obj.sender_message)
                 if (
-                    _is_message_row(obj)
+                    automation_id == "Message_item"
+                    or (parent.role == Role.LISTITEM and list_id == "Messages")
                     or is_sent_or_received
                     or _is_unigram13_message_row(obj, parent, list_id)
                     or (parent.role == Role.LISTITEM and _is_on_screen(parent) and parent.location.width > 800)
                 ):
                     if list_id == "Messages" or _inside_messages(obj) is not False:
                         clsList.insert(0, Message_list_item)
-            elif conf.get("action_when_pressing_up_arrow_in_text_field") != "normal" and obj.role == Role.EDITABLETEXT and obj.UIAAutomationId == "TextField":
+            elif conf.get("action_when_pressing_up_arrow_in_text_field") != "normal" and role == Role.EDITABLETEXT and automation_id == "TextField":
                 # Add processing for pressing the up arrow key to the message input field
                 clsList.insert(0, EditableText)
-            elif obj.role == Role.BUTTON and obj.UIAAutomationId == "Profile":
+            elif role == Role.BUTTON and automation_id == "Profile":
                 self.saved_items.save("profile name", obj)
-            elif obj.UIAAutomationId in ("Audio", "Video"):
+            elif automation_id in ("Audio", "Video"):
                 clsList.insert(0, Audio_and_video_button)
-            elif obj.UIAAutomationId == "Slider" and self._is_playback_slider(obj):
+            elif automation_id == "Slider" and self._is_playback_slider(obj):
                 self.saved_items.save("slider", obj)
-            elif (
-                File_transfer_progress_tracking._is_transfer_button(obj)
-                and File_transfer_progress_tracking._parse_percentage(
-                    File_transfer_progress_tracking._read_fresh_value(obj)
-                ) is not None
-            ):
-                # A file's download or upload, announced as it progresses (5.5.3).
-                # The Download/Play naming belongs to a message's buttons; a file
-                # list names its own rows, so it gets the progress class only.
-                if File_transfer_progress_tracking._is_inside_messages(obj):
-                    clsList.insert(0, MediaActionButton)
-                clsList.insert(0, File_transfer_progress_button)
-            elif (
-                isinstance(obj, UIA)
-                and obj.role in (Role.BUTTON, Role.LINK)
-                and _is_file_button(obj)
-                and _has_ancestor_with_automation_id(obj, "Messages") is True
-            ):
-                clsList.insert(0, MediaActionButton)
-            elif conf.get("voicingPerformanceIndicators") in ("none", "upload_download") and obj.role == Role.PROGRESSBAR:
+            elif role in (Role.BUTTON, getattr(Role, "LINK", None)) and automation_id not in getattr(self, "_NON_TRANSFER_BUTTON_IDS", ()):
+                # Single-pass media/transfer overlay selection: probe UIA ValuePattern
+                # and raw Messages ancestry at most once per button or link.
+                is_candidate_aid = automation_id in File_transfer_progress_tracking._candidate_automation_ids
+                is_file_btn = _is_file_button(obj)
+                if is_candidate_aid or is_file_btn:
+                    in_messages = (
+                        _has_ancestor_with_automation_id(obj, "Messages", max_depth=10) is True
+                        if getattr(obj, "UIAElement", None) is not None
+                        else File_transfer_progress_tracking._is_inside_messages(obj)
+                    )
+                    fresh_val = File_transfer_progress_tracking._read_fresh_value(obj)
+                    pct = File_transfer_progress_tracking._parse_percentage(fresh_val)
+                    has_pct_transfer = (
+                        pct is not None
+                        and (
+                            (is_candidate_aid and in_messages)
+                            or (is_file_btn and bool(_TRANSFER_VALUE_RE.match(str(fresh_val).strip())))
+                        )
+                    )
+                    if has_pct_transfer:
+                        if in_messages:
+                            clsList.insert(0, MediaActionButton)
+                        clsList.insert(0, File_transfer_progress_button)
+                    elif isinstance(obj, UIA) and is_file_btn and in_messages:
+                        clsList.insert(0, MediaActionButton)
+            elif conf.get("voicingPerformanceIndicators") in ("none", "upload_download") and role == Role.PROGRESSBAR:
                 clsList.pop(0)
         except Exception as e: 
             log.debug(f"Error in chooseNVDAObjectOverlayClasses: {e}")
@@ -5850,7 +6107,14 @@ class AppModule(appModuleHandler.AppModule):
     def script_announcePlaybackStatus(self, gesture):
         elements = self.getElements()
         slider = self.get_playback_slider()
-        status = extract_playback_status(elements=elements, slider=slider)
+        playback_btn = self._find_visible_player_button("PlaybackButton")
+        speed_btn = self._find_visible_player_button("SpeedButton")
+        status = extract_playback_status(
+            elements=elements,
+            playback_button=playback_btn,
+            slider=slider,
+            speed_button=speed_btn,
+        )
         if status:
             message(status)
         else:
